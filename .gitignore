@@ -1,0 +1,27 @@
+# Dependencies & Caches
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.pytest_cache/
+bin/
+obj/
+publish/
+installer_output/
+build/
+dist/
+*.exe
+*.dll
+*.pkg
+*.msi
+*.zip
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# OS Files
+Thumbs.db
+Desktop.ini
+.DS_Store

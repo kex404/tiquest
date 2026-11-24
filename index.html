@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TI Quest – Enciclopedia Multimedia e Interactiva de Tecnologías de la Información para explorar, aprender y conquistar.">
+  <title>TI Quest – Enciclopedia Multimedia de TI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+
+  <!-- ======================================================== -->
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR FIJA (#header-bar)          -->
+  <!-- ======================================================== -->
+  <header id="header-bar" class="header-bar">
+    <div class="header-main-row">
+      <!-- Controles de navegación circular izquierda -->
+      <div class="header-left">
+        <button id="btn-home" class="btn-circle-nav" title="Ir al Inicio" aria-label="Inicio" data-section="section-home">
+          <span class="icon">🏠</span>
+        </button>
+        <button id="btn-back" class="btn-circle-nav" title="Página Anterior" aria-label="Atrás">
+          <span class="icon">◀</span>
+        </button>
+        <button id="btn-forward" class="btn-circle-nav" title="Página Siguiente" aria-label="Adelante">
+          <span class="icon">▶</span>
+        </button>
+        <button id="btn-top" class="btn-circle-nav" title="Subir al inicio de la página" aria-label="Subir">
+          <span class="icon">▲</span>
+        </button>
+        <button id="btn-audio" class="btn-circle-nav" title="Narrador de Voz y Sonido (Activar/Silenciar)" aria-label="Audio y Narrador">
+          <span class="icon">🔊</span>
+        </button>
+      </div>
+
+      <!-- Buscador central con autocompletado y resultados -->
+      <div class="header-center">
+        <div class="search-box-wrapper">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input 
+            type="search" 
+            id="search-input" 
+            class="search-input" 
+            placeholder="Buscar en la enciclopedia (ej. CPU, RAM, Linux, Phishing)..." 
+            aria-label="Buscar en la enciclopedia"
+            autocomplete="off" 
+            spellcheck="false"
+          >
+          <div id="search-results" class="search-results-dropdown hidden" role="listbox"></div>
+        </div>
+      </div>
+
+      <!-- Logotipo y Estado de Perfil Gamificado -->
+      <div class="header-right">
+        <div class="brand-logo" data-section="section-home" title="TI Quest Inicio">
+          <span class="brand-bolt">⚡</span>
+          <span class="brand-text">TI QUEST</span>
+        </div>
+
+        <div class="profile-widget" id="header-profile-box">
+          <div class="profile-info-block">
+            <div class="profile-name-row">
+              <span class="profile-avatar-emoji">👤</span>
+              <span id="profile-name" class="profile-name">Cadete TI</span>
+            </div>
+            <div class="profile-stats-row">
+              <span id="profile-xp" class="profile-xp-badge">0 XP</span>
+              <span id="profile-rank" class="profile-rank-label">Novato</span>
+            </div>
+          </div>
+          <div id="profile-badges" class="profile-badges-strip" title="Medallas e Insignias obtenidas"></div>
+          <button id="btn-change-user" class="btn-change-user" title="Cambiar de usuario o ver perfil">
+            <span>Perfil</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú de Acceso Rápido Horizontal (#nav-menu) -->
+    <nav id="nav-menu" class="nav-quick-menu" aria-label="Menú principal de navegación">
+      <button class="nav-link active" data-section="section-home">🏠 Inicio</button>
+      <button class="nav-link" data-section="section-module1">💻 Módulo 1: Hardware y SO</button>
+      <button class="nav-link" data-section="section-module2">🌐 Módulo 2: Redes y Seguridad</button>
+      <button class="nav-link" data-section="section-gallery">🎨 Galería y Sonidos</button>
+      <button class="nav-link" data-section="section-arcade">🕹️ Arcade (10 Juegos)</button>
+      <button class="nav-link" data-section="section-quests-hub">📜 Misiones Legendarias</button>
+      <button class="nav-link" data-section="section-capsules">🎬 Cápsulas de Video</button>
+      <button class="nav-link" data-section="section-vr">🥽 RV 360°</button>
+      <button class="nav-link" data-section="section-ar">📱 Realidad Aumentada</button>
+      <button class="nav-link" data-section="section-ranked">🏆 Clasificación</button>
+    </nav>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- CONTENEDOR PRINCIPAL DE SECCIONES (VISTAS DINÁMICAS)     -->
+  <!-- ======================================================== -->
+  <main id="app-main" class="app-main">
+
+    <!-- 1. SECCIÓN HOME / DASHBOARD (#section-home) -->
+    <section id="section-home" class="section-view active">
+      <!-- Área Central del Logotipo y Lema Encarta -->
+      <header class="dash-hero">
+        <div class="dash-hero-badge">🚀 Enciclopedia Interactiva de Computación</div>
+        <h1 class="dash-hero-title">TI QUEST</h1>
+        <p class="dash-hero-tagline">Explora • Aprende • Conquista</p>
+        <p class="dash-hero-desc">
+          Bienvenido a la aventura definitiva del conocimiento tecnológico. Descubre el origen de los computadores, desentraña la placa base en 3D, domina las redes cibernéticas y supera misiones legendarias.
+        </p>
+      </header>
+
+      <!-- 6 Grandes Tarjetas de Categoría en Dos Columnas -->
+      <div class="dash-categories-grid">
+        <!-- Columna Izquierda -->
+        <div class="dash-column dash-col-left">
+          <!-- Tarjeta 1: Historia, Hardware y SO (→module1) -->
+          <article class="dash-card accent-blue" data-section="section-module1" tabindex="0" role="button" aria-label="Ir a Historia, Hardware y Sistemas Operativos">
+            <div class="dash-card-header">
+              <span class="dash-card-icon">💻</span>
+              <span class="dash-card-badge badge-blue">Módulo 1</span>
+            </div>
+            <h2 class="dash-card-title">Historia, Hardware y SO</h2>
+            <p class="dash-card-desc">
+              Viaja desde el ENIAC y los bulbos hasta los procesadores de última generación. Conoce la placa base, la memoria RAM, el almacenamiento y cómo los sistemas operativos dan vida a la máquina.
+            </p>
+            <div class="dash-card-action">
+              <span>Explorar Módulo</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Redes y Precaución Digital (→module2) -->
+          <article class="dash-card accent-green" data-section="section-module2" tabindex="0" role="button" aria-label="Ir a Redes y Precaución Digital">
+            <div class="dash-card-header">
+              <span class="dash-card-icon">🌐</span>
+              <span class="dash-card-badge badge-green">Módulo 2</span>
+            </div>
+            <h2 class="dash-card-title">Redes y Precaución Digital</h2>
+            <p class="dash-card-desc">
+              Descubre cómo viajan los paquetes de datos por el mundo, la arquitectura de Internet, topologías de red, y aprende a defenderte contra el malware, el phishing y las ciberamenazas.
+            </p>
+            <div class="dash-card-action">
+              <span>Explorar Redes y Seguridad</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Galería y Sonidos (→gallery) -->
+          <article class="dash-card accent-purple" data-section="section-gallery" tabindex="0" role="button" aria-label="Ir a Galería y Sonidos">
+            <div class="dash-card-header">
+              <span class="dash-card-icon">🎨</span>
+              <span class="dash-card-badge badge-purple">Multimedia</span>
+            </div>
+            <h2 class="dash-card-title">Galería y Sonidos</h2>
+            <p class="dash-card-desc">
+              Revive los nostálgicos sonidos de arranque de Windows 95, XP, 7, Apple Mac OS y Ubuntu. Explora diagramas técnicos ilustrados e infografías de hardware paso a paso.
+            </p>
+            <div class="dash-card-action">
+              <span>Escuchar y Descubrir</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Columna Derecha -->
+        <div class="dash-column dash-col-right">
+          <!-- Tarjeta 4: Laboratorio de RV 360° (→vr) -->
+          <article class="dash-card accent-indigo" data-section="section-vr" tabindex="0" role="button" aria-label="Ir a Laboratorio de RV 360 grados">
+            <div class="dash-card-header">
+              <span class="dash-card-icon">🥽</span>
+              <span class="dash-card-badge badge-indigo">Inmersión RV</span>
+            </div>
+            <h2 class="dash-card-title">Laboratorio de RV 360°</h2>
+            <p class="dash-card-desc">
+              Sumérgete en un entorno tridimensional de 360 grados. Camina dentro de una sala de servidores de alta densidad y examina los componentes de una placa base a escala humana.
+            </p>
+            <div class="dash-card-action">
+              <span>Entrar al Laboratorio RV</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </article>
+
+          <!-- Tarjeta 5: Realidad Aumentada 3D (→ar) -->
+          <article class="dash-card accent-orange" data-section="section-ar" tabindex="0" role="button" aria-label="Ir a Realidad Aumentada 3D">
+            <div class="dash-card-header">
+              <span class="dash-card-icon">📱</span>
+              <span class="dash-card-badge badge-orange">Visor 3D / AR</span>
+            </div>
+            <h2 class="dash-card-title">Realidad Aumentada 3D</h2>
+            <p class="dash-card-desc">
+              Inspecciona modelos tridimensionales con rotación libre, zoom y puntos de inspección técnica anotados. Explora el socket del procesador, memorias y disipadores con fidelidad técnica.
+            </p>
+            <div class="dash-card-action">
+              <span>Abrir Visor 3D</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </article>
+
+          <!-- Tarjeta 6: Juega y Aprende (10) (→arcade) -->
+          <article class="dash-card accent-red" data-section="section-arcade" tabindex="0" role="button" aria-label="Ir a Juega y Aprende Arcade">
+            <div class="dash-card-header">
+              <span class="dash-card-icon">🕹️</span>
+              <span class="dash-card-badge badge-red">10 Minijuegos</span>
+            </div>
+            <h2 class="dash-card-title">Juega y Aprende (10)</h2>
+            <p class="dash-card-desc">
+              10 desafíos interactivos diseñados para poner a prueba tus reflejos y conocimientos: Trivia Contrarreloj, Caza Amenazas, Ensamblador de PC, Cableado de Red y Cifrado Secreto.
+            </p>
+            <div class="dash-card-action">
+              <span>Entrar al Arcade</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Banner de Misiones Especiales (Quests) -->
+      <section class="dash-quest-banner" data-section="section-quests-hub" tabindex="0" role="button" aria-label="Ir a Misiones Legendarias">
+        <div class="dash-quest-icon">⚔️</div>
+        <div class="dash-quest-content">
+          <span class="dash-quest-tag">MISIONES PRINCIPALES</span>
+          <h3 class="dash-quest-title">Operación Código Azul: El Enigma de la Placa Base</h3>
+          <p class="dash-quest-desc">Embárcate en aventuras guiadas por fases, resuelve acertijos técnicos, reúne evidencias y gana insignias legendarias con hasta +500 XP.</p>
+        </div>
+        <button class="btn btn-gold" data-section="section-quests-hub">Ver Misiones</button>
+      </section>
+
+      <!-- Fila Inferior del Dashboard: Minijuegos Destacados y Clasificación -->
+      <div class="dash-bottom-grid">
+        <!-- Izquierda: Franja de 4 Minijuegos Destacados -->
+        <div class="featured-minigames-panel">
+          <div class="panel-header-row">
+            <div class="panel-title-group">
+              <span class="panel-icon">🎮</span>
+              <h3 class="panel-title">Minijuegos Destacados</h3>
+            </div>
+            <button class="btn-text-link" data-section="section-arcade">Ver todos (10) →</button>
+          </div>
+
+          <div class="featured-games-strip">
+            <!-- Minijuego 1: Trivia Maestro -->
+            <div class="minigame-thumb-card" data-section="section-minigame" data-game="1">
+              <div class="thumb-icon-circle bg-blue">🧠</div>
+              <div class="thumb-info">
+                <h4 class="thumb-title">Quiz Maestro TI</h4>
+                <p class="thumb-meta">Preguntas rápidas de hardware y SO</p>
+              </div>
+              <button class="btn btn-sm btn-primary" data-section="section-minigame" data-game="1">Jugar</button>
+            </div>
+
+            <!-- Minijuego 2: Línea de Tiempo -->
+            <div class="minigame-thumb-card" data-section="section-minigame" data-game="2">
+              <div class="thumb-icon-circle bg-purple">⏳</div>
+              <div class="thumb-info">
+                <h4 class="thumb-title">Línea de Tiempo</h4>
+                <p class="thumb-meta">Ordena los hitos de la informática</p>
+              </div>
+              <button class="btn btn-sm btn-primary" data-section="section-minigame" data-game="2">Jugar</button>
+            </div>
+
+            <!-- Minijuego 3: Caza Amenazas -->
+            <div class="minigame-thumb-card" data-section="section-minigame" data-game="3">
+              <div class="thumb-icon-circle bg-red">🛡️</div>
+              <div class="thumb-info">
+                <h4 class="thumb-title">Caza Amenazas</h4>
+                <p class="thumb-meta">Detecta phishing y malware al vuelo</p>
+              </div>
+              <button class="btn btn-sm btn-primary" data-section="section-minigame" data-game="3">Jugar</button>
+            </div>
+
+            <!-- Minijuego 4: Ensamblador PC -->
+            <div class="minigame-thumb-card" data-section="section-minigame" data-game="4">
+              <div class="thumb-icon-circle bg-green">🔧</div>
+              <div class="thumb-info">
+                <h4 class="thumb-title">Ensamblador PC</h4>
+                <p class="thumb-meta">Conecta componentes en sus ranuras</p>
+              </div>
+              <button class="btn btn-sm btn-primary" data-section="section-minigame" data-game="4">Jugar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: Tarjeta de Clasificación (→ranked) -->
+        <div class="dash-ranked-card" data-section="section-ranked" tabindex="0" role="button" aria-label="Ir a Tabla de Clasificación">
+          <div class="ranked-card-header">
+            <span class="ranked-header-icon">🏆</span>
+            <h3 class="ranked-header-title">Tabla de Clasificación</h3>
+          </div>
+          <p class="ranked-card-desc">Compite con otros cadetes, acumula puntos de experiencia y asciende al rango de Gurú de TI.</p>
+
+          <!-- Previsualización del podio -->
+          <div class="mini-podium-preview">
+            <div class="mini-podium-col col-2">
+              <span class="mini-avatar">🥈</span>
+              <span class="mini-name">Alan T.</span>
+              <span class="mini-xp">980 XP</span>
+              <div class="mini-bar bar-silver">2</div>
+            </div>
+            <div class="mini-podium-col col-1">
+              <span class="mini-avatar">👑</span>
+              <span class="mini-name">Ada L.</span>
+              <span class="mini-xp">1,250 XP</span>
+              <div class="mini-bar bar-gold">1</div>
+            </div>
+            <div class="mini-podium-col col-3">
+              <span class="mini-avatar">🥉</span>
+              <span class="mini-name">Grace H.</span>
+              <span class="mini-xp">850 XP</span>
+              <div class="mini-bar bar-bronze">3</div>
+            </div>
+          </div>
+
+          <div class="user-rank-status-box">
+            <span class="status-icon">🎖️</span>
+            <span class="status-text">Tu progreso actual: <strong>Cadete Novato</strong></span>
+          </div>
+
+          <button class="btn btn-secondary btn-block" data-section="section-ranked">Ver Clasificación Completa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN MÓDULO 1 (#section-module1): Historia, Hardware y SO -->
+    <section id="section-module1" class="section-view">
+      <div class="module-content"></div>
+    </section>
+
+    <!-- 3. SECCIÓN MÓDULO 2 (#section-module2): Redes y Precaución Digital -->
+    <section id="section-module2" class="section-view">
+      <div class="module-content"></div>
+    </section>
+
+    <!-- 4. SECCIÓN GALERÍA Y SONIDOS (#section-gallery) -->
+    <section id="section-gallery" class="section-view">
+      <div class="gallery-content"></div>
+    </section>
+
+    <!-- 5. SECCIÓN ARCADE HUB (#section-arcade): 10 Minijuegos -->
+    <section id="section-arcade" class="section-view">
+      <div class="arcade-content"></div>
+    </section>
+
+    <!-- 6. SECCIÓN MINIJUEGO ACTIVO (#section-minigame): Render dinámico del juego -->
+    <section id="section-minigame" class="section-view">
+      <div class="minigame-content"></div>
+    </section>
+
+    <!-- 7. SECCIÓN HUB DE MISIONES (#section-quests-hub) -->
+    <section id="section-quests-hub" class="section-view">
+      <div class="quests-content"></div>
+    </section>
+
+    <!-- 8. SECCIÓN JUGAR MISIÓN (#section-quest-play): Render dinámico de misión -->
+    <section id="section-quest-play" class="section-view">
+      <div class="quest-play-content"></div>
+    </section>
+
+    <!-- 9. SECCIÓN REALIDAD AUMENTADA 3D (#section-ar) -->
+    <section id="section-ar" class="section-view">
+      <div class="ar-content"></div>
+    </section>
+
+    <!-- 10. SECCIÓN REALIDAD VIRTUAL 360° (#section-vr) -->
+    <section id="section-vr" class="section-view">
+      <div class="vr-content"></div>
+    </section>
+
+    <!-- 11. SECCIÓN CLASIFICACIÓN / LEADERBOARD (#section-ranked) -->
+    <section id="section-ranked" class="section-view">
+      <div class="ranked-content"></div>
+    </section>
+
+    <!-- 12. SECCIÓN CÁPSULAS DE VIDEO (#section-capsules) -->
+    <section id="section-capsules" class="section-view">
+      <div class="capsules-content"></div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- MODALES DE LA APLICACIÓN (#modal-overlay)                 -->
+  <!-- ======================================================== -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    
+    <!-- Modal 1: Registro / Selección de Perfil (#modal-profile) -->
+    <div id="modal-profile" class="modal-content modal-profile hidden">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon-badge">👤</span>
+          <h2 class="modal-title">Perfil de Explorador</h2>
+        </div>
+        <button id="modal-profile-close" class="modal-close" aria-label="Cerrar ventana">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-description">
+          Ingresa tu nombre o apodo de cadete para registrar tu avance, acumular puntos de experiencia (XP), desbloquear insignias y competir en el ranking.
+        </p>
+
+        <form id="profile-form" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label for="modal-profile-input" class="form-label">Tu nombre de Cadete:</label>
+            <input 
+              type="text" 
+              id="modal-profile-input" 
+              class="form-input" 
+              placeholder="Ejemplo: Ada, Turing, Neo..." 
+              maxlength="24"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <button type="submit" id="modal-profile-submit" class="btn btn-primary btn-block">
+            <span>Comenzar Aventura</span>
+            <span>🚀</span>
+          </button>
+        </form>
+
+        <div class="existing-profiles-section">
+          <h4 class="existing-profiles-title">O selecciona un perfil existente:</h4>
+          <div id="modal-profile-list" class="profile-selection-list">
+            <!-- JS poblará los perfiles guardados aquí -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Resultados y Logros (#modal-result) -->
+    <div id="modal-result" class="modal-content modal-result modal-gold hidden">
+      <button id="modal-result-close" class="modal-close" aria-label="Cerrar modal">&times;</button>
+      
+      <!-- Contenedor para animación de confeti -->
+      <div id="modal-confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+      <div class="modal-body text-center">
+        <div class="result-badge-star">🌟</div>
+        <h2 id="modal-result-title" class="modal-result-title">¡Misión Cumplida!</h2>
+        <div id="modal-result-body" class="modal-result-body">
+          <!-- JS inserta detalles de victoria, puntuación y medallas aquí -->
+        </div>
+        <div class="modal-actions-row">
+          <button id="modal-result-action" class="btn btn-gold btn-lg">Continuar Aventura 🏅</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- WIDGET FLOTANTE DE TUTOR VIRTUAL IA                     -->
+  <!-- ======================================================== -->
+  <button id="btn-ai-tutor" class="btn btn-ai floating-ai-btn" title="Consultar al Tutor IA" aria-label="Tutor IA">
+    <span class="ai-btn-icon">🤖</span>
+    <span class="ai-btn-text">Tutor IA</span>
+  </button>
+
+  <!-- Panel Lateral Deslizante de Tutor IA (#ai-tutor-panel) -->
+  <aside id="ai-tutor-panel" class="ai-panel" aria-label="Panel de Asistente Virtual" aria-hidden="true">
+    <div class="ai-panel-header">
+      <div class="ai-header-info">
+        <div class="ai-avatar">🤖</div>
+        <div>
+          <h3 class="ai-title">Ada – Tutora IA</h3>
+          <span class="ai-status">Lista para guiarte</span>
+        </div>
+      </div>
+      <button id="btn-ai-close" class="ai-close-btn" aria-label="Cerrar panel de tutor">&times;</button>
+    </div>
+
+    <div class="ai-panel-body" id="ai-messages">
+      <div class="ai-message ai-message-system">
+        ¡Hola, cadete! Soy Ada, tu tutora virtual en TI Quest. Puedes preguntarme sobre cualquier término informático, pedir pistas para los minijuegos o consultar conceptos de hardware y redes. ¿En qué te puedo ayudar hoy?
+      </div>
+    </div>
+
+    <div class="ai-panel-footer">
+      <form id="ai-form" class="ai-input-group" onsubmit="event.preventDefault();">
+        <input 
+          type="text" 
+          id="ai-input" 
+          class="ai-input" 
+          placeholder="Pregúntale a Ada sobre computación..." 
+          autocomplete="off"
+        >
+        <button type="submit" id="ai-send-btn" class="btn btn-primary btn-sm">Enviar</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- CARGA DE AUDIO OCULTA PARA PERSONALIZACIÓN (#audio-upload)-->
+  <!-- ======================================================== -->
+  <input type="file" id="audio-upload" accept=".mp3,.wav" style="display:none;" aria-hidden="true">
+
+  <!-- ======================================================== -->
+  <!-- SCRIPTS EXTERNOS Y MÓDULOS DE APLICACIÓN                 -->
+  <!-- ======================================================== -->
+  <!-- External libraries -->
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/exporters/GLTFExporter.js"></script>
+
+  <!-- Core modules -->
+  <script src="js/audio-engine.js"></script>
+  <script src="js/tts.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/ai-tutor.js"></script>
+
+  <!-- Feature modules -->
+  <script src="js/modules.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/quests.js"></script>
+  <script src="js/video-capsules.js"></script>
+  <script src="js/ar-module.js"></script>
+  <script src="js/vr-module.js"></script>
+
+  <!-- Main app controller -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
