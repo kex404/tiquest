@@ -10,6 +10,97 @@
   // Asegurar espacio de nombres global
   window.TIQuest = window.TIQuest || {};
 
+  const REAL_AUDIO_FILES = {
+    // Sistemas Operativos (arranques reales originales)
+    'win31': 'assets/audio/os/win31-orig.wav',
+    'win3x': 'assets/audio/os/win31-orig.wav',
+    'win95': 'assets/audio/os/win95-orig.wav',
+    'winnt': 'assets/audio/os/winnt.ogg',
+    'win98': 'assets/audio/os/win98.ogg',
+    'win2000': 'assets/audio/os/win2000.ogg',
+    'winxp': 'assets/audio/os/winxp-orig.wav',
+    'winvista': 'assets/audio/os/winvista.ogg',
+    'win7': 'assets/audio/os/win7.wav',
+    'win7-logon': 'assets/audio/os/win7-logon.wav',
+    'win8': 'assets/audio/os/win8.wav',
+    'win10': 'assets/audio/windows/logon.wav',
+    'win11': 'assets/audio/os/win11.mp3',
+    'mac-chime': 'assets/audio/os/mac-chime.ogg',
+    'macos': 'assets/audio/os/mac-chime.ogg',
+    'ios': 'assets/audio/os/mac-chime.ogg',
+    'ubuntu-classic': 'assets/audio/os/ubuntu-classic.ogg',
+    'ubuntu': 'assets/audio/os/ubuntu.ogg',
+    'linux-mint': 'assets/audio/os/linux-boot.wav',
+    'linux-boot': 'assets/audio/os/linux-boot.wav',
+    'linux': 'assets/audio/os/linux-boot.wav',
+    'android': 'assets/audio/os/linux-notify.wav',
+    'linux-notify': 'assets/audio/os/linux-notify.wav',
+
+    // Eventos reales de Windows (assets/audio/windows/)
+    'win-startup': 'assets/audio/windows/startup.wav',
+    'startup': 'assets/audio/windows/startup.wav',
+    'win-logon': 'assets/audio/windows/logon.wav',
+    'logon': 'assets/audio/windows/logon.wav',
+    'win-logoff': 'assets/audio/windows/logoff.wav',
+    'logoff': 'assets/audio/windows/logoff.wav',
+    'win-shutdown': 'assets/audio/windows/shutdown.wav',
+    'shutdown': 'assets/audio/windows/shutdown.wav',
+    'win-error': 'assets/audio/windows/error.wav',
+    'error': 'assets/audio/windows/error.wav',
+    'win-warning': 'assets/audio/windows/warning.wav',
+    'warning': 'assets/audio/windows/warning.wav',
+    'win-critical': 'assets/audio/windows/critical.wav',
+    'critical': 'assets/audio/windows/critical.wav',
+    'win-connect': 'assets/audio/windows/connect.wav',
+    'connect': 'assets/audio/windows/connect.wav',
+    'win-disconnect': 'assets/audio/windows/disconnect.wav',
+    'disconnect': 'assets/audio/windows/disconnect.wav',
+    'win-device-fail': 'assets/audio/windows/device-fail.wav',
+    'device-fail': 'assets/audio/windows/device-fail.wav',
+    'win-recycle': 'assets/audio/windows/recycle.wav',
+    'recycle': 'assets/audio/windows/recycle.wav',
+    'win-uac': 'assets/audio/windows/uac.wav',
+    'uac': 'assets/audio/windows/uac.wav',
+    'win-unlock': 'assets/audio/windows/unlock.wav',
+    'unlock': 'assets/audio/windows/unlock.wav',
+    'win-notify': 'assets/audio/windows/notify.wav',
+    'notify': 'assets/audio/windows/notify.wav',
+    'win-tada': 'assets/audio/windows/tada.wav',
+    'tada': 'assets/audio/windows/tada.wav',
+    'win-chimes': 'assets/audio/windows/chimes.wav',
+    'chimes': 'assets/audio/windows/chimes.wav',
+
+    // Hardware y redes reales (assets/audio/hw/)
+    'dialup': 'assets/audio/hw/dialup.mp3',
+    'modem': 'assets/audio/hw/dialup.mp3',
+    'bios-ok': 'assets/audio/hw/bios-ok.wav',
+    'cpu-beep': 'assets/audio/hw/bios-ok.wav',
+    'bios-error': 'assets/audio/hw/bios-error.wav',
+    'floppy': 'assets/audio/hw/floppy.wav',
+    'floppy-read': 'assets/audio/hw/floppy-read.wav',
+    'hdd': 'assets/audio/hw/hdd.wav',
+    'harddrive': 'assets/audio/hw/hdd.wav',
+    'hdd-loop': 'assets/audio/hw/hdd-loop.wav',
+    'server-fans': 'assets/audio/hw/server-fans.wav',
+    'server-hum': 'assets/audio/hw/server-fans.wav'
+  };
+
+  const REAL_EFFECT_FILES = {
+    'hover': { url: 'assets/audio/windows/nav.wav', gain: 0.22 },
+    'click': { url: 'assets/audio/windows/nav.wav', gain: 0.65 },
+    'tab': { url: 'assets/audio/windows/menu.wav', gain: 0.55 },
+    'select': { url: 'assets/audio/windows/menu.wav', gain: 0.68 },
+    'modal-open': { url: 'assets/audio/windows/connect.wav', gain: 0.42 },
+    'door': { url: 'assets/audio/windows/connect.wav', gain: 0.48 },
+    'terminal': { url: 'assets/audio/windows/ding.wav', gain: 0.55 },
+    'correct': { url: 'assets/audio/windows/unlock.wav', gain: 0.65 },
+    'wrong': { url: 'assets/audio/windows/error.wav', gain: 0.62 },
+    'fanfare': { url: 'assets/audio/windows/tada.wav', gain: 0.78 },
+    'rank-up': { url: 'assets/audio/windows/chimes.wav', gain: 0.78 },
+    'quest-complete': { url: 'assets/audio/windows/tada.wav', gain: 0.82 },
+    'level-up': { url: 'assets/audio/windows/chimes.wav', gain: 0.78 }
+  };
+
   class AudioEngine {
     constructor() {
       this.ctx = null;
@@ -19,8 +110,20 @@
       this.dryGain = null;
       this.activeSources = new Set();
       this.customBuffers = new Map();
-      this.volume = 0.8;
+      this.realAudioBuffers = new Map();
+      this._pendingLoads = new Map();
+      this.activeSampleSource = null;
+      this.activeHtmlAudio = null;
+      this._corePreloaded = false;
+      this.volume = 0.75;
       this.isMuted = false;
+      this.soundTheme = 'default';
+      this.channels = {
+        hover: true,
+        click: true,
+        rewards: true,
+        retro: true
+      };
 
       // Inicialización perezosa de AudioContext al interactuar
       this._boundUserGesture = this._initContext.bind(this);
@@ -32,8 +135,9 @@
     /**
      * Inicializa o reactiva el AudioContext tras la interacción del usuario
      */
-    _initContext() {
+    _initContext(createIfMissing = true) {
       if (!this.ctx) {
+        if (!createIfMissing) return;
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) {
           console.warn('Web Audio API no está soportada en este navegador.');
@@ -43,15 +147,62 @@
 
         // Nodo de Ganancia Principal
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+        this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime);
         this.masterGain.connect(this.ctx.destination);
 
         // Configuración de reverberación convolutiva procedural
         this._setupReverb();
       }
 
-      if (this.ctx && this.ctx.state === 'suspended') {
+      if (this.ctx && !this._corePreloaded) {
+        this._corePreloaded = true;
+        this._preloadCoreEffects();
+      }
+
+      if (this.ctx && this.ctx.state === 'suspended' && createIfMissing) {
         this.ctx.resume().catch((err) => console.warn('Error al reanudar AudioContext:', err));
+      }
+    }
+
+    _preloadCoreEffects() {
+      Object.values(REAL_EFFECT_FILES).forEach((entry) => {
+        if (entry?.url) this._loadAudioUrl(entry.url).catch(() => {});
+      });
+    }
+
+    async _loadAudioUrl(url) {
+      if (!url) return null;
+      if (this.realAudioBuffers.has(url)) return this.realAudioBuffers.get(url);
+      if (this._pendingLoads.has(url)) return this._pendingLoads.get(url);
+
+      const loadPromise = (async () => {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
+        const arrBuf = await res.arrayBuffer();
+        if (!this.ctx) this._initContext(true);
+        const decoded = await this.ctx.decodeAudioData(arrBuf);
+        this.realAudioBuffers.set(url, decoded);
+        return decoded;
+      })().finally(() => {
+        this._pendingLoads.delete(url);
+      });
+
+      this._pendingLoads.set(url, loadPromise);
+      return loadPromise;
+    }
+
+    _stopCurrentSample() {
+      if (this.activeSampleSource) {
+        try { this.activeSampleSource.stop(); } catch (e) {}
+        this.activeSources.delete(this.activeSampleSource);
+        this.activeSampleSource = null;
+      }
+      if (this.activeHtmlAudio) {
+        try {
+          this.activeHtmlAudio.pause();
+          this.activeHtmlAudio.currentTime = 0;
+        } catch (e) {}
+        this.activeHtmlAudio = null;
       }
     }
 
@@ -136,10 +287,49 @@
      * Define el volumen principal (0.0 a 1.0)
      */
     setVolume(volume) {
-      this._initContext();
-      this.volume = Math.max(0, Math.min(1, volume));
+      this.volume = Math.max(0, Math.min(1, Number(volume)));
       if (this.masterGain && this.ctx) {
-        this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+        const target = this.isMuted ? 0 : this.volume;
+        this.masterGain.gain.setValueAtTime(target, this.ctx.currentTime);
+      }
+    }
+
+    setMuted(muted) {
+      this.isMuted = Boolean(muted);
+      if (this.masterGain && this.ctx) {
+        this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime);
+      }
+      if (this.isMuted) {
+        this.stop();
+      }
+    }
+
+    getMuted() {
+      return this.isMuted;
+    }
+
+    setSoundChannels(partial) {
+      if (!partial || typeof partial !== 'object') return;
+      this.channels = { ...this.channels, ...partial };
+    }
+
+    getSoundChannels() {
+      return { ...this.channels };
+    }
+
+    setThemeSoundMode(themeId) {
+      this.soundTheme = themeId === 'frutiger' ? 'frutiger' : 'default';
+    }
+
+    playThemeWelcome(themeId) {
+      if (this.isMuted) return;
+      if (themeId === 'frutiger') {
+        this._initContext(true);
+        if (this.channels.retro !== false) {
+          this.play('winxp');
+        } else {
+          this._playFrutigerEffect('rank-up');
+        }
       }
     }
 
@@ -147,6 +337,7 @@
      * Detiene todas las fuentes de audio activas
      */
     stop() {
+      this._stopCurrentSample();
       this.activeSources.forEach((source) => {
         try {
           if (typeof source.stop === 'function') {
@@ -180,19 +371,59 @@
     }
 
     /**
-     * Reproduce un sonido sintético o personalizado
+     * Reproduce un sonido real (OS, Windows, Linux, macOS, Hardware) con respaldo sintético si falla
      */
     play(soundId) {
-      this._initContext();
+      if (this.isMuted) return;
+      this._initContext(true);
       if (!this.ctx) return;
 
       // 1. Revisar si es un sonido cargado en customBuffers
       if (this.customBuffers.has(soundId)) {
-        this._playBuffer(this.customBuffers.get(soundId));
+        if (this.channels.retro !== false) {
+          this._stopCurrentSample();
+          this.activeSampleSource = this._playBuffer(this.customBuffers.get(soundId), 1.0);
+        }
         return;
       }
 
-      // 2. Ejecutar sonido sintético correspondiente
+      // 2. Priorizar archivos de audio reales auténticos
+      const realUrl = REAL_AUDIO_FILES[soundId];
+      if (realUrl) {
+        if (this.channels.retro === false) return;
+        this._stopCurrentSample();
+        const cached = this.realAudioBuffers.get(realUrl);
+        if (cached) {
+          this.activeSampleSource = this._playBuffer(cached, 0.92);
+          return;
+        }
+        this._loadAudioUrl(realUrl)
+          .then((buf) => {
+            if (!this.isMuted && this.channels.retro !== false && buf) {
+              this._stopCurrentSample();
+              this.activeSampleSource = this._playBuffer(buf, 0.92);
+            }
+          })
+          .catch(() => {
+            try {
+              const a = new Audio(realUrl);
+              a.volume = this.isMuted ? 0 : Math.min(1, this.volume);
+              this.activeHtmlAudio = a;
+              a.play().catch(() => this._playSynthFallback(soundId));
+            } catch (e) {
+              this._playSynthFallback(soundId);
+            }
+          });
+        return;
+      }
+
+      // 3. Ejecutar sonido sintético si no tiene archivo real mapeado o probar como efecto
+      if (!this._playSynthFallback(soundId)) {
+        this.playEffect(soundId);
+      }
+    }
+
+    _playSynthFallback(soundId) {
       const sounds = {
         'win95': () => this._playWin95(),
         'win98': () => this._playWin98(),
@@ -207,24 +438,69 @@
         'server-fans': () => this._playServerFans(),
         'hdd': () => this._playHdd()
       };
-
       if (sounds[soundId]) {
+        if (this.channels.retro === false) return true;
         sounds[soundId]();
-      } else {
-        // Intentar reproducir como efecto si no existe en sounds
-        this.playEffect(soundId);
+        return true;
       }
+      return false;
     }
 
     /**
-     * Reproduce efectos de interfaz y gamificación
+     * Reproduce efectos de interfaz y gamificación (priorizando WAV reales en caché)
      */
     playEffect(effectId) {
-      this._initContext();
-      if (!this.ctx) return;
+      if (this.isMuted) return;
+      // Para hover no forzamos crear/reanudar AudioContext antes del primer gesto del usuario
+      const isHover = effectId === 'hover';
+      if (isHover && (!this.ctx || this.ctx.state !== 'running')) return;
+      this._initContext(!isHover);
+      if (!this.ctx || this.ctx.state !== 'running') return;
+
+      const channelMap = {
+        'hover': 'hover',
+        'click': 'click',
+        'tab': 'click',
+        'select': 'click',
+        'modal-open': 'click',
+        'footstep': 'click',
+        'jump': 'click',
+        'door': 'retro',
+        'terminal': 'retro',
+        'correct': 'rewards',
+        'wrong': 'rewards',
+        'fanfare': 'rewards',
+        'rank-up': 'rewards',
+        'quest-complete': 'rewards',
+        'level-up': 'rewards'
+      };
+      const ch = channelMap[effectId];
+      if (ch && this.channels[ch] === false) return;
+
+      if (this.soundTheme === 'frutiger' && this._playFrutigerEffect(effectId)) {
+        return;
+      }
+
+      const realFx = REAL_EFFECT_FILES[effectId];
+      if (realFx) {
+        const cached = this.realAudioBuffers.get(realFx.url);
+        if (cached) {
+          this._playBuffer(cached, realFx.gain || 0.7);
+          return;
+        }
+        this._loadAudioUrl(realFx.url).catch(() => {});
+      }
 
       const effects = {
+        'hover': () => this._playHoverEffect(),
         'click': () => this._playClickEffect(),
+        'tab': () => this._playTabEffect(),
+        'select': () => this._playSelectEffect(),
+        'modal-open': () => this._playModalOpenEffect(),
+        'footstep': () => this._playFootstepEffect(),
+        'jump': () => this._playJumpEffect(),
+        'door': () => this._playDoorEffect(),
+        'terminal': () => this._playTerminalEffect(),
         'correct': () => this._playCorrectEffect(),
         'wrong': () => this._playWrongEffect(),
         'fanfare': () => this._playFanfareEffect(),
@@ -241,14 +517,98 @@
     }
 
     /**
+     * Efectos cristalinos estilo Frutiger Aero / Windows XP (gotas de agua, cristal y acordes suaves)
+     */
+    _playFrutigerEffect(effectId) {
+      const ctx = this.ctx;
+      if (!ctx) return false;
+      const t0 = ctx.currentTime;
+
+      const playTone = (fStart, fEnd, delay, dur, gainPeak = 0.12, type = 'sine', useReverb = false) => {
+        const start = t0 + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(fStart, start);
+        if (fEnd && fEnd !== fStart) {
+          osc.frequency.exponentialRampToValueAtTime(fEnd, start + dur);
+        }
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(gainPeak, start + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain);
+        if (useReverb && this.reverbNode) {
+          gain.connect(this.dryGain || this.masterGain);
+          gain.connect(this.reverbNode);
+        } else {
+          gain.connect(this.masterGain);
+        }
+        this._registerActive(osc);
+        osc.start(start);
+        osc.stop(start + dur + 0.03);
+      };
+
+      switch (effectId) {
+        case 'hover':
+          // Gota cristalina ascendente muy sutil
+          playTone(980, 1480, 0, 0.055, 0.038, 'sine');
+          return true;
+        case 'click':
+        case 'select':
+          // Burbuja Aqua + destello cristal
+          playTone(620, 1140, 0, 0.065, 0.11, 'sine', true);
+          playTone(1320, 1760, 0.015, 0.06, 0.055, 'triangle');
+          return true;
+        case 'tab':
+          playTone(784, 1174, 0, 0.08, 0.085, 'sine', true);
+          return true;
+        case 'modal-open':
+          // Acorde cristalino Aero (F5 - A5 - C6 - E6)
+          [698.46, 880.0, 1046.5, 1318.5].forEach((freq, i) => {
+            playTone(freq, freq * 1.005, i * 0.04, 0.36, 0.08, 'sine', true);
+          });
+          return true;
+        case 'correct':
+          // Campana Aqua XP ascendente
+          [587.33, 739.99, 880.0, 1174.66].forEach((freq, i) => {
+            playTone(freq, freq, i * 0.065, 0.32, 0.11, 'sine', true);
+          });
+          return true;
+        case 'wrong':
+          // Notificación doble suave tipo XP
+          playTone(392, 330, 0, 0.14, 0.11, 'triangle');
+          playTone(311, 246.94, 0.12, 0.22, 0.11, 'triangle');
+          return true;
+        case 'fanfare':
+        case 'rank-up':
+        case 'quest-complete':
+        case 'level-up':
+          [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((freq, i) => {
+            playTone(freq, freq, i * 0.08, 0.52, 0.12, 'sine', true);
+          });
+          return true;
+        default:
+          return false;
+      }
+    }
+
+    /**
      * Reproductor de buffers de audio decodificados
      */
-    _playBuffer(buffer) {
+    _playBuffer(buffer, gainScale = 1.0) {
       const source = this.ctx.createBufferSource();
       source.buffer = buffer;
-      source.connect(this.masterGain);
+      if (gainScale !== 1.0) {
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(gainScale, this.ctx.currentTime);
+        source.connect(g);
+        g.connect(this.masterGain);
+      } else {
+        source.connect(this.masterGain);
+      }
       this._registerActive(source);
       source.start();
+      return source;
     }
 
     /* =========================================================================
@@ -889,6 +1249,104 @@
        ========================================================================= */
 
     /**
+     * Hover suave - Destello cristalino muy sutil al pasar el cursor (40ms)
+     */
+    _playHoverEffect() {
+      const ctx = this.ctx;
+      const t0 = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(987.77, t0); // B5 suave
+      osc.frequency.exponentialRampToValueAtTime(1318.51, t0 + 0.036); // E6
+
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(0.048, t0 + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.042);
+
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+
+      this._registerActive(osc);
+      osc.start(t0);
+      osc.stop(t0 + 0.045);
+    }
+
+    /**
+     * Cambio de pestaña suave (60ms)
+     */
+    _playTabEffect() {
+      const ctx = this.ctx;
+      const t0 = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, t0); // C5
+      osc.frequency.exponentialRampToValueAtTime(659.25, t0 + 0.055); // E5
+
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(0.08, t0 + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.065);
+
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+
+      this._registerActive(osc);
+      osc.start(t0);
+      osc.stop(t0 + 0.07);
+    }
+
+    /**
+     * Selección agradable (avatar, marco, tema)
+     */
+    _playSelectEffect() {
+      const ctx = this.ctx;
+      const t0 = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(659.25, t0); // E5
+      osc.frequency.exponentialRampToValueAtTime(880.0, t0 + 0.075); // A5
+
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(0.11, t0 + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+
+      this._registerActive(osc);
+      osc.start(t0);
+      osc.stop(t0 + 0.095);
+    }
+
+    /**
+     * Apertura suave de modal
+     */
+    _playModalOpenEffect() {
+      const ctx = this.ctx;
+      const t0 = ctx.currentTime;
+      [523.25, 659.25].forEach((freq, idx) => {
+        const time = t0 + idx * 0.04;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(0.08, time + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        this._registerActive(osc);
+        osc.start(time);
+        osc.stop(time + 0.12);
+      });
+    }
+
+    /**
      * UI Click - Chasquido limpio y breve (50ms)
      */
     _playClickEffect() {
@@ -1153,6 +1611,99 @@
         this._registerActive(osc);
         osc.start(time);
         osc.stop(time + 0.4);
+      });
+    }
+
+    /**
+     * Paso suave en campus 3D (footstep)
+     */
+    _playFootstepEffect() {
+      const ctx = this.ctx;
+      const t0 = ctx.currentTime;
+      const dur = 0.045;
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2.2);
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(340 + Math.random() * 140, t0);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.055, t0);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(lp);
+      lp.connect(gain);
+      gain.connect(this.masterGain);
+      this._registerActive(src);
+      src.start(t0);
+      src.stop(t0 + dur + 0.005);
+    }
+
+    /**
+     * Salto ligero de avatar 3D (jump)
+     */
+    _playJumpEffect() {
+      const ctx = this.ctx;
+      const t0 = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(210, t0);
+      osc.frequency.exponentialRampToValueAtTime(480, t0 + 0.12);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(0.085, t0 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.14);
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      this._registerActive(osc);
+      osc.start(t0);
+      osc.stop(t0 + 0.15);
+    }
+
+    /**
+     * Apertura/cierre de puerta de aula en Campus FIE (door)
+     */
+    _playDoorEffect() {
+      const ctx = this.ctx;
+      const t0 = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(190, t0);
+      osc.frequency.exponentialRampToValueAtTime(310, t0 + 0.16);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(0.09, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      this._registerActive(osc);
+      osc.start(t0);
+      osc.stop(t0 + 0.19);
+    }
+
+    /**
+     * Activación de computadora o estación educativa en aula (terminal)
+     */
+    _playTerminalEffect() {
+      const ctx = this.ctx;
+      const t0 = ctx.currentTime;
+      [740, 987.77].forEach((f, idx) => {
+        const time = t0 + idx * 0.055;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, time);
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(0.08, time + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        this._registerActive(osc);
+        osc.start(time);
+        osc.stop(time + 0.12);
       });
     }
   }

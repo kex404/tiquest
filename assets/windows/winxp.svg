@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img"><defs>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb543"/><stop offset=".42" stop-color="#f25919"/><stop offset="1" stop-color="#ce2f13"/></linearGradient>
+<linearGradient id="green" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#b3e12a"/><stop offset=".5" stop-color="#72b313"/><stop offset="1" stop-color="#37871e"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5c8ff"/><stop offset=".43" stop-color="#4e8ce8"/><stop offset="1" stop-color="#1850b3"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5a1"/><stop offset=".45" stop-color="#ffd947"/><stop offset="1" stop-color="#e7a416"/></linearGradient>
+<radialGradient id="orb" cx=".42" cy=".2" r=".9"><stop stop-color="#5b849a"/><stop offset=".55" stop-color="#153c61"/><stop offset=".82" stop-color="#2487ad"/><stop offset="1" stop-color="#0b455e"/></radialGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white" stop-opacity=".7"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<linearGradient id="modern" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0aa9ee"/><stop offset="1" stop-color="#0572ca"/></linearGradient>
+<filter id="shadow" x="-.25" y="-.25" width="1.6" height="1.6"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#183953" flood-opacity=".2"/></filter>
+<clipPath id="orbclip"><circle cx="100" cy="100" r="92"/></clipPath>
+</defs><g transform="translate(10 3)" filter="url(#shadow)"><g stroke="#ffffff" stroke-opacity=".65" stroke-width="1.6" stroke-linejoin="round">
+<path d="M28 34C50 23 71 23 94 34L82 94C60 84 41 84 16 96Z" fill="url(#red)"/>
+<path d="M103 37C125 47 149 45 179 30L167 91C139 105 118 106 91 97Z" fill="url(#green)"/>
+<path d="M14 107C40 95 59 96 80 105L68 166C45 155 27 157 2 169Z" fill="url(#blue)"/>
+<path d="M89 108C114 119 136 117 164 104L152 165C126 180 101 179 77 169Z" fill="url(#gold)"/>
+</g></g></svg>

@@ -1,0 +1,84 @@
+#ar-viewer-area {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-card, white);
+}
+#section-ar .ar-stage {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 38%, #fcfcf5 0%, #e3e9df 58%, #c4d0c8 100%);
+}
+#ar-model-mount, #ar-model-mount model-viewer {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 52vh, 570px);
+}
+#ar-model-mount model-viewer { background: transparent; border-radius: 0; --poster-color: transparent; --progress-bar-color: #15756d; }
+#ar-load-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: .7rem;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: #e5ebe2;
+  color: #183c38;
+  font-weight: 700;
+}
+#ar-load-status[hidden] { display: none; }
+#ar-inspect-tools {
+  display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px;
+  min-width: 0; margin: 0; padding: 14px 18px; border: 0;
+  border-top: 1px solid var(--border-color);
+}
+#ar-inspect-tools label { margin: 0; }
+#ar-inspect-tools .ar-piece {
+  flex: 1 1 250px; min-width: 0; display: grid; gap: 3px;
+  font-size: .82rem; font-weight: 700;
+}
+#ar-inspect-tools select, #ar-inspect-tools button {
+  min-height: 42px; border: 1px solid #acb8ac; background: #fff; color: #213833;
+  border-radius: 8px; padding: 4px 10px; font: inherit;
+}
+#ar-inspect-tools select { width: 100%; font-size: .95rem; }
+.ar-camera-tools { display: flex; gap: 5px; }
+#ar-inspect-tools button { cursor: pointer; font-weight: 700; }
+#ar-inspect-tools button[data-ar-zoom] { min-width: 42px; font-size: 1.2rem; }
+#ar-inspect-tools .ar-pins { display: flex; align-items: center; gap: 7px; min-height: 42px; cursor: pointer; }
+.ar-pins input { accent-color: #16665d; }
+.ar-instructions { padding: 0 18px 14px; color: var(--text-primary); font-size: .85rem; }
+.ar-instructions p { margin: 0; }
+#ar-device-note { font-weight: 700; }
+.ar-hotspot-annotation {
+  display: grid; place-items: center; width: 27px; height: 27px; padding: 0;
+  border: 2px solid white; border-radius: 50%; background: #ffda59; color: #192e29;
+  font: 800 14px/1 system-ui, sans-serif; box-shadow: 0 1px 5px #153e3e77; cursor: pointer;
+}
+.ar-hotspot-annotation.explored { background: #0c7466; color: white; }
+.ar-hotspot-annotation:not([data-visible]) { visibility: hidden; }
+.ar-hide-markers .ar-hotspot-annotation { display: none; }
+.ar-place {
+  position: absolute; bottom: 14px; left: 14px; min-height: 44px; border-radius: 22px;
+  padding: 0 20px; border: 2px solid white; background: #135f55; color: white;
+  font: 700 .95rem/1 system-ui, sans-serif; box-shadow: 0 2px 8px #1235; cursor: pointer;
+}
+.ar-scan-guide { display: none; }
+model-viewer[ar-status="session-started"] .ar-scan-guide {
+  display: block; position: absolute; top: 12%; left: 8%; right: 8%;
+  background: #153e39; color: white; padding: 10px 14px; border-radius: 10px; text-align: center;
+}
+model-viewer:is([ar-status="session-started"], [ar-status="object-placed"]) .ar-hotspot-annotation { display: none; }
+#section-ar :focus-visible { outline: 3px solid #167eae; outline-offset: 2px; }
+@media (max-width: 600px) {
+  #section-ar .encarta-card-body { padding: 12px; }
+  #section-ar .encarta-card-header { flex-wrap: wrap; }
+  #section-ar .ar-tabs { gap: 5px !important; }
+  #section-ar .ar-tab-btn { min-width: 0 !important; font-size: .8rem; padding: 6px; }
+  #section-ar #ar-inspect-tools { gap: 6px 12px; padding: 12px; }
+  #ar-inspect-tools .ar-piece { flex-basis: 100%; }
+  #section-ar .ar-instructions { padding: 0 12px 12px; }
+  #section-ar #ar-hotspot-info-card .encarta-card-body > div { min-width: 0 !important; }
+}

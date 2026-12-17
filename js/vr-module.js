@@ -15,6 +15,8 @@
       this.initialized = false;
       this.sceneCreated = false;
       this.sceneEl = null;
+      this.campusInstance = null;
+      this.activeMode = 'campus'; // 'campus' | 'datacenter'
       this.activeHotspotId = null;
       this.exploredHotspots = new Set();
 
@@ -68,108 +70,241 @@
     }
 
     /**
-     * Renderiza la estructura inicial en #section-vr
+     * Renderiza la estructura inicial en #section-vr (Campus FIE 3D + Data Center 360°)
      */
-    render() {
+    render(options = {}) {
       const section = document.getElementById('section-vr');
       if (!section) return;
 
+      if (options && options.mode && (options.mode === 'campus' || options.mode === 'datacenter')) {
+        this.activeMode = options.mode;
+      }
+
+      const bc = document.getElementById('header-breadcrumb');
+      if (bc) {
+        bc.textContent = this.activeMode === 'campus'
+          ? '· Campus FIE 3D · Motor Babylon.js HD (6 Aulas · 1ª y 3ª Persona)'
+          : '· Centro de Datos RV 360°';
+      }
+
+      this.destroyScene();
+
+      const switcherHTML = `
+        <div class="fie-mode-switcher">
+          <div class="fie-mode-tabs" role="tablist" aria-label="Entornos de Realidad Virtual y Aumentada">
+            <button type="button" class="fie-mode-tab ${this.activeMode === 'campus' ? 'active' : ''}" data-vr-switch="campus">
+              🏛️ Campus FIE 3D · Babylon.js HD (6 Aulas)
+            </button>
+            <button type="button" class="fie-mode-tab ${this.activeMode === 'datacenter' ? 'active' : ''}" data-vr-switch="datacenter">
+              🖧 Centro de Datos 360° (Tour Clásico)
+            </button>
+            <button type="button" class="fie-mode-tab" data-vr-goto-ar="1">
+              📱 Inspección RA (3 Modelos 3D)
+            </button>
+          </div>
+          <span class="level-status-pill status-approved">+35 XP por Aula · Medalla FIE 3D</span>
+        </div>
+      `;
+
+      if (this.activeMode === 'campus') {
+        section.innerHTML = `
+          <div class="vr-module-wrapper fade-in" style="max-width:1160px; margin:0 auto;">
+            ${switcherHTML}
+            <div id="fie-campus-host"></div>
+          </div>
+        `;
+        this._bindSwitcherEvents(section);
+        const host = document.getElementById('fie-campus-host');
+        if (host && window.TIQuest.CampusFIE3D) {
+          this.campusInstance = new window.TIQuest.CampusFIE3D(host, options);
+          this.campusInstance.mount();
+        }
+        this.initialized = true;
+        return;
+      }
+
       section.innerHTML = `
-        <div class="vr-module-wrapper p-3 fade-in">
+        <div class="vr-module-wrapper fade-in" style="max-width:1160px; margin:0 auto;">
+          ${switcherHTML}
           <div class="encarta-card mb-3">
-            <div class="encarta-card-header flex flex-center" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+            <div class="encarta-card-header gold">
               <div>
-                <h2 style="margin: 0; font-size: 1.5rem; color: #fff;">
-                  <span style="color: #00e5ff;">🌐</span> Data Center Virtual 360° (RV)
-                </h2>
-                <small style="color: rgba(255,255,255,0.7);">
-                  Explora la infraestructura crítica de servidores, redes y energía en Realidad Virtual
+                <h1 style="margin: 0; font-size: 1.5rem;">
+                  🥽 Recorrido Virtual 360° por el Centro de Datos (RV)
+                </h1>
+                <small style="color: #2B3E3F; font-weight:700;">
+                  Exploración en pantalla no inmersiva (PC/móvil) con visor VR opcional y lista accesible de 5 puntos (RF-07 / RF18)
                 </small>
               </div>
-              <div class="flex flex-center" style="gap: 15px;">
-                <div style="background: rgba(0,0,0,0.3); padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(0,229,255,0.3);">
-                  <span style="color: #00e5ff; font-weight: bold;">Hotspots descubiertos:</span>
-                  <span id="vr-discovered-counter" style="color: #fff; font-weight: bold; margin-left: 5px;">0 / 5</span>
+              <div class="flex flex-center" style="gap: 10px; flex-wrap:wrap;">
+                <div style="background: #FFFFFF; padding: 5px 12px; border-radius: 999px; border: 1.5px solid #D5CCA7;">
+                  <strong>Puntos explorados:</strong>
+                  <span id="vr-discovered-counter" style="font-weight: 900; margin-left: 4px;">0 / 5</span>
                 </div>
-                <div style="background: rgba(255,215,0,0.15); padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(255,215,0,0.3);">
-                  <span style="color: #ffd700; font-weight: bold;">Recompensa:</span>
-                  <span style="color: #fff; font-weight: bold; margin-left: 5px;">100 XP + Insignia</span>
-                </div>
+                <span class="level-status-pill status-available">20 pts/punto + Insignia</span>
               </div>
             </div>
 
             <div class="encarta-card-body">
               <div class="flex flex-center" style="justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-                <p style="margin: 0; color: #cfd4ee; font-size: 0.95rem;">
-                  <strong>Instrucciones de navegación:</strong> Arrastra con el ratón o desliza el dedo en móvil para mirar 360°. Usa las teclas <code>W-A-S-D</code> para desplazarte por la sala. Apunta y haz clic sobre las <strong>esferas brillantes</strong> para inspeccionar los componentes.
+                <p style="margin: 0; font-size: 13.5px; max-width: 640px;">
+                  <strong>Navegación en pantalla:</strong> Arrastra para mirar 360°, usa <code>W-A-S-D</code> para moverte o utiliza la <strong>Lista Accesible de 5 Puntos</strong> debajo del visor para consultar cualquier ficha y su pregunta sin depender de control espacial.
                 </p>
-                <div class="flex" style="gap: 8px;">
-                  <button id="vr-btn-reset-cam" class="btn btn-secondary" style="font-size: 0.85rem;">
-                    🔄 Centrar Vista
-                  </button>
-                  <button id="vr-btn-toggle-fullscreen" class="btn btn-primary" style="font-size: 0.85rem;">
-                    ⛶ Pantalla Completa / Visor
-                  </button>
+                <div class="flex" style="gap: 8px; flex-wrap:wrap;">
+                  <button type="button" id="vr-btn-reset-cam" class="btn btn-secondary btn-sm">🔄 Centrar Vista</button>
+                  <button type="button" id="vr-btn-toggle-fullscreen" class="btn btn-primary btn-sm">⛶ Pantalla Completa / Visor</button>
+                  <button type="button" class="btn btn-cream btn-sm" data-section="section-course" data-topic="redes">↩ Volver al Curso</button>
                 </div>
               </div>
 
               <!-- Contenedor del Escenario Virtual -->
-              <div id="vr-viewport-container" class="vr-container" style="position: relative; width: 100%; height: 520px; background: #0c0f1d; border-radius: 12px; overflow: hidden; border: 1px solid rgba(0,229,255,0.25); box-shadow: 0 8px 30px rgba(0,0,0,0.7);">
-                <div id="vr-loading-overlay" class="flex flex-center" style="position: absolute; inset: 0; z-index: 20; background: #1a1a2e; flex-direction: column; gap: 12px;">
-                  <div class="pulse" style="font-size: 3.5rem;">🏢</div>
-                  <h3 style="color: #00e5ff; margin: 0;">Iniciando Centro de Datos 360°...</h3>
-                  <p style="color: #a5b0d0; font-size: 0.85rem; margin: 0;">
-                    Cargando motor espacial A-Frame y construyendo geometría del edificio.
+              <div id="vr-viewport-container" class="vr-container" style="position: relative; width: 100%; height: 470px; background: #172B2E; border-radius: 14px; overflow: hidden; border: 2px solid var(--border-color);">
+                <div id="vr-loading-overlay" class="flex flex-center" style="position: absolute; inset: 0; z-index: 20; background: #172B2E; flex-direction: column; gap: 10px;">
+                  <div class="pulse" style="font-size: 3rem;">🏢</div>
+                  <h3 style="color: #FFE247; margin: 0;">Iniciando Centro de Datos 360°...</h3>
+                  <p style="color: #E2F8F5; font-size: 0.85rem; margin: 0;">
+                    Cargando panorama espacial A-Frame. También puedes usar la lista accesible de puntos abajo.
                   </p>
                 </div>
 
-                <!-- Monte del escenario A-Frame -->
                 <div id="vr-aframe-mount" style="width: 100%; height: 100%;"></div>
 
                 <!-- Overlay del Panel de Información del Hotspot Activo -->
-                <div id="vr-info-panel-overlay" class="vr-info-panel hidden" style="position: absolute; bottom: 15px; left: 15px; right: 15px; z-index: 15; background: rgba(13, 17, 35, 0.94); border: 2px solid #00e5ff; border-radius: 10px; padding: 15px 20px; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
-                  <div class="flex" style="justify-content: space-between; align-items: flex-start; gap: 15px; flex-wrap: wrap;">
-                    <div style="flex: 1; min-width: 260px;">
-                      <div class="flex" style="align-items: center; gap: 10px; margin-bottom: 6px;">
-                        <span id="vr-panel-num" style="background: #00e5ff; color: #000; font-weight: 900; border-radius: 50%; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">1</span>
-                        <h3 id="vr-panel-title" style="margin: 0; color: #fff; font-size: 1.2rem;">Título del Componente</h3>
-                        <span style="background: rgba(0,255,100,0.2); color: #55ff99; font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; border: 1px solid #55ff99;">
-                          +20 XP
-                        </span>
+                <div id="vr-info-panel-overlay" class="vr-info-panel hidden" style="position: absolute; bottom: 14px; left: 14px; right: 14px; z-index: 15; background: rgba(250, 246, 230, 0.97); color: #1E3538; border: 2px solid #64B816; border-radius: 14px; padding: 14px 18px; box-shadow: 0 10px 28px rgba(0,0,0,0.45); width:auto; max-width:none; transform:none; text-align:left;">
+                  <div class="flex" style="justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 240px;">
+                      <div class="flex" style="align-items: center; gap: 8px; margin-bottom: 4px;">
+                        <span id="vr-panel-num" style="background: #FFE247; color: #1E3538; font-weight: 900; border-radius: 50%; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border:1.5px solid #1E3538;">1</span>
+                        <h3 id="vr-panel-title" style="margin: 0; font-size: 1.15rem;">Título del Componente</h3>
                       </div>
-                      <div id="vr-panel-equipment" style="color: #ffd700; font-size: 0.85rem; font-weight: bold; margin-bottom: 6px;">
-                        Equipo
-                      </div>
-                      <p id="vr-panel-info" style="color: #dbe0f5; margin: 0 0 8px 0; font-size: 0.9rem; line-height: 1.45;">
-                        Descripción técnica del equipo del Centro de Datos.
-                      </p>
-                      <div id="vr-panel-spec" style="font-size: 0.8rem; color: #9da8cf; font-style: italic;">
-                        Especificación técnica
-                      </div>
+                      <div id="vr-panel-equipment" style="color: #438A09; font-size: 0.85rem; font-weight: 800; margin-bottom: 4px;">Equipo</div>
+                      <p id="vr-panel-info" style="color: #1E3538; margin: 0 0 6px 0; font-size: 0.9rem; line-height: 1.45;"></p>
+                      <div id="vr-panel-spec" style="font-size: 0.8rem; color: #485E60;"></div>
                     </div>
-                    <div class="flex" style="flex-direction: column; gap: 8px; min-width: 140px;">
-                      <button id="vr-panel-btn-tts" class="btn btn-secondary" style="font-size: 0.85rem; width: 100%;">
-                        🔊 Escuchar Audio
-                      </button>
-                      <button id="vr-panel-btn-close" class="btn btn-primary" style="font-size: 0.85rem; width: 100%;">
-                        Continuar Tour
-                      </button>
+                    <div class="flex" style="flex-direction: column; gap: 6px; min-width: 145px;">
+                      <button type="button" id="vr-panel-btn-tts" class="btn btn-secondary btn-sm">🔊 Escuchar Audio</button>
+                      <button type="button" id="vr-panel-btn-close" class="btn btn-encarta-green btn-sm">Continuar Tour</button>
                     </div>
                   </div>
                 </div>
+              </div>
 
+              <!-- Lista Accesible de los 5 Puntos de Interés + Pregunta Contextual (Sec 12.1) -->
+              <div style="margin-top:16px; background:var(--bg-card-alt); border:1.5px solid var(--border-color); border-radius:14px; padding:16px;">
+                <h2 style="font-size:15.5px; margin-bottom:6px;">📋 Lista Accesible de los 5 Puntos de Interés y Comprobación</h2>
+                <p style="font-size:12.5px; margin-bottom:10px;">Alternativa directa en pantalla: selecciona cualquier punto para abrir su ficha técnica y responder la pregunta de contexto.</p>
+                <div id="vr-accessible-list" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:8px; margin-bottom:12px;"></div>
+                <div id="vr-context-quiz" style="background:#FFFBEB; border:1.5px solid #F1D97A; border-radius:12px; padding:12px;"></div>
               </div>
             </div>
           </div>
         </div>
       `;
 
+      this._bindSwitcherEvents(section);
       this.bindUIEvents();
+      this.renderAccessiblePoints();
+      this.renderContextQuiz();
       this.updateDiscoveredCounter();
-
-      // Inicialización perezosa de la escena A-Frame
       this.initAFrameScene();
       this.initialized = true;
+    }
+
+    _bindSwitcherEvents(root) {
+      root.querySelectorAll('[data-vr-switch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetMode = btn.getAttribute('data-vr-switch');
+          if (targetMode && targetMode !== this.activeMode) {
+            this.activeMode = targetMode;
+            window.TIQuest.audio?.playEffect('tab');
+            this.render();
+          }
+        });
+      });
+      root.querySelector('[data-vr-goto-ar]')?.addEventListener('click', () => {
+        window.TIQuest.nav?.navigateTo('section-ar');
+      });
+    }
+
+    renderAccessiblePoints() {
+      const listEl = document.getElementById('vr-accessible-list');
+      if (!listEl) return;
+      listEl.innerHTML = this.hotspotsData.map((hs) => {
+        const done = window.TIQuest?.gamification?.isExplored('vr', hs.key) || this.exploredHotspots.has(hs.id);
+        return `
+          <button type="button" class="btn btn-sm ${done ? 'btn-encarta-green' : 'btn-secondary'}" style="justify-content:flex-start; text-align:left;" data-vr-acc-id="${hs.id}">
+            <span>${done ? '✓ ' : ''}${hs.id}. ${hs.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-vr-acc-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.getAttribute('data-vr-acc-id'), 10);
+          const hs = this.hotspotsData.find((h) => h.id === id);
+          const sphere = document.getElementById(`vr-sphere-${id}`);
+          if (hs) {
+            this.onHotspotClick(hs, sphere);
+            this.renderAccessiblePoints();
+          }
+        });
+      });
+    }
+
+    renderContextQuiz() {
+      const box = document.getElementById('vr-context-quiz');
+      if (!box) return;
+      box.innerHTML = `
+        <strong style="font-size:13.5px; display:block; margin-bottom:6px;">🎯 Pregunta integradora del Centro de Datos:</strong>
+        <p style="font-size:13px; margin-bottom:8px;">¿Por qué el cableado estructurado identificado y los bancos UPS de respaldo son críticos juntos en un Data Center?</p>
+        <div class="game-options-grid">
+          <button type="button" class="game-option" data-vr-q="ok">Porque el etiquetado acelera diagnosticar fallos físicos y el UPS garantiza continuidad eléctrica si falla la red externa.</button>
+          <button type="button" class="game-option" data-vr-q="no">Porque los cables amarillos generan electricidad propia sin necesidad de baterías ni switches.</button>
+        </div>
+        <div id="vr-q-fb" style="margin-top:8px; font-weight:800; font-size:13px;"></div>
+      `;
+      box.querySelectorAll('[data-vr-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const fb = box.querySelector('#vr-q-fb');
+          if (btn.getAttribute('data-vr-q') === 'ok') {
+            btn.classList.add('correct');
+            window.TIQuest?.gamification?.recordActivityResult({
+              id: 'vr-context-quiz',
+              type: 'vr-quiz',
+              score: 40,
+              maxScore: 40,
+              xpCap: 40,
+              passed: true,
+              title: 'Reto Centro de Datos RV'
+            });
+            if (fb) fb.textContent = '✅ ¡Correcto! Relacionaste diagnóstico físico, disponibilidad energética e infraestructura.';
+          } else {
+            btn.classList.add('wrong');
+            if (fb) fb.textContent = '❌ Revisa los puntos 3 (Cableado) y 5 (UPS) en la lista accesible.';
+          }
+        });
+      });
+    }
+
+    /**
+     * Libera la escena Campus FIE 3D o A-Frame al abandonar la sección (RNF03 / Sec 12.2)
+     */
+    destroyScene() {
+      if (this.campusInstance) {
+        try { this.campusInstance.destroy(); } catch (e) {}
+        this.campusInstance = null;
+      }
+      const mount = document.getElementById('vr-aframe-mount');
+      if (this.sceneEl && this.sceneEl.parentNode) {
+        try {
+          if (typeof this.sceneEl.destroy === 'function') this.sceneEl.destroy();
+        } catch (e) {}
+        this.sceneEl.parentNode.removeChild(this.sceneEl);
+      }
+      if (mount) mount.innerHTML = '';
+      this.sceneEl = null;
+      this.sceneCreated = false;
+      this.initialized = false;
     }
 
     /**

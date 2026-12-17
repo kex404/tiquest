@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="i_bg" cx="0.45" cy="0.35" r="0.85">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="55%" stop-color="#f5d0fe"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </radialGradient>
+    <linearGradient id="i_hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="55%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="i_smock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo estudio UI/UX con curvas Bézier y paleta -->
+  <rect width="256" height="256" fill="url(#i_bg)"/>
+  <path d="M18 178 C54 90, 202 90, 238 178" fill="none" stroke="#ec4899" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <rect x="26" y="42" width="12" height="12" rx="3" fill="#ec4899"/>
+  <rect x="42" y="42" width="12" height="12" rx="3" fill="#facc15"/>
+  <rect x="58" y="42" width="12" height="12" rx="3" fill="#06b6d4"/>
+  <circle cx="216" cy="56" r="10" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <rect x="212" y="52" width="8" height="8" fill="#ec4899"/>
+
+  <!-- Melena estilizada degradada magenta-violeta -->
+  <path d="M60 144 C52 74, 80 34, 128 34 C176 34, 204 74, 196 144 C192 174, 174 186, 158 186 L98 186 C82 186, 64 174, 60 144 Z" fill="url(#i_hair)"/>
+
+  <!-- Top editorial asimétrico de diseñadora + cuello -->
+  <path d="M40 256 C46 196, 80 174, 128 174 C176 174, 210 196, 216 256 Z" fill="url(#i_smock)" stroke="#1e1b4b" stroke-width="2.5"/>
+  <!-- Pañuelo/cuello geométrico vibrante -->
+  <polygon points="88,176 128,224 168,176 144,174 128,196 112,174" fill="#f43f5e"/>
+  <rect x="112" y="150" width="32" height="32" rx="10" fill="#b97b5b"/>
+
+  <!-- Pendientes geométricos modernos -->
+  <ellipse cx="82" cy="116" rx="8" ry="12" fill="#b97b5b"/>
+  <ellipse cx="174" cy="116" rx="8" ry="12" fill="#b97b5b"/>
+  <polygon points="82,126 76,142 88,142" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5"/>
+  <polygon points="174,126 168,142 180,142" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Rostro expresivo con brillo editorial -->
+  <path d="M84 94 C84 62, 104 52, 128 52 C152 52, 172 62, 172 94 C172 134, 152 162, 128 164 C104 162, 84 134, 84 94 Z" fill="#cb8b69"/>
+  <ellipse cx="97" cy="124" rx="10" ry="6" fill="#fb7185" opacity="0.45"/>
+  <ellipse cx="159" cy="124" rx="10" ry="6" fill="#fb7185" opacity="0.45"/>
+  <!-- Lunar artístico -->
+  <circle cx="152" cy="130" r="1.8" fill="#4c1d95"/>
+
+  <!-- Ojos artísticos con pestañas marcadas -->
+  <path d="M90 106 Q104 97 117 107" fill="none" stroke="#1e1b4b" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M139 107 Q152 97 166 106" fill="none" stroke="#1e1b4b" stroke-width="3.6" stroke-linecap="round"/>
+  <ellipse cx="105" cy="109" rx="5.5" ry="6" fill="#311042"/>
+  <ellipse cx="151" cy="109" rx="5.5" ry="6" fill="#311042"/>
+  <circle cx="107" cy="107" r="2.2" fill="#ffffff"/>
+  <circle cx="153" cy="107" r="2.2" fill="#ffffff"/>
+  <circle cx="103" cy="112" r="1.4" fill="#f472b6"/>
+  <circle cx="149" cy="112" r="1.4" fill="#f472b6"/>
+  <path d="M128 110 L125 123 L132 124" fill="none" stroke="#995b3e" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M114 136 Q128 147 142 136" fill="none" stroke="#9d174d" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Flequillo elegante + boina de diseño creativa -->
+  <path d="M78 88 C86 58, 128 52, 166 78 C148 68, 114 70, 78 88 Z" fill="url(#i_hair)"/>
+  <path d="M68 72 C72 34, 112 24, 148 30 C176 34, 190 50, 184 68 C156 56, 98 56, 68 72 Z" fill="#06b6d4" stroke="#0e7490" stroke-width="2.5"/>
+  <!-- Pin rueda de color UI en la boina -->
+  <circle cx="152" cy="48" r="8" fill="#facc15" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="152" cy="48" r="3.5" fill="#ec4899"/>
+
+  <!-- Lentes hexagonales transparentes de diseñadora -->
+  <g fill="#f0abfc" fill-opacity="0.18" stroke="#facc15" stroke-width="2.8" stroke-linejoin="round">
+    <polygon points="88,104 97,96 114,96 121,106 114,119 95,119"/>
+    <polygon points="135,106 142,96 159,96 168,104 161,119 142,119"/>
+  </g>
+  <path d="M121 105 H135" stroke="#facc15" stroke-width="2.6"/>
+
+  <!-- Lápiz stylus luminoso inclinado al frente -->
+  <g transform="translate(178 164) rotate(22)">
+    <rect x="0" y="0" width="10" height="62" rx="4" fill="#f8fafc" stroke="#1e1b4b" stroke-width="2"/>
+    <polygon points="0,0 10,0 5,-14" fill="#06b6d4"/>
+    <rect x="2" y="16" width="6" height="14" rx="2" fill="#ec4899"/>
+  </g>
+</svg>

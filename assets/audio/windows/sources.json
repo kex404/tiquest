@@ -1,0 +1,155 @@
+[
+  {
+    "id": "startup",
+    "file": "startup.wav",
+    "source": "C:\\Windows\\Media\\Windows Startup.wav",
+    "duration": 0.217,
+    "sha256": "deecc7613e7f26550a866b386875366f190fb00ac9484029bb1d0bd1274b344e",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "logon",
+    "file": "logon.wav",
+    "source": "C:\\Windows\\Media\\Windows Logon.wav",
+    "duration": 4.359,
+    "sha256": "e6ce43428333019f33f2f07ce022ba1e9930ab4b2800c9932f94741e2e3ce1e4",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "logoff",
+    "file": "logoff.wav",
+    "source": "C:\\Windows\\Media\\Windows Logoff Sound.wav",
+    "duration": 1.079,
+    "sha256": "5be225a34e03182028c69ae0cdda13e3beb491d1c10674e043b5cb7329326a7b",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "shutdown",
+    "file": "shutdown.wav",
+    "source": "C:\\Windows\\Media\\Windows Shutdown.wav",
+    "duration": 0.96,
+    "sha256": "76a53d12ace9bb89b424da5e419fe25a06725d80d13901b12d190b24d9a4edbd",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "connect",
+    "file": "connect.wav",
+    "source": "C:\\Windows\\Media\\Windows Hardware Insert.wav",
+    "duration": 0.652,
+    "sha256": "39dd14af42b9a269c57e8d7ce28f32f8a9dbc1b62747975f6ca3c83bc1a19eb8",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "disconnect",
+    "file": "disconnect.wav",
+    "source": "C:\\Windows\\Media\\Windows Hardware Remove.wav",
+    "duration": 0.841,
+    "sha256": "f88afeb43a625256cc7e41c2d114b398f13de5470c4419948d7328ca580ee608",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "device-fail",
+    "file": "device-fail.wav",
+    "source": "C:\\Windows\\Media\\Windows Hardware Fail.wav",
+    "duration": 0.67,
+    "sha256": "f690a8a57f9852cf596e155c91f2f9b461cd97925afa1d5f0958b3f74f0de39a",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "critical",
+    "file": "critical.wav",
+    "source": "C:\\Windows\\Media\\Windows Critical Stop.wav",
+    "duration": 0.903,
+    "sha256": "27dc9782ffaa29c830158374afb9370f4df32d03b592e83251b55e0a8e972b98",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "battery-low",
+    "file": "battery-low.wav",
+    "source": "C:\\Windows\\Media\\Windows Battery Low.wav",
+    "duration": 1.017,
+    "sha256": "61eb4fbc96d79324053dcce4a70dc2d403e61259ae6bd959fa9e47008147d186",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "email",
+    "file": "email.wav",
+    "source": "C:\\Windows\\Media\\Windows Notify Email.wav",
+    "duration": 1.959,
+    "sha256": "13f659206c964082b7870608892d45ca6767eea1d68baf579df9eda0c9a20e24",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "recycle",
+    "file": "recycle.wav",
+    "source": "C:\\Windows\\Media\\Windows Recycle.wav",
+    "duration": 0.541,
+    "sha256": "f1eb9d205799a5b803b1df4de4e8feb54acd1a9ac9f3732b1a17a0cff02d71a7",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "warning",
+    "file": "warning.wav",
+    "source": "C:\\Windows\\Media\\Windows Exclamation.wav",
+    "duration": 1.362,
+    "sha256": "c362d950204cc8327016209a3246216efed7167cd92e02f754b963f49f793707",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "error",
+    "file": "error.wav",
+    "source": "C:\\Windows\\Media\\Windows Error.wav",
+    "duration": 0.972,
+    "sha256": "217e7bbcba8b6f5af6b4ceb03f11b5d8393862b7aae56db6278911968a48c8b2",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "calendar",
+    "file": "calendar.wav",
+    "source": "C:\\Windows\\Media\\Windows Notify Calendar.wav",
+    "duration": 1.989,
+    "sha256": "220bd8b589df6fb4e192bb66e5a2ae25789019910775e3fea544fca2451959b2",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "print",
+    "file": "print.wav",
+    "source": "C:\\Windows\\Media\\Windows Print complete.wav",
+    "duration": 2.006,
+    "sha256": "c0460683a5f500ad4a497c7ce1bfbb6d5571f4b0affaf036409c91701bac4bdb",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "battery-critical",
+    "file": "battery-critical.wav",
+    "source": "C:\\Windows\\Media\\Windows Battery Critical.wav",
+    "duration": 1.218,
+    "sha256": "873f59c7c115bdbefd4e3f650160a72e4aea2f9af486ec95d6dd2c0be430cf79",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  },
+  {
+    "id": "uac",
+    "file": "uac.wav",
+    "source": "C:\\Windows\\Media\\Windows User Account Control.wav",
+    "duration": 2.109,
+    "sha256": "a29cf7cd85d52551d0d1e25948735e8e8bebae37a33ca2a75d9c60f772508e10",
+    "author": "Microsoft",
+    "origin": "Archivo de sonido incluido en la instalación local de Windows; versión histórica no verificada."
+  }
+]

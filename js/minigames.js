@@ -283,357 +283,489 @@
     const styleEl = document.createElement('style');
     styleEl.id = 'tiquest-minigames-custom-css';
     styleEl.textContent = `
-      /* Contenedor y estructura general del salón arcade */
+      /* Contenedor Zona de Juego (Figura 1 - Paleta Encarta Exploradores 01) */
       .mg-hub-wrapper {
         max-width: 1200px;
         margin: 0 auto;
-        padding: 1.5rem 1rem 3rem 1rem;
-        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        color: #1e293b;
+        padding: 0.4rem 0 2.5rem 0;
+        font-family: var(--font-family, 'Segoe UI', sans-serif);
+        color: #1E3538;
       }
       .mg-hub-banner {
-        background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #0f172a 100%);
-        color: #ffffff;
+        background: radial-gradient(circle at 75% 45%, #FFE759 0%, #FFD438 55%, #FFAA24 100%);
+        color: #1E3538;
         border-radius: 20px;
-        padding: 2.2rem 2rem;
-        box-shadow: 0 12px 28px rgba(2, 132, 199, 0.25);
-        margin-bottom: 2rem;
+        padding: 2rem;
+        border: 2px solid #F0B429;
+        box-shadow: 0 8px 24px rgba(178, 108, 10, 0.16);
+        margin-bottom: 1.5rem;
         position: relative;
         overflow: hidden;
       }
-      .mg-hub-banner::after {
-        content: '🎮';
-        position: absolute;
-        right: 1.5rem;
-        bottom: -1rem;
-        font-size: 8rem;
-        opacity: 0.15;
-        pointer-events: none;
-      }
       .mg-hub-banner h2 {
         margin: 0 0 0.5rem 0;
-        font-size: 2.2rem;
-        font-weight: 800;
-        letter-spacing: -0.5px;
+        font-size: 2rem;
+        font-weight: 900;
+        color: #1E3538;
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        gap: 0.65rem;
       }
       .mg-hub-banner p {
         margin: 0;
-        font-size: 1.1rem;
-        opacity: 0.95;
-        max-width: 750px;
+        font-size: 1rem;
+        color: #2B3E3F;
+        max-width: 720px;
         line-height: 1.5;
       }
       .mg-hub-stats-bar {
         display: flex;
-        gap: 1.5rem;
-        margin-top: 1.2rem;
+        gap: 0.85rem;
+        margin-top: 1.1rem;
         flex-wrap: wrap;
       }
       .mg-stat-pill {
-        background: rgba(255, 255, 255, 0.18);
-        backdrop-filter: blur(8px);
-        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.72);
+        padding: 0.45rem 0.95rem;
         border-radius: 999px;
-        font-size: 0.95rem;
-        font-weight: 600;
+        font-size: 0.9rem;
+        font-weight: 700;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        border: 1px solid rgba(255, 255, 255, 0.3);
+        gap: 0.45rem;
+        border: 1.5px solid #E5B93A;
+        color: #1E3538;
       }
 
-      /* Grilla de cartas de juegos */
+      /* Grilla de tarjetas doradas/crema */
       .mg-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+        gap: 1.25rem;
       }
       .mg-card {
-        background: #ffffff;
+        background: #FFFBEB;
         border-radius: 18px;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+        border: 2px solid #F1D97A;
+        box-shadow: 0 5px 0 rgba(217, 165, 32, 0.22);
         display: flex;
         flex-direction: column;
-        padding: 1.5rem;
+        padding: 1.35rem;
         position: relative;
-        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        transition: transform 0.2s ease, border-color 0.2s ease;
       }
       .mg-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 16px 30px rgba(2, 132, 199, 0.15);
-        border-color: #38bdf8;
+        transform: translateY(-3px);
+        border-color: #64B816;
       }
       .mg-card-badge {
         position: absolute;
-        top: 1rem;
-        right: 1rem;
-        background: #f1f5f9;
-        color: #475569;
-        font-weight: 700;
-        font-size: 0.8rem;
-        padding: 0.3rem 0.7rem;
+        top: 0.95rem;
+        right: 0.95rem;
+        background: #FFFFFF;
+        color: #485E60;
+        font-weight: 800;
+        font-size: 0.76rem;
+        padding: 0.25rem 0.65rem;
         border-radius: 999px;
+        border: 1px solid #E2DAB9;
       }
       .mg-card.completed .mg-card-badge {
-        background: #dcfce7;
-        color: #15803d;
+        background: #DCFCE7;
+        color: #166534;
+        border-color: #86EFAC;
       }
       .mg-card-icon {
-        font-size: 3rem;
-        margin-bottom: 0.8rem;
+        font-size: 2.5rem;
+        margin-bottom: 0.65rem;
         display: inline-block;
       }
       .mg-card-title {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #0f172a;
-        margin: 0 0 0.4rem 0;
+        font-size: 1.15rem;
+        font-weight: 900;
+        color: #1E3538;
+        margin: 0 0 0.35rem 0;
       }
       .mg-card-desc {
-        font-size: 0.92rem;
-        color: #64748b;
+        font-size: 0.9rem;
+        color: #485E60;
         line-height: 1.45;
-        margin-bottom: 1rem;
+        margin-bottom: 0.9rem;
         flex-grow: 1;
       }
       .mg-card-meta {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 0.85rem;
-        color: #64748b;
-        margin-bottom: 1.2rem;
-        padding-top: 0.8rem;
-        border-top: 1px dashed #e2e8f0;
+        font-size: 0.82rem;
+        color: #485E60;
+        margin-bottom: 1rem;
+        padding-top: 0.7rem;
+        border-top: 1px dashed #E2DAB9;
       }
-      .mg-stars {
-        color: #f59e0b;
-        letter-spacing: 2px;
-        font-size: 1.05rem;
-      }
+      .mg-stars { color: #D97706; letter-spacing: 1.5px; font-size: 1rem; }
       .mg-play-btn {
-        background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-        color: #ffffff;
-        border: none;
-        padding: 0.8rem 1.4rem;
-        border-radius: 12px;
-        font-weight: 700;
-        font-size: 1rem;
+        background: linear-gradient(180deg, #74C71F 0%, #52A70F 100%);
+        color: #132C03;
+        border: 2px solid #2A5B05;
+        padding: 0.7rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 900;
+        font-size: 0.95rem;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.5rem;
-        transition: filter 0.2s, transform 0.15s;
-        box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        gap: 0.45rem;
+        transition: transform 0.15s ease;
+        box-shadow: 0 3px 0 #316A07;
       }
-      .mg-play-btn:hover {
-        filter: brightness(1.1);
-        transform: scale(1.02);
-      }
-      .mg-play-btn:active {
-        transform: scale(0.98);
-      }
+      .mg-play-btn:hover { transform: translateY(-2px); }
+      .mg-play-btn:active { transform: translateY(1px); }
 
-      /* Estructura del área de juego activa */
-      .mg-play-wrapper {
-        max-width: 950px;
-        margin: 0 auto;
-        padding: 1rem 1rem 3rem 1rem;
-      }
+      /* Área de juego activa */
+      .mg-play-wrapper { max-width: 980px; margin: 0 auto; padding: 0.5rem 0 2.5rem 0; }
       .mg-play-header {
-        background: #ffffff;
+        background: #FFFFFF;
         border-radius: 18px;
-        padding: 1.2rem 1.5rem;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-        margin-bottom: 1.5rem;
+        padding: 1.1rem 1.4rem;
+        border: 2px solid #E2DAB9;
+        box-shadow: 0 4px 12px rgba(30, 53, 56, 0.08);
+        margin-bottom: 1.25rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
-        gap: 1rem;
+        gap: 0.9rem;
       }
-      .mg-title-group h2 {
-        margin: 0;
-        font-size: 1.4rem;
-        color: #0f172a;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-      .mg-title-group span {
-        font-size: 0.88rem;
-        color: #64748b;
-      }
-      .mg-header-actions {
-        display: flex;
-        align-items: center;
-        gap: 0.8rem;
-      }
+      .mg-title-group h2 { margin: 0; font-size: 1.35rem; color: #1E3538; display: flex; align-items: center; gap: 0.5rem; }
+      .mg-title-group span { font-size: 0.86rem; color: #485E60; }
+      .mg-header-actions { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
       .mg-round-chip, .mg-score-chip, .mg-timer-chip {
-        padding: 0.45rem 0.9rem;
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .mg-round-chip { background: #E6F7F7; color: #136B69; border: 1px solid #99E2E0; }
+      .mg-score-chip { background: #FFF8D6; color: #7C5200; border: 1px solid #F3D15B; }
+      .mg-timer-chip { background: #FFF0F0; color: #991B1B; border: 1px solid #FCA5A5; }
+      .mg-btn-sm {
+        background: #FAF6E6;
+        border: 1.5px solid #D5CCA7;
+        color: #1E3538;
+        padding: 0.45rem 0.85rem;
         border-radius: 10px;
         font-weight: 700;
-        font-size: 0.9rem;
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-      }
-      .mg-round-chip { background: #eff6ff; color: #1d4ed8; }
-      .mg-score-chip { background: #fef3c7; color: #b45309; }
-      .mg-timer-chip { background: #fee2e2; color: #b91c1c; }
-      .mg-btn-sm {
-        background: #f1f5f9;
-        border: 1px solid #cbd5e1;
-        color: #334155;
-        padding: 0.45rem 0.9rem;
-        border-radius: 10px;
-        font-weight: 600;
         font-size: 0.85rem;
         cursor: pointer;
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 0.4rem;
-        transition: all 0.2s;
+        gap: 0.35rem;
       }
-      .mg-btn-sm:hover {
-        background: #e2e8f0;
-      }
-      .mg-btn-hint {
-        background: #fdf4ff;
-        border: 1px solid #f0abfc;
-        color: #a21caf;
-      }
-      .mg-btn-hint:hover {
-        background: #fae8ff;
-      }
+      .mg-btn-sm:hover { background: #FFF6CC; border-color: #FF9E1B; }
+      .mg-btn-hint { background: #ECF8DF; border-color: #64B816; color: #2A5B05; }
 
-      /* Barra de progreso de tiempo */
       .mg-timer-track {
-        width: 100%;
-        height: 8px;
-        background: #e2e8f0;
-        border-radius: 999px;
-        overflow: hidden;
-        margin-bottom: 1.5rem;
+        width: 100%; height: 9px; background: #EAE3C6; border-radius: 999px; overflow: hidden; margin-bottom: 1.25rem;
       }
       .mg-timer-fill {
         height: 100%;
-        background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+        background: linear-gradient(90deg, #64B816, #FFE247, #D93838);
         width: 100%;
         transition: width 1s linear;
       }
-
-      /* Contenedor de escenario de juego */
       .mg-game-box {
-        background: #ffffff;
+        background: #FFFFFF;
         border-radius: 20px;
-        padding: 2rem;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        padding: 1.75rem;
+        border: 2px solid #E2DAB9;
+        box-shadow: 0 8px 24px rgba(30, 53, 56, 0.08);
         position: relative;
-        min-height: 420px;
+        min-height: 380px;
         display: flex;
         flex-direction: column;
       }
-
-      /* Pantallas de bienvenida y resultados */
-      .mg-screen-intro, .mg-screen-result {
-        text-align: center;
-        padding: 2.5rem 1.5rem;
-        margin: auto;
-        max-width: 600px;
-      }
-      .mg-screen-intro .icon-hero {
-        font-size: 4.5rem;
-        margin-bottom: 1rem;
-        display: inline-block;
-        animation: floatAnim 3s ease-in-out infinite;
-      }
-      @keyframes floatAnim {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-10px); }
-      }
+      .mg-screen-intro, .mg-screen-result { text-align: center; padding: 2rem 1rem; margin: auto; max-width: 620px; }
+      .mg-screen-intro .icon-hero { font-size: 4rem; margin-bottom: 0.8rem; display: inline-block; }
       .mg-intro-meta-box {
-        display: flex;
-        justify-content: center;
-        gap: 1.5rem;
-        margin: 1.5rem 0 2rem 0;
-        background: #f8fafc;
-        padding: 1rem;
-        border-radius: 14px;
-        border: 1px solid #e2e8f0;
+        display: flex; justify-content: center; gap: 1.25rem; margin: 1.25rem 0 1.75rem 0;
+        background: #FBF9F0; padding: 1rem; border-radius: 14px; border: 1.5px solid #E2DAB9; flex-wrap: wrap;
       }
-
-      /* Visualizador Canvas de Onda de Audio */
       .mg-canvas-audio {
-        width: 100%;
-        max-width: 480px;
-        height: 100px;
-        background: #0f172a;
-        border-radius: 14px;
-        box-shadow: inset 0 2px 8px rgba(0,0,0,0.5), 0 0 15px rgba(2, 132, 199, 0.2);
-        margin: 1rem auto;
-        display: block;
+        width: 100%; max-width: 480px; height: 100px;
+        background: #1B2D30; border-radius: 14px; border: 2px solid #2BB3B1;
+        margin: 1rem auto; display: block;
       }
+      .mg-flash-correct { animation: flashGreen 0.5s ease; }
+      .mg-flash-wrong { animation: flashRed 0.5s ease; }
+      @keyframes flashGreen { 50% { box-shadow: 0 0 28px 6px rgba(47, 158, 68, 0.45); } }
+      @keyframes flashRed { 50% { box-shadow: 0 0 28px 6px rgba(217, 56, 56, 0.45); } }
 
-      /* Flash de feedback */
-      .mg-flash-correct {
-        animation: flashGreen 0.6s ease;
-      }
-      .mg-flash-wrong {
-        animation: flashRed 0.6s ease;
-      }
-      @keyframes flashGreen {
-        0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-        50% { box-shadow: 0 0 35px 8px rgba(16, 185, 129, 0.6); }
-        100% { box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-      }
-      @keyframes flashRed {
-        0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-        50% { box-shadow: 0 0 35px 8px rgba(239, 68, 68, 0.6); }
-        100% { box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-      }
-
-      /* Modal de pista IA */
       .mg-modal-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.6);
-        backdrop-filter: blur(4px);
+        position: fixed; inset: 0; background: rgba(22, 42, 20, 0.65); backdrop-filter: blur(4px);
+        display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 1rem;
+      }
+      .mg-hint-dialog {
+        background: #FBF9EE; border-radius: 20px; max-width: 480px; width: 100%; padding: 1.6rem;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25); border: 3px solid #64B816;
+      }
+
+      /* Selector de Dificultad Dentro de Cada Minijuego */
+      .mg-ingame-diff-bar {
+        max-width: 980px;
+        margin: 0 auto 14px auto;
+        padding: 12px 14px;
+        background: linear-gradient(135deg, #FFFDF2 0%, #F4F9EC 100%);
+        border: 2px solid #D9CEA3;
+        border-radius: 16px;
+        box-shadow: 0 4px 14px rgba(30, 53, 56, 0.06);
+      }
+      .mg-ingame-diff-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 9px;
+      }
+      .mg-ingame-diff-title {
+        font-size: 11.5px;
+        font-weight: 900;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: #3D5A45;
+      }
+      .mg-ingame-diff-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .mg-diff-option {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 9px 11px;
+        border-radius: 12px;
+        border: 2px solid #DDD4AF;
+        background: #FFFFFF;
+        color: #1E3538;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.16s ease;
+      }
+      .mg-diff-option:hover {
+        border-color: #64B816;
+        transform: translateY(-1px);
+      }
+      .mg-diff-option.active {
+        background: #ECF8DF;
+        border-color: #54A30D;
+        box-shadow: 0 3px 0 rgba(84, 163, 13, 0.25);
+      }
+      .mg-diff-option strong {
+        font-size: 13.5px;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .mg-diff-option small {
+        font-size: 11px;
+        color: #52686A;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      /* Tarjetas de Logotipos Reales de Distros y SO */
+      .distro-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .distro-cards-grid.cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .distro-cards-grid.cols-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 11px;
+      }
+      .distro-logo-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        background: #FFFEFB;
+        border: 1px solid #EDE6D2;
+        border-radius: 16px;
+        padding: 12px 10px 10px;
+        min-height: 160px;
+        box-shadow: 0 1px 2px rgba(30, 53, 56, 0.04);
+        transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease, background 0.16s ease;
+      }
+      .distro-cards-grid.cols-4 .distro-logo-card {
+        min-height: 140px;
+        padding: 11px 9px 9px;
+      }
+      .distro-cards-grid.cols-5 .distro-logo-card {
+        min-height: 132px;
+        padding: 10px 8px 8px;
+      }
+      .distro-logo-card.placed {
+        border-color: #B5D68C;
+        background: #FBFEF6;
+      }
+      .distro-logo-card.ready-target {
+        border-color: #E7D89E;
+      }
+      .distro-logo-card.ready-target:hover {
+        border-color: #C9A227;
+        box-shadow: 0 4px 12px rgba(201, 162, 39, 0.12);
+        transform: translateY(-2px);
+      }
+      .distro-logo-index {
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #C4BCA2;
+        line-height: 1;
+      }
+      .distro-logo-pedestal {
+        width: 74px;
+        height: 74px;
+        border-radius: 16px;
+        background: #F7F4EA;
         display: flex;
         align-items: center;
         justify-content: center;
-        z-index: 9999;
-        padding: 1rem;
+        margin: 12px 0 14px;
       }
-      .mg-hint-dialog {
-        background: #ffffff;
-        border-radius: 20px;
-        max-width: 480px;
+      .distro-cards-grid.cols-4 .distro-logo-pedestal {
+        width: 64px;
+        height: 64px;
+        margin: 9px 0 11px;
+      }
+      .distro-cards-grid.cols-5 .distro-logo-pedestal {
+        width: 54px;
+        height: 54px;
+        margin: 8px 0 9px;
+      }
+      .distro-logo-img {
+        width: 54px;
+        height: 54px;
+        object-fit: contain;
+        user-select: none;
+        pointer-events: none;
+      }
+      .distro-cards-grid.cols-4 .distro-logo-img {
+        width: 48px;
+        height: 48px;
+      }
+      .distro-cards-grid.cols-5 .distro-logo-img {
+        width: 40px;
+        height: 40px;
+      }
+      .distro-family-hint {
+        font-size: 10px;
+        font-weight: 600;
+        color: #8A9496;
+        margin-bottom: 8px;
+        line-height: 1.25;
+      }
+      .distro-name-slot {
         width: 100%;
-        padding: 1.8rem;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-        border: 2px solid #f0abfc;
-        position: relative;
-        animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        margin-top: auto;
+        min-height: 30px;
+        padding: 6px 6px 5px;
+        border: none;
+        border-bottom: 1.5px dashed #D8D0B8;
+        border-radius: 8px 8px 0 0;
+        background: transparent;
+        color: #2E6B06;
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.2;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       }
-      @keyframes popIn {
-        from { transform: scale(0.85); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
+      .distro-name-slot:hover:not(:disabled) {
+        border-bottom-color: #8CBF4A;
+        background: #F6FBF0;
+      }
+      .distro-name-slot.filled {
+        border-bottom-style: solid;
+        border-bottom-color: #B5D68C;
+        background: #F2F9E6;
+        color: #2E6B06;
+      }
+      .distro-name-slot:disabled {
+        cursor: default;
       }
 
-      /* Responsive */
+      body.theme-dark .mg-ingame-diff-bar {
+        background: #142328;
+        border-color: #2E4B53;
+      }
+      body.theme-dark .mg-diff-option {
+        background: #1B2E35;
+        border-color: #34555F;
+        color: #ECF4F6;
+      }
+      body.theme-dark .mg-diff-option small {
+        color: #A7C4CC;
+      }
+      body.theme-dark .mg-diff-option.active {
+        background: #1B3B28;
+        border-color: #4ADE80;
+      }
+      body.theme-dark .distro-logo-card {
+        background: #172A31;
+        border-color: #2E4B53;
+      }
+      body.theme-dark .distro-logo-card.placed {
+        background: #183627;
+        border-color: #4ADE80;
+      }
+      body.theme-dark .distro-logo-index {
+        color: #6E8388;
+      }
+      body.theme-dark .distro-logo-pedestal {
+        background: #1D343C;
+      }
+      body.theme-dark .distro-name-slot {
+        border-bottom-color: #35505A;
+        color: #B9F0CB;
+      }
+      body.theme-dark .distro-name-slot:hover:not(:disabled) {
+        background: #1E3A2A;
+        border-bottom-color: #4ADE80;
+      }
+      body.theme-dark .distro-name-slot.filled {
+        background: #183627;
+        border-bottom-color: #4ADE80;
+      }
+
+      @media (max-width: 720px) {
+        .mg-ingame-diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .distro-cards-grid,
+        .distro-cards-grid.cols-4,
+        .distro-cards-grid.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      }
       @media (max-width: 640px) {
         .mg-grid { grid-template-columns: 1fr; }
         .mg-play-header { flex-direction: column; align-items: stretch; }
-        .mg-header-actions { justify-content: space-between; }
-        .mg-game-box { padding: 1.2rem; }
+        .mg-game-box { padding: 1.1rem; }
       }
     `;
     document.head.appendChild(styleEl);
@@ -647,107 +779,116 @@
       this.currentGame = null;
       this.activeTimers = [];
       this.activeRaf = null;
+      this.selectedFilter = 'Todos';
+      this.perGameLevels = {};
       this.gamesMeta = [
         {
-          id: 'game-1',
+          id: 'game-distro',
           num: 1,
-          icon: '🖥️',
-          title: 'Completa el SO por su Imagen',
-          desc: 'Reconoce entornos de Windows, Linux y macOS por su escritorio característico y completa las letras faltantes de su nombre.',
+          topic: 'Sistemas operativos',
+          icon: '🐧',
+          title: '¿Qué distro o SO es? (Logotipos Reales)',
+          desc: 'Reconoce logotipos oficiales reales: desde las 6 distros clásicas en Novato (100s) hasta 15 sistemas y distros poco conocidas en Experto (50s).',
           stars: 1,
-          time: '3-4 min',
-          type: 'Identificación Visual'
+          time: '100s → 50s · Hasta 240 pts',
+          type: 'Reconocimiento Visual',
+          xpCap: 150
         },
         {
-          id: 'game-2',
+          id: 'game-1',
           num: 2,
-          icon: '🎵',
-          title: 'Melodía Binaria: ¿Qué Windows inició?',
-          desc: 'Entrena tu oído nostálgico reconociendo los célebres sonidos de inicio de Windows 95, 98, XP, Vista y macOS con visualizador de ondas.',
-          stars: 2,
-          time: '2-3 min',
-          type: 'Identificación de Audio'
+          topic: 'Sistemas operativos',
+          icon: '🖥️',
+          title: 'Completa el SO por su Escritorio',
+          desc: 'Reconoce 30 sistemas por su interfaz. Alterna entre ilustraciones y capturas reales y completa los caracteres que faltan.',
+          stars: 1,
+          time: '3 min',
+          type: 'Identificación Visual',
+          xpCap: 150
         },
         {
-          id: 'game-3',
+          id: 'game-6',
           num: 3,
-          icon: '🔧',
-          title: 'Une con Líneas: Hardware y Función',
-          desc: 'Traza conexiones curvas interactivas entre piezas fundamentales del computador (CPU, RAM, SSD) y su rol técnico.',
+          topic: 'Historia',
+          icon: '⏳',
+          title: 'Viajero del Tiempo TI',
+          desc: 'Reordena cronológicamente los hitos de la computación desde la ENIAC hasta la nube actual con botones accesibles y arrastre.',
           stars: 2,
-          time: '3 min',
-          type: 'Conexión Conceptual'
+          time: '4 min',
+          type: 'Orden Cronológico',
+          xpCap: 150
         },
         {
-          id: 'game-4',
+          id: 'game-7',
           num: 4,
-          icon: '🌐',
-          title: 'Une con Líneas: Redes e Internet',
-          desc: 'Conecta con líneas fluidas los dispositivos y protocolos de telecomunicaciones (Router, Switch, DNS, TCP/IP) con su misión en la red.',
+          topic: 'Ciberseguridad',
+          icon: '🎣',
+          title: 'Cazador de Phishing: ¿Seguro o Trampa?',
+          desc: 'Analiza correos y SMS ficticios para detectar dominios engañosos y proteger tu escudo digital.',
           stars: 2,
-          time: '3 min',
-          type: 'Conexión Conceptual'
+          time: '4 min',
+          type: 'Ciberseguridad',
+          xpCap: 150
         },
         {
           id: 'game-5',
           num: 5,
+          topic: 'Sistemas operativos',
           icon: '⌨️',
           title: 'Autocompletado Rápido de TI',
-          desc: 'Carrera contra el reloj de 15 segundos para adivinar y teclear conceptos informáticos clave como Firewall, Phishing y Malware.',
+          desc: 'Demuestra tu agilidad identificando y tecleando conceptos clave de sistemas, redes y seguridad.',
           stars: 2,
           time: '3 min',
-          type: 'Agilidad Mental'
-        },
-        {
-          id: 'game-6',
-          num: 6,
-          icon: '⏳',
-          title: 'Viajero del Tiempo TI',
-          desc: 'Arrastra y reordena cronológicamente los hitos dorados de la computación, desde la ENIAC y el transistor hasta la nube actual.',
-          stars: 3,
-          time: '4 min',
-          type: 'Orden Cronológico'
-        },
-        {
-          id: 'game-7',
-          num: 7,
-          icon: '🎣',
-          title: 'Cazador de Phishing: ¿Seguro o Trampa?',
-          desc: 'Analiza correos y SMS realistas. Protege tu Escudo de Seguridad detectando dominios engañosos y trampas de ingeniería social.',
-          stars: 3,
-          time: '4 min',
-          type: 'Ciberseguridad'
-        },
-        {
-          id: 'game-8',
-          num: 8,
-          icon: '🔐',
-          title: 'Forjador de Contraseñas Seguras',
-          desc: 'Toma contraseñas altamente vulnerables y transfórmalas en claves blindadas evaluadas por un medidor de entropía en tiempo real.',
-          stars: 2,
-          time: '3 min',
-          type: 'Fortalecimiento de Claves'
-        },
-        {
-          id: 'game-9',
-          num: 9,
-          icon: '🛠️',
-          title: 'Ensambla el PC',
-          desc: 'Coloca el Procesador, RAM, GPU, SSD M.2 y cables de poder en sus ranuras exactas de la Placa Madre interactiva antes que acabe el tiempo.',
-          stars: 3,
-          time: '4 min',
-          type: 'Montaje de Hardware'
+          type: 'Agilidad Mental',
+          xpCap: 150
         },
         {
           id: 'game-10',
-          num: 10,
+          num: 6,
+          topic: 'Hardware',
           icon: '🔊',
           title: 'Sonidos del Pasado y Presente',
-          desc: 'Escucha el chirrido del módem 56K, el quejido de la disquetera, el pitido POST del BIOS y ventiladores de servidores para descubrir su historia.',
+          desc: 'Escucha el módem 56K, disquetera, pitido POST del BIOS y ventiladores de servidor con equivalente visual.',
           stars: 2,
           time: '3 min',
-          type: 'Audio Hardware Histórico'
+          type: 'Audio Hardware',
+          xpCap: 150
+        },
+        {
+          id: 'game-runner',
+          num: 7,
+          topic: 'Ciberseguridad',
+          icon: '🦖',
+          title: 'Byte Runner: Dino Sin Conexión',
+          desc: 'Cyber-Raptor 2.5D con nubes y skyline: esquiva gusanos troyanos, drones, láseres y OVNIs spam, vence Jefes TI y sigue al Infinito.',
+          stars: 3,
+          time: 'Infinito · 6 enemigos + Jefes',
+          type: 'Runner 2.5D + Jefes',
+          xpCap: 160
+        },
+        {
+          id: 'game-space',
+          num: 8,
+          topic: 'Redes e Internet',
+          icon: '🛸',
+          title: 'Cortafuegos Galáctico',
+          desc: 'Autopista 3D de 3 a 5 carriles según dificultad: esquiva bloques Tetris, bichos Galaga, meteoros y satélites hasta Modo Infinito.',
+          stars: 3,
+          time: '3→5 Carriles · Infinito',
+          type: 'Nave 3D + Oleadas',
+          xpCap: 165
         }
+      ];
+
+      this.activeByteRunner = null;
+
+      this.labsShortcuts = [
+        { id: 'lab-hardware', topic: 'Hardware', icon: '🖥️', title: 'Ensamblaje y Componentes', desc: 'Monta y desmonta la PC respetando dependencias y responde la verificación.', pts: '+150 pts' },
+        { id: 'lab-cisco', topic: 'Redes e Internet', icon: '🐸', title: 'Desafío de Redes y Packet Tracer', desc: 'Juego tipo salto de rana con animaciones en vivo y comandos básicos.', pts: '+180 pts' },
+        { id: 'lab-rj45', topic: 'Redes e Internet', icon: '🔌', title: 'Taller de Redes RJ45', desc: 'Ordena 8 hilos T568A/T568B, corta, poncha y comprueba continuidad.', pts: '+150 pts' },
+        { id: 'lab-code', topic: 'Programación', icon: '🧩', title: 'PSeInt ↔ Python', desc: '7 estructuras con diagramas, casos de prueba y traza de variables.', pts: '+160 pts' },
+        { id: 'lab-bugs', topic: 'Programación', icon: '🐞', title: 'Caza de Bugs', desc: 'Corrige sintaxis, indentación y rangos IPv4 con pruebas automatizadas.', pts: '+160 pts' },
+        { id: 'lab-security', topic: 'Ciberseguridad', icon: '🔐', title: 'Fortaleza Digital', desc: 'Evalúa claves ficticias, patrones y supuestos de resistencia.', pts: '+150 pts' }
       ];
 
       injectMinigamesStyles();
@@ -763,6 +904,10 @@
         cancelAnimationFrame(this.activeRaf);
         this.activeRaf = null;
       }
+      if (this.activeByteRunner && typeof this.activeByteRunner.destroy === 'function') {
+        this.activeByteRunner.destroy();
+        this.activeByteRunner = null;
+      }
     }
 
     addTimer(id) {
@@ -776,10 +921,11 @@
 
     isGameCompleted(gameId) {
       try {
-        if (window.TIQuest?.gamification?.isCompleted) {
-          return window.TIQuest.gamification.isCompleted(gameId);
+        if (window.TIQuest?.gamification) {
+          const rec = window.TIQuest.gamification.getActivityRecord(gameId);
+          return Boolean((rec && rec.passed) || window.TIQuest.gamification.isMinigameCompleted(gameId));
         }
-        return localStorage.getItem(`tiquest_completed_${gameId}`) === 'true';
+        return false;
       } catch (e) {
         return false;
       }
@@ -787,25 +933,22 @@
 
     getBestScore(gameId) {
       try {
-        const val = localStorage.getItem(`tiquest_minigame_${gameId}_best`);
-        return val ? parseInt(val, 10) : null;
+        if (window.TIQuest?.gamification?.getBestScore) {
+          return window.TIQuest.gamification.getBestScore(gameId);
+        }
+        return null;
       } catch (e) {
         return null;
       }
     }
 
     saveBestScore(gameId, score) {
-      try {
-        const prev = this.getBestScore(gameId) || 0;
-        if (score > prev) {
-          localStorage.setItem(`tiquest_minigame_${gameId}_best`, score.toString());
-        }
-        localStorage.setItem(`tiquest_completed_${gameId}`, 'true');
-      } catch (e) {}
+      // Delegado ahora a gamification.recordActivityResult para aislamiento por perfil
+      return score;
     }
 
     // =======================================================================
-    // RENDER ARCADE HUB
+    // RENDER ZONA DE JUEGO / ARCADE HUB (FIGURA 1)
     // =======================================================================
     renderArcadeHub() {
       const hubContainer = document.getElementById('section-arcade');
@@ -814,58 +957,135 @@
       this.clearTimers();
       this.currentGame = null;
 
-      let completedCount = 0;
-      this.gamesMeta.forEach(g => {
-        if (this.isGameCompleted(g.id)) completedCount++;
-      });
+      const gam = window.TIQuest.gamification;
+      const profile = gam ? gam.getProfile() : { name: 'Explorador', xp: 0, badges: [], unlockedFrames: ['frame-none'] };
+      const preferredLevel = gam ? gam.getPreferredLevel() : 'Novato';
+      const framesEarned = Math.max(0, (profile.unlockedFrames || ['frame-none']).length - 1);
 
-      let html = `
-        <div class="mg-hub-wrapper">
-          <div class="mg-hub-banner">
-            <h2>🎮 Salón Arcade TI Quest</h2>
-            <p>Pon a prueba tus destrezas tecnológicas en 10 desafíos interactivos. Cada minijuego otorga entre <strong>50 y 150 puntos de XP</strong>, desbloquea medallas exclusivas y te posiciona en la cima del Ranked Local.</p>
-            <div class="mg-hub-stats-bar">
-              <div class="mg-stat-pill">🏆 Desafíos completados: <strong>${completedCount} / 10</strong></div>
-              <div class="mg-stat-pill">⭐ XP Máxima disponible: <strong>1,500 XP</strong></div>
-              <div class="mg-stat-pill">✨ Modo 100% Interactivo</div>
+      const filters = ['Todos', 'Historia', 'Hardware', 'Sistemas operativos', 'Redes e Internet', 'Programación', 'Ciberseguridad'];
+      const filteredGames = this.gamesMeta.filter((g) => this.selectedFilter === 'Todos' || g.topic === this.selectedFilter);
+      const filteredLabs = this.labsShortcuts.filter((l) => this.selectedFilter === 'Todos' || l.topic === this.selectedFilter);
+
+      const bc = document.getElementById('header-breadcrumb');
+      if (bc) bc.textContent = '· Zona de Juego / Retos y Talleres';
+
+      hubContainer.innerHTML = `
+        <div class="mg-hub-wrapper fade-in">
+          <!-- Hero Amarillo-Naranja Zona de Juego (Figura 1) -->
+          <div class="arcade-hero-fig1">
+            <div>
+              <span class="module-badge">TI QUEST · ZONA DE JUEGO</span>
+              <h1 style="font-size:32px; margin:4px 0 6px 0;">Una nueva aventura.<br>Un nivel más arriba.</h1>
+              <p style="margin:0; color:#2B3E3F; max-width:520px; font-size:14.5px;">
+                Conecta, construye y demuestra lo que sabes. Ahora puedes elegir la dificultad directamente dentro de cada minijuego o taller.
+              </p>
+              <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                <span class="mg-stat-pill">🎚️ Dificultad configurable en cada juego</span>
+                <span class="mg-stat-pill">🏅 Mejores marcas sin duplicados</span>
+              </div>
+            </div>
+            <div style="text-align:center;">
+              <div class="hero-curiosity-sticker" style="margin-bottom:6px;">¡Acepta el reto!</div>
+              <div style="font-size:64px; line-height:1;">🖥️</div>
+              <small style="display:block; font-weight:800; color:#4D3B10; margin-top:4px;">0101 · 1010</small>
             </div>
           </div>
 
-          <div class="mg-grid">
-      `;
-
-      this.gamesMeta.forEach(game => {
-        const isDone = this.isGameCompleted(game.id);
-        const best = this.getBestScore(game.id);
-        const starsHtml = '★'.repeat(game.stars) + '☆'.repeat(3 - game.stars);
-
-        html += `
-          <div class="mg-card ${isDone ? 'completed' : ''}" data-game-id="${game.id}">
-            <div class="mg-card-badge">${isDone ? '✓ Completado' : 'Pendiente'}</div>
-            <div class="mg-card-icon">${game.icon}</div>
-            <h3 class="mg-card-title">${game.num}. ${game.title}</h3>
-            <p class="mg-card-desc">${game.desc}</p>
-            <div class="mg-card-meta">
-              <span>Dificultad: <span class="mg-stars">${starsHtml}</span></span>
-              <span>${best !== null ? `Récord: <strong>${best} pts</strong>` : `⏱️ ${game.time}`}</span>
+          <!-- Franja de Perfil y Métricas -->
+          <div class="arcade-profile-strip">
+            <div>
+              <strong style="font-size:15px; display:block;">¡Tu siguiente descubrimiento te espera, ${profile.name}!</strong>
+              <span style="font-size:12.5px; color:var(--text-secondary);">Entra a cualquier minijuego para elegir tu nivel (Novato, Intermedio, Avanzado o Experto).</span>
             </div>
-            <button class="mg-play-btn" data-start-game="${game.id}">
-              <span>¡Jugar Desafío!</span>
-              <span>➔</span>
-            </button>
+            <div class="arcade-metrics-row">
+              <div class="arcade-metric"><strong>${(profile.xp || 0).toLocaleString('es-ES')}</strong><span>puntos</span></div>
+              <div class="arcade-metric"><strong>${(profile.badges || []).length}/${gam ? Object.keys(gam.getAllBadgeDefinitions()).length : 11}</strong><span>medallas</span></div>
+              <div class="arcade-metric"><strong>${framesEarned}/${gam ? Math.max(1, gam.getFrameDefinitions().length - 1) : 12}</strong><span>marcos</span></div>
+              <button type="button" class="btn btn-cream btn-sm" id="btn-arcade-to-ranked">Mi clasificación →</button>
+            </div>
           </div>
-        `;
-      });
 
-      html += `
+          <!-- CATÁLOGO DE RETOS Y TALLERES -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <div>
+              <div style="font-size:11px; font-weight:900; letter-spacing:1px; color:var(--text-muted);">EXPLORA LOS DESAFÍOS</div>
+              <h2 style="font-size:20px; margin:0;">El laboratorio de los curiosos</h2>
+            </div>
+            <button type="button" class="btn btn-cream btn-sm" data-section="section-quests-hub">Demuestra lo aprendido · Quizzes →</button>
+          </div>
+
+          <div class="arcade-filter-pills">
+            ${filters.map((f) => `
+              <button type="button" class="filter-pill-btn ${this.selectedFilter === f ? 'active' : ''}" data-arcade-filter="${f}">${f}</button>
+            `).join('')}
+          </div>
+
+          <div class="arcade-games-grid">
+            ${filteredLabs.map((lab) => {
+              const rec = gam?.getActivityRecord(lab.id);
+              const done = Boolean(rec && rec.passed);
+              return `
+                <article class="arcade-game-card">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                      <span style="font-size:11px; font-weight:900; color:var(--encarta-green-dark); text-transform:uppercase;">TALLER · ${lab.topic}</span>
+                      <span class="level-status-pill ${done ? 'status-approved' : 'status-available'}">${done ? `Marca: ${rec.bestScore} pts` : lab.pts}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+                      <span style="font-size:28px;">${lab.icon}</span>
+                      <h3 style="font-size:16.5px; margin:0;">${lab.title}</h3>
+                    </div>
+                    <p style="font-size:13px; margin:0;">${lab.desc}</p>
+                  </div>
+                  <button type="button" class="btn btn-encarta-green btn-block" data-open-arcade-lab="${lab.id}">¡Entrar al taller! →</button>
+                </article>
+              `;
+            }).join('')}
+
+            ${filteredGames.map((game) => {
+              const isDone = this.isGameCompleted(game.id);
+              const best = this.getBestScore(game.id);
+              return `
+                <article class="mg-card ${isDone ? 'completed' : ''}" data-game-id="${game.id}">
+                  <div class="mg-card-badge">${isDone ? `✓ Marca: ${best ?? 100} pts` : 'Disponible'}</div>
+                  <div class="mg-card-icon">${game.icon}</div>
+                  <h3 class="mg-card-title">${game.title}</h3>
+                  <p class="mg-card-desc">${game.desc}</p>
+                  <div class="mg-card-meta">
+                    <span>${game.topic}</span>
+                    <span>⏱️ ${game.time}</span>
+                  </div>
+                  <button type="button" class="mg-play-btn" data-start-game="${game.id}">
+                    <span>${isDone ? 'Mejorar marca' : '¡Entrar al reto!'}</span>
+                    <span>→</span>
+                  </button>
+                </article>
+              `;
+            }).join('')}
           </div>
         </div>
       `;
 
-      hubContainer.innerHTML = html;
+      hubContainer.querySelector('#btn-arcade-to-ranked')?.addEventListener('click', () => {
+        window.TIQuest.nav?.navigateTo('section-ranked');
+      });
 
-      // Adjuntar eventos a los botones de juego
-      hubContainer.querySelectorAll('[data-start-game]').forEach(btn => {
+      hubContainer.querySelectorAll('[data-arcade-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          this.selectedFilter = btn.getAttribute('data-arcade-filter');
+          this.renderArcadeHub();
+        });
+      });
+
+      hubContainer.querySelectorAll('[data-open-arcade-lab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lid = btn.getAttribute('data-open-arcade-lab');
+          window.TIQuest.labs?.openLab(lid, gam?.getPreferredLevel() || 'Novato');
+          window.TIQuest.nav?.navigateTo('section-labs');
+        });
+      });
+
+      hubContainer.querySelectorAll('[data-start-game]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           const gId = e.currentTarget.getAttribute('data-start-game');
           audioHelper.playEffect('click');
@@ -874,47 +1094,155 @@
       });
     }
 
-    // =======================================================================
-    // INICIAR MINIJUEGO ESPECÍFICO
-    // =======================================================================
-    startGame(gameId) {
-      this.clearTimers();
-      this.currentGame = gameId;
+    startMinigame(gameId, level = null) {
+      return this.startGame(gameId, level);
+    }
 
-      // Notificar navegación si existe el controlador
-      if (window.TIQuest?.nav?.navigateTo) {
+    getDifficultySpecsForGame(gameId) {
+      const specs = {
+        'game-distro': {
+          Novato:     { icon: '🌱', sub: '6 clásicas · 100s · Con guía', xpCap: 150 },
+          Intermedio: { icon: '💎', sub: '9 SO/distros · 80s · +2 distractores', xpCap: 175 },
+          Avanzado:   { icon: '✦',  sub: '12 servidores/BSD · 65s · Sin pistas', xpCap: 200 },
+          Experto:    { icon: '👑', sub: '15 poco conocidas · 50s · Reto élite', xpCap: 240 }
+        },
+        'game-1': Object.fromEntries(Object.entries(window.TIQuest.desktopQuiz.levels).map(([level, cfg]) => [
+          level, { icon:cfg.icon, xpCap:cfg.xpCap,
+            sub:cfg.counts.reduce((total,n)=>total+n,0) + ' rondas · ' + cfg.seconds + ' s · ' + (cfg.hint ? 'Pista opcional' : 'Sin pista') }
+        ])),
+        'game-5': {
+          Novato:     { icon: '🌱', sub: '6 aleatorias (de 24) · 20s c/u · Con pista', xpCap: 150 },
+          Intermedio: { icon: '💎', sub: '8 aleatorias (de 24) · 15s c/u · Estándar', xpCap: 165 },
+          Avanzado:   { icon: '✦',  sub: '10 aleatorias (de 24) · 11s c/u · Sin pista', xpCap: 185 },
+          Experto:    { icon: '👑', sub: '12 aleatorias (de 24) · 8s c/u · Velocidad', xpCap: 210 }
+        },
+        'game-6': {
+          Novato:     { icon: '🌱', sub: '2 rondas · Sin reloj · Con pista', xpCap: 150 },
+          Intermedio: { icon: '💎', sub: '2 rondas · 90s por ronda', xpCap: 165 },
+          Avanzado:   { icon: '✦',  sub: '2 rondas · 60s · Sin pistas', xpCap: 185 },
+          Experto:    { icon: '👑', sub: '2 rondas · 40s · Cronómetro estricto', xpCap: 210 }
+        },
+        'game-7': {
+          Novato:     { icon: '🌱', sub: '5 casos · Escudo -15% · Con pista', xpCap: 150 },
+          Intermedio: { icon: '💎', sub: '6 casos · Contrasta la solicitud', xpCap: 165 },
+          Avanzado:   { icon: '✦',  sub: '6 casos · Verifica la operación', xpCap: 185 },
+          Experto:    { icon: '👑', sub: '6 casos · Revisa los detalles', xpCap: 210 }
+        },
+        'game-10': {
+          Novato:     { icon: '🌱', sub: 'Con pista técnica · Sin límite', xpCap: 150 },
+          Intermedio: { icon: '💎', sub: 'Modo estándar · Con pista', xpCap: 165 },
+          Avanzado:   { icon: '✦',  sub: 'Sin pistas · Oído técnico', xpCap: 185 },
+          Experto:    { icon: '👑', sub: '14s por audio · Sin pistas', xpCap: 210 }
+        },
+        'game-runner': {
+          Novato:     { icon: '🌱', sub: 'Meta 2,500 pts · 3 escudos · +Infinito', xpCap: 160 },
+          Intermedio: { icon: '💎', sub: 'Meta 5,000 pts · 2 escudos · +Infinito', xpCap: 185 },
+          Avanzado:   { icon: '✦',  sub: 'Meta 8,000 pts · 2 escudos · +Infinito', xpCap: 215 },
+          Experto:    { icon: '👑', sub: 'Meta 12,000 pts · 1 escudo · Turbo', xpCap: 250 }
+        },
+        'game-space': {
+          Novato:     { icon: '🌱', sub: '3 carriles · Meta 2,500 · 3 escudos', xpCap: 165 },
+          Intermedio: { icon: '💎', sub: '3 carriles · Meta 5,000 · 2 escudos', xpCap: 190 },
+          Avanzado:   { icon: '✦',  sub: '4 carriles · Meta 8,000 · 2 escudos', xpCap: 220 },
+          Experto:    { icon: '👑', sub: '5 carriles · Meta 12,000 · 1 escudo', xpCap: 255 }
+        }
+      };
+      return specs[gameId] || specs['game-1'];
+    }
+
+    // =======================================================================
+    // INICIAR MINIJUEGO ESPECÍFICO (CON SELECTOR DE DIFICULTAD INTEGRADO)
+    // =======================================================================
+    startGame(rawGameId, explicitLevel = null) {
+      this.clearTimers();
+      let gameId = String(rawGameId || '');
+      if (/^\d+$/.test(gameId)) gameId = `game-${gameId}`;
+
+      // Redirigir juegos retirados del catálogo (Sec 6 & RF05) hacia su equivalente moderno
+      if (gameId === 'game-2') {
+        window.TIQuest.nav?.navigateTo('section-gallery');
+        return;
+      }
+      if (gameId === 'game-3' || gameId === 'game-9') {
+        window.TIQuest.labs?.openLab('lab-hardware');
+        window.TIQuest.nav?.navigateTo('section-labs');
+        return;
+      }
+      if (gameId === 'game-4') {
+        window.TIQuest.labs?.openLab('lab-cisco');
+        window.TIQuest.nav?.navigateTo('section-labs');
+        return;
+      }
+      if (gameId === 'game-8') {
+        window.TIQuest.labs?.openLab('lab-security');
+        window.TIQuest.nav?.navigateTo('section-labs');
+        return;
+      }
+
+      this.currentGame = gameId;
+      const gam = window.TIQuest?.gamification;
+      const activeLevel = explicitLevel || this.perGameLevels[gameId] || (gam ? gam.getPreferredLevel() : 'Novato') || 'Novato';
+      this.perGameLevels[gameId] = activeLevel;
+      gam?.setPreferredLevel?.(activeLevel);
+
+      if (window.TIQuest?.nav?.navigateTo && window.TIQuest.nav.currentSection !== 'section-minigame') {
         try {
           window.TIQuest.nav.navigateTo('section-minigame');
         } catch (e) {}
-      } else {
-        // Fallback directo por DOM
-        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-        const playSec = document.getElementById('section-minigame');
-        if (playSec) {
-          playSec.classList.add('active');
-          playSec.style.display = 'block';
-        }
-        const arcSec = document.getElementById('section-arcade');
-        if (arcSec) arcSec.style.display = 'none';
       }
 
-      const container = document.getElementById('section-minigame');
-      if (!container) return;
+      const outerContainer = document.getElementById('section-minigame');
+      if (!outerContainer) return;
 
-      container.scrollIntoView({ behavior: 'smooth' });
+      const diffSpecs = this.getDifficultySpecsForGame(gameId);
+      const levelsOrder = ['Novato', 'Intermedio', 'Avanzado', 'Experto'];
 
-      // Enrutar al minijuego correspondiente
+      outerContainer.innerHTML = `
+        <div class="mg-ingame-diff-bar">
+          <div class="mg-ingame-diff-head">
+            <span class="mg-ingame-diff-title">🎚️ Nivel de dificultad del minijuego</span>
+            <span style="font-size:11.5px; font-weight:800; color:#2E6B06;">Hasta ${diffSpecs[activeLevel]?.xpCap || 150} pts en ${activeLevel}</span>
+          </div>
+          <div class="mg-ingame-diff-grid" role="tablist" aria-label="Seleccionar dificultad del minijuego">
+            ${levelsOrder.map((lvl) => {
+              const info = diffSpecs[lvl];
+              const isAct = activeLevel === lvl;
+              return `
+                <button type="button" role="tab" aria-selected="${isAct}" class="mg-diff-option ${isAct ? 'active' : ''}" data-mg-level="${lvl}">
+                  <strong>
+                    <span>${info.icon} ${lvl}</span>
+                    ${isAct ? '<span style="font-size:10.5px; color:#2E6B06;">Activo ✓</span>' : ''}
+                  </strong>
+                  <small>${info.sub}</small>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        <div id="mg-game-stage"></div>
+      `;
+
+      outerContainer.querySelectorAll('[data-mg-level]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextLvl = btn.getAttribute('data-mg-level');
+          if (nextLvl && nextLvl !== activeLevel) {
+            audioHelper.playEffect('tab');
+            this.startGame(gameId, nextLvl);
+          }
+        });
+      });
+
+      const stage = outerContainer.querySelector('#mg-game-stage');
+
       switch (gameId) {
-        case 'game-1': this.runGame1(container); break;
-        case 'game-2': this.runGame2(container); break;
-        case 'game-3': this.runGame3(container); break;
-        case 'game-4': this.runGame4(container); break;
-        case 'game-5': this.runGame5(container); break;
-        case 'game-6': this.runGame6(container); break;
-        case 'game-7': this.runGame7(container); break;
-        case 'game-8': this.runGame8(container); break;
-        case 'game-9': this.runGame9(container); break;
-        case 'game-10': this.runGame10(container); break;
+        case 'game-distro': this.runGameDistro(stage, activeLevel); break;
+        case 'game-1': this.runGame1(stage, activeLevel); break;
+        case 'game-5': this.runGame5(stage, activeLevel); break;
+        case 'game-6': this.runGame6(stage, activeLevel); break;
+        case 'game-7': this.runGame7(stage, activeLevel); break;
+        case 'game-10': this.runGame10(stage, activeLevel); break;
+        case 'game-runner': this.runGameRunner(stage, activeLevel); break;
+        case 'game-space': this.runGameSpace(stage, activeLevel); break;
         default:
           this.renderArcadeHub();
           break;
@@ -922,91 +1250,434 @@
     }
 
     // =======================================================================
-    // FINALIZAR JUEGO Y ENTREGA DE RESULTADOS + XP
+    // ACTIVIDAD FIGURA A2 MEJORADA: ¿QUÉ DISTRO O SO ES? (43 LOGOTIPOS REALES)
+    // - Novato: Las 6 distros clásicas (Mint, Ubuntu, Fedora, Arch, Kali, CachyOS) · 100s
+    // - Intermedio: 9 sistemas y distros populares · 80s · +2 distractores
+    // - Avanzado: 12 servidores, entusiastas y BSD · 65s · +4 distractores · Sin pistas
+    // - Experto: 15 distros poco conocidas / de culto / inmutables · 50s · +6 distractores
     // =======================================================================
-    endGame(gameId, score, maxScore, customMsg = '') {
+    runGameDistro(container, level = 'Novato') {
+      const CATALOG = {
+        novato: [
+          { id: 'mint',   name: 'Linux Mint', family: 'Base Ubuntu · Cinnamon', note: 'Conocida por su facilidad de uso y escritorio verde menta Cinnamon.' },
+          { id: 'ubuntu', name: 'Ubuntu',     family: 'Canonical · Base Debian', note: 'Una de las distribuciones más usadas en escritorio, nube y servidores.' },
+          { id: 'fedora', name: 'Fedora',     family: 'Comunidad Red Hat · RPM', note: 'Integra tecnologías punteras como Wayland, PipeWire y GNOME puro.' },
+          { id: 'arch',   name: 'Arch Linux', family: 'Rolling Release · Pacman', note: 'Minimalista, modular y documentada mediante la famosa Arch Wiki.' },
+          { id: 'kali',   name: 'Kali Linux', family: 'Auditoría y Pentesting', note: 'Especializada en ciberseguridad ofensiva y pruebas de penetración.' },
+          { id: 'cachy',  name: 'CachyOS',    family: 'Base Arch · Optimizada CPU', note: 'Compila paquetes optimizados para microarquitecturas modernas x86-64-v3/v4.' }
+        ],
+        intermedio: [
+          { id: 'windows11', name: 'Windows 11',    family: 'Microsoft · NT Kernel', note: 'Sistema comercial de escritorio con menú centrado y subsistema WSL2.' },
+          { id: 'macos',     name: 'macOS',         family: 'Apple · Base UNIX/Darwin', note: 'Sistema operativo certificado UNIX optimizado para chips Apple Silicon.' },
+          { id: 'android',   name: 'Android',       family: 'Móvil · Kernel Linux', note: 'El sistema móvil más extendido del planeta, basado en el kernel Linux.' },
+          { id: 'debian',    name: 'Debian',        family: 'Sistema Universal · APT', note: 'Proyecto comunitario de 1993 célebre por su estabilidad extrema.' },
+          { id: 'redhat',    name: 'Red Hat (RHEL)', family: 'Empresarial · RPM', note: 'Estándar corporativo en centros de datos empresariales y soporte crítico.' },
+          { id: 'opensuse',  name: 'openSUSE',      family: 'Alemania · YaST / Zypper', note: 'Reconocida por su camaleón Geeko, su herramienta YaST y versión Tumbleweed.' },
+          { id: 'manjaro',   name: 'Manjaro',       family: 'Base Arch · Amigable', note: 'Acerca el ecosistema Rolling Release de Arch con instaladores gráficos.' },
+          { id: 'popos',     name: 'Pop!_OS',       family: 'System76 · Base Ubuntu', note: 'Desarrollada por System76 con enfoque en ciencia, IA y mosaico automático.' }
+        ],
+        avanzado: [
+          { id: 'gentoo',     name: 'Gentoo Linux',    family: 'Compilada · Portage', note: 'Compila el sistema desde código fuente adaptándolo con banderas USE.' },
+          { id: 'alpine',     name: 'Alpine Linux',    family: 'Contenedores · musl', note: 'Ultraligera (~5 MB en contenedores Docker) usando musl libc y BusyBox.' },
+          { id: 'freebsd',    name: 'FreeBSD',         family: 'UNIX BSD · ZFS / Jails', note: 'Sistema derivado de Berkeley UNIX famoso por su pila de red y ZFS.' },
+          { id: 'endeavour',  name: 'EndeavourOS',     family: 'Base Arch · Terminal', note: 'Sucesora espiritual de Antergos, muy fiel a Arch Linux puro.' },
+          { id: 'garuda',     name: 'Garuda Linux',    family: 'Base Arch · Gaming Btrfs', note: 'Orientada a rendimiento y videojuegos con instantáneas automáticas Btrfs.' },
+          { id: 'rocky',      name: 'Rocky Linux',     family: 'Servidor · 1:1 RHEL', note: 'Creada por el fundador original de CentOS para compatibilidad empresarial.' },
+          { id: 'alma',       name: 'AlmaLinux',       family: 'Servidor · ABI RHEL', note: 'Distribución empresarial comunitaria respaldada por CloudLinux.' },
+          { id: 'centos',     name: 'CentOS',          family: 'CentOS Stream · RPM', note: 'Plataforma previa de integración continua del ecosistema Red Hat.' },
+          { id: 'zorin',      name: 'Zorin OS',        family: 'Base Ubuntu · Transición', note: 'Diseñada para facilitar la migración visual desde Windows o macOS.' },
+          { id: 'elementary', name: 'elementary OS',   family: 'Escritorio Pantheon', note: 'Cuida al extremo la coherencia visual con su entorno propio Pantheon.' },
+          { id: 'raspberry',  name: 'Raspberry Pi OS', family: 'ARM SBC · Base Debian', note: 'Sistema oficial optimizado para placas de desarrollo Raspberry Pi.' },
+          { id: 'steamos',    name: 'SteamOS',         family: 'Valve · Arch + Proton', note: 'Impulsa Steam Deck ejecutando juegos de PC mediante la capa Proton.' },
+          { id: 'kubuntu',    name: 'Kubuntu',         family: 'Ubuntu + KDE Plasma', note: 'Sabor oficial de Ubuntu con el escritorio altamente personalizable KDE Plasma.' },
+          { id: 'xubuntu',    name: 'Xubuntu',         family: 'Ubuntu + Xfce ligero', note: 'Combina la base Ubuntu con el escritorio rápido y liviano Xfce.' }
+        ],
+        experto: [
+          { id: 'nixos',     name: 'NixOS',           family: 'Declarativa e Inmutable', note: 'Todo el sistema se define en archivos funcionales reproducibles sin roturas.' },
+          { id: 'void',      name: 'Void Linux',      family: 'Independiente · runit', note: 'Creada desde cero con gestor XBPS y sistema de inicio ultrarrápido runit.' },
+          { id: 'slackware', name: 'Slackware',       family: '1993 · Clásica UNIX-like', note: 'La distribución de Linux en activo más antigua del mundo (Patrick Volkerding).' },
+          { id: 'tails',     name: 'Tails',           family: 'Amnésica · Red Tor', note: 'No deja rastro en el equipo anfitrión y enruta todo el tráfico por Tor.' },
+          { id: 'qubes',     name: 'Qubes OS',        family: 'Aislamiento Xen VMs', note: 'Seguridad mediante compartimentación estricta en máquinas virtuales aisladas.' },
+          { id: 'openbsd',   name: 'OpenBSD',         family: 'BSD · Seguridad Proactiva', note: 'Cuna de OpenSSH y PF, célebre por su auditoría continua de código.' },
+          { id: 'netbsd',    name: 'NetBSD',          family: 'BSD · Multi-arquitectura', note: 'Su lema es "Of course it runs NetBSD" por funcionar en decenas de CPUs.' },
+          { id: 'artix',     name: 'Artix Linux',     family: 'Arch libre de systemd', note: 'Variante de Arch que emplea OpenRC, runit, s6 o dinit en lugar de systemd.' },
+          { id: 'solus',     name: 'Solus',           family: 'Independiente · Budgie', note: 'Distribución independiente creadora del escritorio Budgie y gestor eopkg.' },
+          { id: 'mxlinux',   name: 'MX Linux',        family: 'Base Debian + antiX', note: 'Destaca por sus MX Tools y gran rendimiento en equipos modestos.' },
+          { id: 'deepin',    name: 'Deepin',          family: 'Base Debian · DDE', note: 'Conocida internacionalmente por su entorno gráfico Deepin Desktop (DDE).' },
+          { id: 'asahi',     name: 'Asahi Linux',     family: 'Port Apple Silicon M1/M2', note: 'Proyecto de ingeniería inversa para ejecutar Linux nativo en chips Apple M.' },
+          { id: 'parrot',    name: 'Parrot Security', family: 'Ciberseguridad y Forense', note: 'Suite ligera basada en Debian para auditoría, análisis forense y privacidad.' },
+          { id: 'nobara',    name: 'Nobara Linux',    family: 'Base Fedora · Gaming/Creación', note: 'Mantenida por GloriousEggroll con parches de kernel para gaming y OBS.' },
+          { id: 'lubuntu',   name: 'Lubuntu',         family: 'Ubuntu + LXQt ultraligero', note: 'Pensada para consumir muy poca RAM reviviendo portátiles antiguos.' }
+        ]
+      };
+
+      const ALL_ITEMS = [
+        ...CATALOG.novato,
+        ...CATALOG.intermedio,
+        ...CATALOG.avanzado,
+        ...CATALOG.experto
+      ];
+
+      const LEVEL_CFG = {
+        Novato:     { count: 6,  seconds: 100, distractors: 0, showHint: true,  xpCap: 150 },
+        Intermedio: { count: 9,  seconds: 80,  distractors: 2, showHint: true,  xpCap: 175 },
+        Avanzado:   { count: 12, seconds: 65,  distractors: 4, showHint: false, xpCap: 200 },
+        Experto:    { count: 15, seconds: 50,  distractors: 6, showHint: false, xpCap: 240 }
+      };
+
+      const cfg = LEVEL_CFG[level] || LEVEL_CFG.Novato;
+      const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+      const buildRoundSet = () => {
+        if (level === 'Novato') {
+          // En Novato se conservan exactamente las 6 distros originales con sus logotipos oficiales reales
+          return [...CATALOG.novato];
+        }
+        if (level === 'Intermedio') {
+          const pickedMain = shuffle(CATALOG.intermedio).slice(0, 6);
+          const pickedBase = shuffle(CATALOG.novato).slice(0, 3);
+          return shuffle([...pickedMain, ...pickedBase]);
+        }
+        if (level === 'Avanzado') {
+          const pickedAdv = shuffle(CATALOG.avanzado).slice(0, 10);
+          const pickedMid = shuffle(CATALOG.intermedio).slice(0, 2);
+          return shuffle([...pickedAdv, ...pickedMid]);
+        }
+        // Experto: 15 distros poco conocidas y de culto
+        return shuffle(CATALOG.experto).slice(0, 15);
+      };
+
+      let distros = buildRoundSet();
+      const buildNameBank = (activeList) => {
+        const activeIds = new Set(activeList.map((d) => d.id));
+        const extraPool = shuffle(ALL_ITEMS.filter((item) => !activeIds.has(item.id))).slice(0, cfg.distractors);
+        return shuffle([...activeList, ...extraPool]);
+      };
+
+      let bank = buildNameBank(distros);
+      let assignments = {}; // distroId -> chosenName
+      let selectedName = null;
+      let started = false;
+      let finished = false;
+      let timeLeft = cfg.seconds;
+
+      const buildReviewHTML = () => `
+        <div style="text-align:left; margin: 1rem 0 1.4rem; max-height: 250px; overflow-y: auto; padding: 10px; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 14px;">
+          <div style="font-size: 11.5px; font-weight: 900; text-transform: uppercase; color: #475569; margin-bottom: 8px;">
+            📋 Revisión de Logotipos (${level}):
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(215px, 1fr)); gap:8px;">
+            ${distros.map((d) => {
+              const userAns = assignments[d.id] || 'Sin responder';
+              const ok = userAns === d.name;
+              return `
+                <div style="display:flex; align-items:center; gap:9px; padding:7px 9px; border-radius:10px; background:${ok ? '#ECFDF5' : '#FEF2F2'}; border:1.5px solid ${ok ? '#34D399' : '#FCA5A5'};">
+                  <img src="assets/os-logos/${d.id}.svg?v=11" alt="" width="30" height="30" style="width:30px; height:30px; object-fit:contain; flex-shrink:0;">
+                  <div style="min-width:0; font-size:11.5px; line-height:1.25;">
+                    <strong style="display:block; color:#0F172A;">${ok ? '✅' : '❌'} ${d.name}</strong>
+                    ${ok ? `<span style="color:#047857;">${d.family}</span>` : `<span style="color:#B91C1C;">Tu elección: ${userAns}</span>`}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      const draw = () => {
+        const placedNames = new Set(Object.values(assignments));
+        const assignedCount = Object.keys(assignments).length;
+
+        container.innerHTML = `
+          <div class="mg-play-wrapper fade-in">
+            <div class="mg-play-header">
+              <div class="mg-title-group">
+                <h2>🐧 ¿Qué distro o SO es? · <span style="color:#2E6B06;">${level}</span></h2>
+                <span>Identifica los <strong>${distros.length} logotipos oficiales reales</strong> antes de que termine el tiempo (clic o arrastrar).</span>
+              </div>
+              <div class="mg-header-actions">
+                <span class="mg-round-chip">${assignedCount} / ${distros.length} asignados</span>
+                <span class="mg-timer-chip" id="distro-timer">⏱️ ${timeLeft}s</span>
+                <span class="mg-score-chip">${cfg.xpCap} pts máx.</span>
+                <button type="button" class="mg-btn-sm" id="btn-distro-back">← Volver</button>
+              </div>
+            </div>
+
+            <div class="mg-timer-track">
+              <div class="mg-timer-fill" id="distro-timer-bar" style="width: ${(timeLeft / cfg.seconds) * 100}%;"></div>
+            </div>
+
+            <div class="mg-game-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <p style="margin:0; font-size:13.5px;">
+                  ${started
+                    ? (selectedName
+                      ? `📌 Seleccionado: <strong style="color:#B45309;">${selectedName}</strong> — pulsa ahora sobre la tarjeta del logotipo correspondiente.`
+                      : 'Elige un nombre del banco inferior y pulsa su logotipo (o arrástralo). Pulsa una tarjeta ya asignada si deseas cambiarla.')
+                    : `Observa los <strong>${distros.length} logotipos reales</strong> (${cfg.distractors > 0 ? `banco con ${bank.length} opciones` : 'sin distractores'}) y pulsa <strong>Comenzar desafío</strong> para iniciar el cronómetro de <strong>${cfg.seconds}s</strong>.`}
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  ${!started && level !== 'Novato' ? `<button type="button" class="btn btn-secondary btn-sm" id="btn-distro-reroll">🎲 Mezclar otros logos</button>` : ''}
+                  ${!started ? `<button type="button" class="mg-play-btn" id="btn-distro-start">Comenzar desafío (${cfg.seconds}s) ↗</button>` : ''}
+                </div>
+              </div>
+
+              <div class="distro-cards-grid ${distros.length >= 15 ? 'cols-5' : distros.length >= 12 ? 'cols-4' : 'cols-3'}">
+                ${distros.map((d, idx) => {
+                  const placed = assignments[d.id];
+                  return `
+                    <div class="drop-zone distro-logo-card ${placed ? 'placed' : ''} ${selectedName ? 'ready-target' : ''}" data-distro-slot="${d.id}">
+                      <div class="distro-logo-index">${String(idx + 1).padStart(2, '0')}</div>
+                      <div class="distro-logo-pedestal">
+                        <img
+                          class="distro-logo-img"
+                          src="assets/os-logos/${d.id}.svg?v=11"
+                          alt="Logotipo misterioso ${idx + 1}"
+                          width="46"
+                          height="46"
+                          draggable="false"
+                        >
+                      </div>
+                      ${cfg.showHint ? `<div class="distro-family-hint">${d.family}</div>` : ''}
+                      <button type="button" class="distro-name-slot ${placed ? 'filled' : ''}" data-distro-btn="${d.id}" aria-label="${placed ? `Cambiar nombre de ${d.name}` : 'Escribir nombre aquí'}" ${!started || finished ? 'disabled' : ''}>
+                        ${placed ? `✓ ${placed}` : ''}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div style="background:var(--bg-card-alt); border:1.5px solid var(--border-color); border-radius:14px; padding:13px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                  <strong style="font-size:12px; text-transform:uppercase; color:var(--text-muted);">
+                    Banco de Sistemas Operativos y Distribuciones (${bank.length} opciones):
+                  </strong>
+                  ${cfg.distractors > 0 ? `<span style="font-size:11px; font-weight:700; color:#B45309;">⚠️ Incluye ${cfg.distractors} nombres distractores</span>` : ''}
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:7px;">
+                  ${bank.map((b) => {
+                    const used = placedNames.has(b.name);
+                    const isSel = selectedName === b.name;
+                    return `
+                      <button
+                        type="button"
+                        class="btn btn-sm ${isSel ? 'btn-gold' : used ? 'btn-cream' : 'btn-secondary'}"
+                        draggable="${started && !used}"
+                        data-distro-name="${b.name}"
+                        ${!started || used || finished ? 'disabled' : ''}
+                      >
+                        ⋮⋮ ${b.name}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              ${started && assignedCount === distros.length ? `
+                <div class="text-center mt-2">
+                  <button type="button" class="btn btn-encarta-green btn-lg" id="btn-distro-submit">
+                    Comprobar los ${distros.length} logotipos (${level}) ✓
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+
+        container.querySelector('#btn-distro-back')?.addEventListener('click', () => {
+          this.clearTimers();
+          window.TIQuest.nav?.navigateTo('section-arcade');
+          this.renderArcadeHub();
+        });
+
+        container.querySelector('#btn-distro-reroll')?.addEventListener('click', () => {
+          audioHelper.playEffect('click');
+          distros = buildRoundSet();
+          bank = buildNameBank(distros);
+          assignments = {};
+          selectedName = null;
+          draw();
+        });
+
+        container.querySelector('#btn-distro-start')?.addEventListener('click', () => {
+          started = true;
+          audioHelper.playEffect('select');
+          this.addTimer(setInterval(() => {
+            timeLeft--;
+            const el = document.getElementById('distro-timer');
+            const bar = document.getElementById('distro-timer-bar');
+            if (el) el.textContent = `⏱️ ${timeLeft}s`;
+            if (bar) bar.style.width = `${Math.max(0, (timeLeft / cfg.seconds) * 100)}%`;
+            if (timeLeft <= 0) {
+              this.clearTimers();
+              finished = true;
+              let correctOnTimeout = 0;
+              distros.forEach((d) => {
+                if (assignments[d.id] === d.name) correctOnTimeout++;
+              });
+              this.endGame(
+                'game-distro',
+                correctOnTimeout,
+                distros.length,
+                `Se agotó el límite de ${cfg.seconds}s en nivel ${level} (llevabas ${correctOnTimeout}/${distros.length} correctos).`,
+                true,
+                { xpCapOverride: cfg.xpCap, extraHtml: buildReviewHTML() }
+              );
+            }
+          }, 1000));
+          draw();
+        });
+
+        container.querySelectorAll('[data-distro-name]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const clicked = btn.getAttribute('data-distro-name');
+            selectedName = selectedName === clicked ? null : clicked;
+            draw();
+          });
+          btn.addEventListener('dragstart', (e) => {
+            selectedName = btn.getAttribute('data-distro-name');
+            e.dataTransfer?.setData('text/plain', selectedName);
+          });
+        });
+
+        const placeName = (distroId, nameVal) => {
+          if (!nameVal || !started || finished) return;
+          // Evitar que un mismo nombre quede duplicado en dos casillas
+          Object.keys(assignments).forEach((k) => {
+            if (assignments[k] === nameVal) delete assignments[k];
+          });
+          assignments[distroId] = nameVal;
+          selectedName = null;
+          audioHelper.playEffect('click');
+          draw();
+        };
+
+        container.querySelectorAll('[data-distro-btn]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const did = btn.getAttribute('data-distro-btn');
+            if (selectedName) {
+              placeName(did, selectedName);
+            } else if (assignments[did]) {
+              delete assignments[did];
+              audioHelper.playEffect('click');
+              draw();
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-distro-slot]').forEach((slot) => {
+          slot.addEventListener('click', (e) => {
+            if (e.target.closest('[data-distro-btn]')) return;
+            if (!started || finished) return;
+            const did = slot.getAttribute('data-distro-slot');
+            if (selectedName) {
+              placeName(did, selectedName);
+            }
+          });
+          slot.addEventListener('dragover', (e) => e.preventDefault());
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const val = e.dataTransfer?.getData('text/plain') || selectedName;
+            placeName(slot.getAttribute('data-distro-slot'), val);
+          });
+        });
+
+        container.querySelector('#btn-distro-submit')?.addEventListener('click', () => {
+          this.clearTimers();
+          finished = true;
+          let correct = 0;
+          distros.forEach((d) => {
+            if (assignments[d.id] === d.name) correct++;
+          });
+          this.endGame(
+            'game-distro',
+            correct,
+            distros.length,
+            `Nivel ${level}: identificaste ${correct} de ${distros.length} sistemas operativos y distribuciones con ${timeLeft}s restantes.`,
+            false,
+            { xpCapOverride: cfg.xpCap, extraHtml: buildReviewHTML() }
+          );
+        });
+      };
+
+      draw();
+    }
+
+    // =======================================================================
+    // FINALIZAR JUEGO Y ENTREGA DE RESULTADOS IDEMPOTENTES
+    // =======================================================================
+    endGame(gameId, score, maxScore, customMsg = '', timedOut = false, extraOpts = {}) {
       this.clearTimers();
-      const meta = this.gamesMeta.find(g => g.id === gameId) || { title: 'Minijuego', icon: '🎮' };
-      
-      const ratio = maxScore > 0 ? (score / maxScore) : 1;
-      const baseXP = 50;
-      const bonusXP = Math.round(100 * ratio);
-      const totalXP = baseXP + bonusXP;
+      const activeLvl = this.perGameLevels[gameId] || 'Novato';
+      const diffSpec = this.getDifficultySpecsForGame(gameId)?.[activeLvl];
+      const meta = this.gamesMeta.find(g => g.id === gameId) || { title: 'Desafío', icon: '🎮', xpCap: 150 };
+      const ratio = (!timedOut && maxScore > 0) ? (score / maxScore) : 0;
+      const xpCap = extraOpts.xpCapOverride || diffSpec?.xpCap || meta.xpCap || 150;
+      const passed = !timedOut && ratio >= 0.5;
 
-      // Guardar puntaje
-      this.saveBestScore(gameId, score);
-
-      // Notificar al sistema de gamificación de TI Quest
-      if (window.TIQuest?.gamification?.addXP) {
-        try {
-          window.TIQuest.gamification.addXP(totalXP, `Minijuego: ${meta.title}`);
-        } catch (e) {}
-      }
-      if (window.TIQuest?.gamification?.markMinigameCompleted) {
-        try {
-          window.TIQuest.gamification.markMinigameCompleted(gameId);
-        } catch (e) {}
-      }
-
-      // Reproducir fanfarria triunfal
-      audioHelper.playEffect('fanfare');
-
-      let feedbackTitle = '¡Misión Cumplida!';
-      let feedbackSub = 'Has demostrado gran conocimiento informático.';
-      let badgeEmoji = '🏅';
-
-      if (ratio >= 0.9) {
-        feedbackTitle = '¡Rendimiento Sobresaliente! 🌟';
-        feedbackSub = '¡Dominio total del desafío! Eres un experto certificado.';
-        badgeEmoji = '🏆';
-      } else if (ratio >= 0.6) {
-        feedbackTitle = '¡Buen Trabajo Técnico! 👍';
-        feedbackSub = 'Gran esfuerzo con respuestas muy sólidas.';
-        badgeEmoji = '⭐';
-      } else {
-        feedbackTitle = '¡Práctica Completada! 💡';
-        feedbackSub = 'Sigue practicando para perfeccionar tus destrezas.';
-        badgeEmoji = '🎯';
+      let rewardInfo = { xpAwarded: 0, improved: false, bestScore: score };
+      if (!timedOut && window.TIQuest?.gamification?.recordActivityResult) {
+        rewardInfo = window.TIQuest.gamification.recordActivityResult({
+          id: gameId,
+          type: 'minigame',
+          score: Math.round(ratio * xpCap),
+          maxScore: xpCap,
+          xpCap,
+          passed,
+          isPractice: false,
+          title: `${meta.title} (${activeLvl})`
+        });
       }
 
-      const container = document.getElementById('section-minigame');
+      if (passed && window.TIQuest._pendingModulePractice && window.TIQuest.gamification) {
+        window.TIQuest.gamification.markModulePracticePassed(window.TIQuest._pendingModulePractice, Math.round(ratio * 100));
+        window.TIQuest._pendingModulePractice = null;
+      }
+
+      audioHelper.playEffect(passed ? 'fanfare' : 'wrong');
+
+      let feedbackTitle = timedOut ? '⏱️ Tiempo agotado' : ratio >= 0.9 ? '¡Rendimiento Sobresaliente! 🌟' : passed ? '¡Buen Trabajo Técnico! 👍' : '¡Sigue practicando! 💡';
+      let feedbackSub = timedOut
+        ? 'Este intento obtuvo 0 puntos, pero tus logros anteriores permanecen intactos.'
+        : (rewardInfo.rewardStatusText || 'Primera victoria suma 100% XP; repasos aprobados (≥70%) otorgan +10 XP máx. 2 veces.');
+
+      const container = document.getElementById('mg-game-stage') || document.getElementById('section-minigame');
       if (!container) return;
 
       container.innerHTML = `
         <div class="mg-play-wrapper">
           <div class="mg-game-box">
-            <div class="mg-screen-result">
-              <div style="font-size: 5rem; margin-bottom: 0.5rem;">${badgeEmoji}</div>
-              <h2 style="font-size: 2rem; color: #0f172a; margin-bottom: 0.5rem;">${feedbackTitle}</h2>
-              <p style="color: #64748b; font-size: 1.1rem; margin-bottom: 1.5rem;">${feedbackSub} ${customMsg}</p>
+            <div class="mg-screen-result" style="max-width: 760px;">
+              <div style="font-size: 4.2rem; margin-bottom: 0.4rem;">${passed ? '🏆' : '🎯'}</div>
+              <h2 style="font-size: 1.8rem; color: #1E3538; margin-bottom: 0.4rem;">${feedbackTitle}</h2>
+              <p style="color: #485E60; font-size: 1rem; margin-bottom: 1.1rem;">${customMsg} ${feedbackSub}</p>
 
-              <div style="background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem;">
-                <div style="display: flex; justify-content: space-around; margin-bottom: 1rem;">
+              <div style="background: #FBF9F0; border: 2px dashed #D8CEA6; border-radius: 16px; padding: 1.2rem; margin-bottom: 1.2rem;">
+                <div style="display: flex; justify-content: space-around; gap:12px; flex-wrap:wrap;">
                   <div>
-                    <div style="font-size: 0.85rem; color: #64748b; text-transform: uppercase; font-weight: 700;">Aciertos</div>
-                    <div style="font-size: 2rem; font-weight: 800; color: #0284c7;">${score} / ${maxScore}</div>
+                    <div style="font-size: 0.8rem; color: #6C8082; text-transform: uppercase; font-weight: 800;">Dificultad</div>
+                    <div style="font-size: 1.45rem; font-weight: 900; color: #2E6B06;">${activeLvl}</div>
                   </div>
                   <div>
-                    <div style="font-size: 0.85rem; color: #64748b; text-transform: uppercase; font-weight: 700;">Porcentaje</div>
-                    <div style="font-size: 2rem; font-weight: 800; color: #10b981;">${Math.round(ratio * 100)}%</div>
+                    <div style="font-size: 0.8rem; color: #6C8082; text-transform: uppercase; font-weight: 800;">Aciertos</div>
+                    <div style="font-size: 1.8rem; font-weight: 900; color: #136B69;">${score} / ${maxScore}</div>
                   </div>
                   <div>
-                    <div style="font-size: 0.85rem; color: #64748b; text-transform: uppercase; font-weight: 700;">XP Ganada</div>
-                    <div style="font-size: 2rem; font-weight: 800; color: #f59e0b;">+${totalXP} XP</div>
+                    <div style="font-size: 0.8rem; color: #6C8082; text-transform: uppercase; font-weight: 800;">Mejor marca</div>
+                    <div style="font-size: 1.8rem; font-weight: 900; color: #438A09;">${rewardInfo.bestScore} pts</div>
                   </div>
-                </div>
-                <div style="font-size: 0.88rem; color: #64748b;">
-                  Base: <strong>${baseXP} XP</strong> + Bonificación por Aciertos: <strong>${bonusXP} XP</strong>
+                  <div>
+                    <div style="font-size: 0.8rem; color: #6C8082; text-transform: uppercase; font-weight: 800;">Puntos nuevos</div>
+                    <div style="font-size: 1.8rem; font-weight: 900; color: #D97706;">+${rewardInfo.xpAwarded} pts</div>
+                  </div>
                 </div>
               </div>
 
+              ${extraOpts.extraHtml || ''}
+
               <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <button class="mg-play-btn" id="mg-btn-replay" style="background: #475569;">
-                  <span>🔄 Reintentar</span>
-                </button>
-                <button class="mg-play-btn" id="mg-btn-hub">
-                  <span>🎮 Volver al Arcade</span>
-                </button>
+                <button type="button" class="btn btn-secondary" id="mg-btn-replay">🔄 Reintentar en ${activeLvl}</button>
+                <button type="button" class="mg-play-btn" id="mg-btn-hub">🎮 Volver a Zona de Juego</button>
               </div>
             </div>
           </div>
@@ -1015,20 +1686,13 @@
 
       document.getElementById('mg-btn-replay')?.addEventListener('click', () => {
         audioHelper.playEffect('click');
-        this.startGame(gameId);
+        this.startGame(gameId, activeLvl);
       });
 
       document.getElementById('mg-btn-hub')?.addEventListener('click', () => {
         audioHelper.playEffect('click');
         if (window.TIQuest?.nav?.navigateTo) {
           window.TIQuest.nav.navigateTo('section-arcade');
-        } else {
-          document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-          const arc = document.getElementById('section-arcade');
-          if (arc) {
-            arc.classList.add('active');
-            arc.style.display = 'block';
-          }
         }
         this.renderArcadeHub();
       });
@@ -1092,341 +1756,172 @@
     // =======================================================================
     // MINIJUEGO 1: Completa el SO por su Imagen
     // =======================================================================
-    runGame1(container) {
-      const rounds = [
-        {
-          name: 'WINDOWS XP',
-          masked: 'W _ N D _ W S   X _',
-          blanks: ['I', 'O', 'P'],
-          hint: 'Lanzado por Microsoft en 2001, su nombre en código fue Whistler y su fondo Bliss es una fotografía real de colinas verdes en California.',
-          renderVisual: () => `
-            <div style="width: 100%; height: 210px; background: linear-gradient(180deg, #1e70e9 0%, #4da5fb 50%, #87ceeb 65%, #3cb043 66%, #1b8a24 100%); border-radius: 14px; position: relative; overflow: hidden; box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);">
-              <!-- Nubes estilizadas -->
-              <div style="position: absolute; top: 20px; left: 40px; width: 80px; height: 30px; background: rgba(255,255,255,0.85); border-radius: 50px;"></div>
-              <div style="position: absolute; top: 12px; left: 65px; width: 45px; height: 40px; background: rgba(255,255,255,0.85); border-radius: 50%;"></div>
-              <div style="position: absolute; top: 40px; right: 80px; width: 100px; height: 26px; background: rgba(255,255,255,0.7); border-radius: 50px;"></div>
-              <!-- Colina verde Bliss -->
-              <svg viewBox="0 0 500 200" preserveAspectRatio="none" style="position: absolute; bottom: 30px; left: 0; width: 100%; height: 110px;">
-                <path d="M0,120 Q150,40 320,90 T500,60 L500,200 L0,200 Z" fill="#2e7d32" opacity="0.9" />
-                <path d="M0,150 Q180,70 380,110 T500,90 L500,200 L0,200 Z" fill="#388e3c" />
-              </svg>
-              <!-- Barra de tareas clásica azul y botón verde Inicio -->
-              <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 32px; background: linear-gradient(180deg, #245edb 0%, #1941a5 100%); display: flex; align-items: center; padding: 0 8px; justify-content: space-between;">
-                <div style="background: linear-gradient(180deg, #44b93b 0%, #2f8e28 100%); color: white; font-weight: bold; font-style: italic; font-size: 0.85rem; padding: 3px 12px; border-radius: 0 10px 10px 0; display: flex; align-items: center; gap: 4px; box-shadow: 1px 1px 3px rgba(0,0,0,0.4);">
-                  <span style="font-size: 0.9rem;">⊞</span> inicio
-                </div>
-                <div style="background: #0f2c79; color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px;">12:00 PM</div>
-              </div>
-            </div>
-          `
-        },
-        {
-          name: 'LINUX MINT',
-          masked: 'L _ N _ X   M _ N T',
-          blanks: ['I', 'U', 'I'],
-          hint: 'Popular distribución basada en Ubuntu conocida por su elegancia, estabilidad y el entorno de escritorio Cinnamon con tono verde menta.',
-          renderVisual: () => `
-            <div style="width: 100%; height: 210px; background: radial-gradient(circle at center, #2e4a38 0%, #152219 100%); border-radius: 14px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);">
-              <div style="width: 100px; height: 100px; border-radius: 20px; background: #87cf3e; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 4px solid #ffffff;">
-                <span style="font-family: monospace; font-size: 3rem; font-weight: 900; color: #1e3a1e;">LM</span>
-              </div>
-              <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 32px; background: #222222; border-top: 2px solid #87cf3e; display: flex; align-items: center; padding: 0 10px;">
-                <span style="background: #87cf3e; color: #111; font-weight: bold; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px;">Menú</span>
-              </div>
-            </div>
-          `
-        },
-        {
-          name: 'UBUNTU',
-          masked: 'U B _ N T _',
-          blanks: ['U', 'U'],
-          hint: 'Distribución Linux creada por Mark Shuttleworth y Canonical; su nombre proviene de una filosofía africana de solidaridad.',
-          renderVisual: () => `
-            <div style="width: 100%; height: 210px; background: linear-gradient(135deg, #77216F 0%, #5E2750 40%, #E95420 100%); border-radius: 14px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);">
-              <!-- Logo Círculo de Amigos de Ubuntu -->
-              <svg width="110" height="110" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="#ffffff" stroke-width="8" opacity="0.9" />
-                <circle cx="50" cy="16" r="8" fill="#E95420" stroke="#fff" stroke-width="2" />
-                <circle cx="20" cy="67" r="8" fill="#E95420" stroke="#fff" stroke-width="2" />
-                <circle cx="80" cy="67" r="8" fill="#E95420" stroke="#fff" stroke-width="2" />
-              </svg>
-              <!-- Dock lateral estilo Unity/GNOME -->
-              <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 36px; background: rgba(0,0,0,0.45); display: flex; flex-direction: column; align-items: center; padding-top: 10px; gap: 8px;">
-                <div style="width: 22px; height: 22px; border-radius: 6px; background: #E95420;"></div>
-                <div style="width: 22px; height: 22px; border-radius: 6px; background: #38bdf8;"></div>
-                <div style="width: 22px; height: 22px; border-radius: 6px; background: #e2e8f0;"></div>
-              </div>
-            </div>
-          `
-        },
-        {
-          name: 'MACOS',
-          masked: 'M _ C _ S',
-          blanks: ['A', 'O'],
-          hint: 'Sistema operativo Unix de Apple para ordenadores Macintosh, famoso por su barra de menús superior y su dock flotante con efecto aumento.',
-          renderVisual: () => `
-            <div style="width: 100%; height: 210px; background: linear-gradient(180deg, #f97316 0%, #ec4899 50%, #3b82f6 100%); border-radius: 14px; position: relative; overflow: hidden; box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);">
-              <!-- Barra superior de menús Apple -->
-              <div style="height: 24px; background: rgba(255,255,255,0.7); backdrop-filter: blur(8px); display: flex; align-items: center; padding: 0 12px; gap: 12px; font-size: 0.75rem; font-weight: 600; color: #1e293b;">
-                <span style="font-size: 0.95rem;"></span>
-                <span>Finder</span>
-                <span>Archivo</span>
-                <span>Edición</span>
-                <span>Visualización</span>
-              </div>
-              <!-- Dock flotante característico de macOS -->
-              <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.4); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.6); padding: 6px 14px; border-radius: 16px; display: flex; gap: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
-                <div style="width: 28px; height: 28px; border-radius: 8px; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">📂</div>
-                <div style="width: 28px; height: 28px; border-radius: 8px; background: #06b6d4; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">🧭</div>
-                <div style="width: 28px; height: 28px; border-radius: 8px; background: #22c55e; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">💬</div>
-                <div style="width: 28px; height: 28px; border-radius: 8px; background: #f43f5e; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">🎵</div>
-              </div>
-            </div>
-          `
-        },
-        {
-          name: 'ANDROID',
-          masked: 'A N D R _ _ D',
-          blanks: ['O', 'I'],
-          hint: 'El sistema operativo móvil de código abierto desarrollado por Google, cuyo logotipo es el amigable robot verde Bugdroid.',
-          renderVisual: () => `
-            <div style="width: 100%; height: 210px; background: #0d1b2a; border-radius: 14px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);">
-              <!-- Mascota Bugdroid de Android en SVG -->
-              <svg width="100" height="90" viewBox="0 0 100 90">
-                <!-- Antenas -->
-                <line x1="35" y1="20" x2="25" y2="5" stroke="#3DDC84" stroke-width="4" stroke-linecap="round"/>
-                <line x1="65" y1="20" x2="75" y2="5" stroke="#3DDC84" stroke-width="4" stroke-linecap="round"/>
-                <!-- Cabeza semicircular -->
-                <path d="M 20 40 A 30 30 0 0 1 80 40 Z" fill="#3DDC84" />
-                <!-- Ojos -->
-                <circle cx="38" cy="28" r="3.5" fill="#ffffff"/>
-                <circle cx="62" cy="28" r="3.5" fill="#ffffff"/>
-                <!-- Cuerpo -->
-                <rect x="22" y="44" width="56" height="38" rx="8" fill="#3DDC84"/>
-              </svg>
-              <!-- Barra de navegación inferior móvil -->
-              <div style="position: absolute; bottom: 8px; display: flex; gap: 40px; color: #94a3b8; font-size: 0.9rem;">
-                <span>◀</span>
-                <span>●</span>
-                <span>■</span>
-              </div>
-            </div>
-          `
-        },
-        {
-          name: 'WINDOWS 95',
-          masked: 'W _ N D O W S   _ 5',
-          blanks: ['I', '9'],
-          hint: 'Revolucionó la computación en 1995 introduciendo la arquitectura de 32 bits, el botón de Inicio y la célebre melodía de Brian Eno.',
-          renderVisual: () => `
-            <div style="width: 100%; height: 210px; background: #008080; border-radius: 14px; position: relative; overflow: hidden; box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);">
-              <!-- Ventana clásica gris 3D -->
-              <div style="position: absolute; top: 25px; left: 50%; transform: translateX(-50%); width: 240px; background: #c0c0c0; border: 2px solid #ffffff; border-right-color: #000; border-bottom-color: #000; box-shadow: 2px 2px 6px rgba(0,0,0,0.4);">
-                <div style="background: #000080; color: #fff; padding: 3px 6px; font-size: 0.75rem; font-weight: bold; display: flex; justify-content: space-between;">
-                  <span>Mi PC</span>
-                  <div style="background: #c0c0c0; color: #000; width: 14px; height: 12px; text-align: center; font-size: 0.65rem; border: 1px solid #fff; border-right-color: #000; border-bottom-color: #000;">✕</div>
-                </div>
-                <div style="padding: 10px; font-size: 0.75rem; color: #000;">
-                  💾 Disco local (C:)<br>
-                  💿 Unidad de CD-ROM (D:)
-                </div>
-              </div>
-              <!-- Barra de tareas retro Windows 95 -->
-              <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 32px; background: #c0c0c0; border-top: 2px solid #ffffff; display: flex; align-items: center; padding: 0 6px; justify-content: space-between;">
-                <div style="background: #c0c0c0; border: 2px solid #ffffff; border-right-color: #000; border-bottom-color: #000; padding: 2px 8px; font-weight: bold; font-size: 0.8rem; display: flex; align-items: center; gap: 4px;">
-                  <span style="color: #c00;">⊞</span> Inicio
-                </div>
-                <div style="border: 2px solid #808080; border-right-color: #fff; border-bottom-color: #fff; padding: 2px 6px; font-size: 0.75rem;">12:00</div>
-              </div>
-            </div>
-          `
-        }
-      ];
-
-      let currentRound = 0;
+    runGame1(container, level = 'Novato') {
+      const library = window.TIQuest.desktopQuiz;
+      const settings = library.levels[level];
+      const rounds = library.deal(level);
+      let roundIndex = 0;
       let score = 0;
-      let timeLeft = 30;
-      let timerInterval = null;
+      const results = [];
 
       const renderRound = () => {
-        if (currentRound >= rounds.length) {
-          this.endGame('game-1', score, rounds.length);
-          return;
-        }
-
-        const r = rounds[currentRound];
-        timeLeft = 30;
-
+        const entry = rounds[roundIndex];
+        const name = entry.name.toUpperCase();
+        const hidden = library.mask(name, settings.fraction);
+        let remaining = settings.seconds;
+        let settled = false;
+        let interval;
+        let imageAvailable = Boolean(entry.photo);
+        const inputs = [];
         container.innerHTML = `
-          <div class="mg-play-wrapper">
+          <div class="mg-play-wrapper desk-game">
             <div class="mg-play-header">
               <div class="mg-title-group">
-                <h2>🖥️ Completa el SO por su Imagen</h2>
-                <span>Observa el entorno de escritorio y completa las letras faltantes</span>
+                <h2>Completa el SO por su imagen · ${level}</h2>
+                <span>Observa la interfaz y completa los caracteres que faltan.</span>
               </div>
               <div class="mg-header-actions">
-                <div class="mg-round-chip">Ronda ${currentRound + 1} / ${rounds.length}</div>
-                <div class="mg-score-chip">Puntos: ${score}</div>
-                <div class="mg-timer-chip" id="mg-timer-text">⏱️ 30s</div>
-                <button class="mg-btn-sm mg-btn-hint" id="mg-hint-btn">🤖 Pista IA</button>
+                <span class="mg-round-chip">Ronda ${roundIndex + 1} / ${rounds.length}</span>
+                <span class="mg-score-chip">Puntos: ${score}</span>
+                <span class="mg-timer-chip" data-clock>${remaining} s</span>
               </div>
             </div>
-
-            <div class="mg-timer-track">
-              <div class="mg-timer-fill" id="mg-timer-bar" style="width: 100%;"></div>
-            </div>
-
-            <div class="mg-game-box" id="mg-game-box">
-              <div style="max-width: 600px; margin: 0 auto; width: 100%;">
-                ${r.renderVisual()}
-
-                <div style="margin-top: 1.8rem; text-align: center;">
-                  <div style="font-size: 0.95rem; color: #64748b; margin-bottom: 0.8rem; font-weight: 600;">
-                    NOMBRE DEL SISTEMA OPERATIVO:
-                  </div>
-
-                  <!-- Campos de entrada de letras -->
-                  <div id="mg-letter-slots" style="display: flex; justify-content: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
-                    <!-- Se inyecta dinámicamente -->
-                  </div>
-
-                  <div style="display: flex; gap: 1rem; justify-content: center;">
-                    <button class="mg-play-btn" id="mg-btn-submit" style="min-width: 180px;">
-                      <span>Comprobar Respuesta</span>
-                    </button>
-                  </div>
+            <div class="mg-timer-track"><div class="mg-timer-fill" data-bar></div></div>
+            <div class="mg-game-box desk-box">
+              <div class="desk-visual-tools" role="group" aria-label="Vista del escritorio">
+                <button type="button" data-view="art">Ilustración</button>
+                ${imageAvailable ? '<button type="button" data-view="photo">' + (entry.isPhotograph ? 'Fotografía real' : 'Captura real') + '</button>' : ''}
+              </div>
+              <div class="desk-frame" data-frame></div>
+              <form class="desk-form" autocomplete="off">
+                <div class="desk-caption" id="desk-answer-label">Nombre del sistema operativo</div>
+                <div class="desk-letters" aria-labelledby="desk-answer-label" role="group"></div>
+                <div class="desk-actions">
+                  <button type="submit" class="mg-play-btn">Comprobar respuesta</button>
+                  ${settings.hint ? '<button type="button" data-hint class="mg-btn-sm mg-btn-hint" aria-expanded="false">Ver pista</button>' : ''}
                 </div>
-              </div>
+              </form>
+              <p class="desk-hint" hidden></p>
+              <p class="desk-feedback" role="status"></p>
             </div>
-          </div>
-        `;
-
-        document.getElementById('mg-hint-btn')?.addEventListener('click', () => {
-          this.showAIHint(`Pista sobre ${r.name}`, r.hint);
-        });
-
-        // Construir slots interactivos de letras
-        const slotsContainer = document.getElementById('mg-letter-slots');
-        let blankIndex = 0;
-        const inputsRef = [];
-
-        for (let i = 0; i < r.masked.length; i++) {
-          const char = r.masked[i];
-          if (char === ' ') {
-            const space = document.createElement('div');
-            space.style.width = '14px';
-            slotsContainer.appendChild(space);
-          } else if (char === '_') {
-            const targetChar = r.blanks[blankIndex];
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.maxLength = 1;
-            input.dataset.target = targetChar;
-            input.style.width = '42px';
-            input.style.height = '48px';
-            input.style.fontSize = '1.4rem';
-            input.style.fontWeight = '800';
-            input.style.textAlign = 'center';
-            input.style.textTransform = 'uppercase';
-            input.style.border = '2px solid #0284c7';
-            input.style.borderRadius = '10px';
-            input.style.background = '#f0f9ff';
-            input.style.color = '#0369a1';
-            input.style.outline = 'none';
-
-            input.addEventListener('input', (e) => {
-              if (input.value.length === 1) {
-                const next = inputsRef[inputsRef.indexOf(input) + 1];
-                if (next) next.focus();
-              }
-            });
-
-            input.addEventListener('keydown', (e) => {
-              if (e.key === 'Backspace' && !input.value) {
-                const prev = inputsRef[inputsRef.indexOf(input) - 1];
-                if (prev) prev.focus();
-              } else if (e.key === 'Enter') {
-                checkAnswer();
-              }
-            });
-
-            slotsContainer.appendChild(input);
-            inputsRef.push(input);
-            blankIndex++;
-          } else {
-            const staticChar = document.createElement('div');
-            staticChar.textContent = char;
-            staticChar.style.width = '42px';
-            staticChar.style.height = '48px';
-            staticChar.style.display = 'flex';
-            staticChar.style.alignItems = 'center';
-            staticChar.style.justifyContent = 'center';
-            staticChar.style.fontSize = '1.4rem';
-            staticChar.style.fontWeight = '800';
-            staticChar.style.background = '#e2e8f0';
-            staticChar.style.color = '#334155';
-            staticChar.style.borderRadius = '10px';
-            slotsContainer.appendChild(staticChar);
+          </div>`;
+        const find = selector => container.querySelector(selector);
+        const frame = find('[data-frame]');
+        const clock = find('[data-clock]');
+        const bar = find('[data-bar]');
+        const feedback = find('.desk-feedback');
+        const views = [...container.querySelectorAll('[data-view]')];
+        const showView = mode => {
+          views.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === mode)));
+          if (mode === 'art') {
+            frame.innerHTML = library.illustrate(entry);
+            frame.setAttribute('role','img');
+            frame.setAttribute('aria-label',entry.description);
+            return;
           }
-        }
-
-        if (inputsRef.length > 0) {
-          setTimeout(() => inputsRef[0].focus(), 100);
-        }
-
-        const checkAnswer = () => {
-          clearInterval(timerInterval);
-          let allCorrect = true;
-          inputsRef.forEach(inp => {
-            if (inp.value.trim().toUpperCase() !== inp.dataset.target.toUpperCase()) {
-              allCorrect = false;
-            }
-          });
-
-          const box = document.getElementById('mg-game-box');
-          if (allCorrect) {
-            score++;
-            audioHelper.playEffect('correct');
-            if (box) box.classList.add('mg-flash-correct');
-          } else {
-            audioHelper.playEffect('wrong');
-            if (box) box.classList.add('mg-flash-wrong');
-            // Revelar respuestas correctas
-            inputsRef.forEach(inp => {
-              inp.value = inp.dataset.target;
-              inp.style.background = '#fee2e2';
-              inp.style.color = '#b91c1c';
-              inp.style.borderColor = '#ef4444';
-            });
-          }
-
-          setTimeout(() => {
-            currentRound++;
-            renderRound();
-          }, 1500);
+          frame.removeAttribute('role');
+          frame.removeAttribute('aria-label');
+          const image = new Image();
+          image.alt = entry.photoDescription || entry.description;
+          image.onerror = () => {
+            if (!frame.contains(image)) return;
+            imageAvailable = false;
+            find('[data-view="photo"]').disabled = true;
+            showView('art');
+            feedback.textContent = 'La captura no pudo cargarse. Puedes continuar con la ilustración.';
+          };
+          frame.replaceChildren(image);
+          image.src = entry.photo;
         };
-
-        document.getElementById('mg-btn-submit')?.addEventListener('click', checkAnswer);
-
-        // Temporizador de 30 segundos
-        const timerBar = document.getElementById('mg-timer-bar');
-        const timerText = document.getElementById('mg-timer-text');
-
-        timerInterval = setInterval(() => {
-          timeLeft--;
-          if (timerText) timerText.textContent = `⏱️ ${timeLeft}s`;
-          if (timerBar) timerBar.style.width = `${(timeLeft / 30) * 100}%`;
-
-          if (timeLeft <= 0) {
-            clearInterval(timerInterval);
-            checkAnswer();
+        views.forEach(button => button.onclick = () => showView(button.dataset.view));
+        showView(imageAvailable && roundIndex % 2 === 1 ? 'photo' : 'art');
+        const letters = find('.desk-letters');
+        let pos = 0;
+        for (const word of name.split(' ')) {
+          const group = document.createElement('span');
+          group.className = 'desk-word';
+          for (const char of word) {
+            const index = pos++;
+            if (!hidden.has(index)) {
+              const tile = document.createElement('span');
+              tile.className = 'desk-tile'; tile.textContent = char;
+              group.append(tile);
+              continue;
+            }
+            const input = document.createElement('input');
+            input.className = 'desk-tile';
+            input.maxLength = 1;
+            input.autocomplete = 'off';
+            input.spellcheck = false;
+            input.setAttribute('autocapitalize','characters');
+            input.setAttribute('aria-label','Carácter ' + (index+1));
+            const order = inputs.length;
+            inputs.push({input, char});
+            input.onfocus = () => input.select();
+            input.oninput = () => {
+              input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+              if (input.value) inputs[order+1]?.input.focus();
+              feedback.textContent = '';
+            };
+            input.onkeydown = event => {
+              if (event.key === 'Backspace' && !input.value && order > 0) {
+                event.preventDefault(); inputs[order-1].input.focus();
+              }
+            };
+            group.append(input);
           }
-        }, 1000);
-        this.addTimer(timerInterval);
+          letters.append(group);
+          pos++; // Separador entre palabras del nombre original.
+        }
+        const hint = find('[data-hint]');
+        if (hint) hint.onclick = () => {
+          const note = find('.desk-hint');
+          note.textContent = entry.hint;
+          note.hidden = !note.hidden;
+          hint.setAttribute('aria-expanded',String(!note.hidden));
+        };
+        function grade(expired) {
+          if (settled) return;
+          const missing = inputs.find(({input}) => !input.value);
+          if (!expired && missing) {
+            feedback.textContent = 'Completa las casillas azules antes de comprobar.';
+            missing.input.focus();
+            return;
+          }
+          settled = true;
+          clearInterval(interval);
+          const correct = !expired && inputs.every(({input,char}) => input.value.toUpperCase() === char);
+          if (correct) score++;
+          results.push({name:entry.name,correct});
+          inputs.forEach(({input,char}) => {input.disabled=true;input.value=char;});
+          find('button[type="submit"]').disabled = true;
+          if (hint) hint.disabled = true;
+          audioHelper.playEffect(correct ? 'correct' : 'wrong');
+          feedback.textContent = (correct ? '¡Correcto! ' : expired ? 'Se acabó el tiempo. ' : 'La respuesta era ') + entry.name + '.';
+          find('.desk-box').classList.add(correct ? 'mg-flash-correct' : 'mg-flash-wrong');
+          find('.mg-score-chip').textContent = 'Puntos: ' + score;
+          advance();
+        }
+        const advance = () => this.addTimer(setTimeout(() => {
+          roundIndex++;
+          if (roundIndex < rounds.length) { renderRound(); return; }
+          const review = '<details class="desk-review"><summary>Revisar los sistemas de esta partida</summary><ul>' +
+            results.map(result => '<li>' + (result.correct ? '✓ ' : '✗ ') + result.name + '</li>').join('') +
+            '</ul><a href="assets/desktops/creditos.html" target="_blank" rel="noopener">Créditos de las capturas</a></details>';
+          this.endGame('game-1', score, rounds.length, '', false, {extraHtml: review});
+        }, 1700));
+        find('form').onsubmit = event => { event.preventDefault(); grade(false); };
+        if (matchMedia('(pointer: fine)').matches) inputs[0]?.input.focus({preventScroll:true});
+        interval = this.addTimer(setInterval(() => {
+          clock.textContent = --remaining + ' s';
+          bar.style.width = (100 * remaining / settings.seconds) + '%';
+          if (remaining <= 0) grade(true);
+        }, 1000));
       };
-
       renderRound();
     }
+
+
 
     // =======================================================================
     // MINIJUEGO 2: Melodía Binaria: ¿Qué Windows inició?
@@ -1935,30 +2430,166 @@
     }
 
     // =======================================================================
-    // MINIJUEGO 5: Autocompletado Rápido de TI
+    // MINIJUEGO 5: Autocompletado Rápido de TI (96 palabras en 4 niveles)
     // =======================================================================
-    runGame5(container) {
-      const wordBank = [
-        { word: 'PHISHING', masked: 'P H _ S H _ N G', clue: 'Técnica de engaño para robar credenciales y datos bancarios mediante correos falsificados.' },
-        { word: 'FIREWALL', masked: 'F I R E W _ L L', clue: 'Barrera de seguridad de red que filtra y bloquea paquetes y accesos no autorizados.' },
-        { word: 'MOTHERBOARD', masked: 'M O T H E R B _ A R D', clue: 'Placa de circuito impreso principal que conecta el CPU, memoria y periféricos del PC.' },
-        { word: 'PROTOCOLO', masked: 'P R O T O C _ L O', clue: 'Conjunto formal de reglas que gobierna el formato y la transmisión de datos entre dispositivos.' },
-        { word: 'MALWARE', masked: 'M A L W _ R E', clue: 'Término general para cualquier software hostil diseñado para dañar o infiltrar un sistema.' },
-        { word: 'RANSOMWARE', masked: 'R A N S _ M W A R E', clue: 'Malware extorsivo que cifra los archivos de la víctima y exige un rescate en criptomonedas.' },
-        { word: 'ENCRIPTAR', masked: 'E N C R _ P T A R', clue: 'Proceso criptográfico de transformar datos legibles en texto cifrado para proteger su confidencialidad.' },
-        { word: 'SERVIDOR', masked: 'S E R V _ D O R', clue: 'Computador potente configurado para suministrar servicios, páginas web o recursos a clientes en red.' },
-        { word: 'PROCESADOR', masked: 'P R O C E S _ D O R', clue: 'Circuito integrado central que realiza los cálculos aritmético-lógicos y ejecuta programas.' },
-        { word: 'BANDWIDTH', masked: 'B A N D W _ D T H', clue: 'Capacidad máxima de transferencia de datos a través de una conexión de red en un periodo determinado.' },
-        { word: 'ROUTER', masked: 'R O U T _ R', clue: 'Dispositivo inteligente que reenvía paquetes de datos entre redes distintas según su dirección IP.' },
-        { word: 'TROYANO', masked: 'T R O Y _ N O', clue: 'Programa malicioso camuflado como una aplicación legítima y útil para engañar al usuario.' }
-      ];
+    runGame5(container, level = 'Novato') {
+      const banksByLevel = {
+        Novato: [
+          { word: 'MOUSE', clue: 'Dispositivo apuntador que mueve el cursor en pantalla y permite hacer clic.' },
+          { word: 'TECLADO', clue: 'Periférico con teclas alfanuméricas para escribir texto y atajos en la computadora.' },
+          { word: 'MONITOR', clue: 'Pantalla principal que muestra imágenes, ventanas y texto generados por el equipo.' },
+          { word: 'ROUTER', clue: 'Equipo de red que conecta tus dispositivos domésticos con Internet y reparte señal.' },
+          { word: 'CPU', clue: 'Cerebro del computador que procesa instrucciones y cálculos de cada programa.' },
+          { word: 'RAM', clue: 'Memoria rápida temporal donde viven los programas que tienes abiertos ahora mismo.' },
+          { word: 'USB', clue: 'Puerto universal empleado para conectar pendrives, teclados, ratones y cargadores.' },
+          { word: 'WIFI', clue: 'Tecnología inalámbrica por ondas de radio para conectarse a redes sin cables.' },
+          { word: 'INTERNET', clue: 'Red mundial gigante que interconecta millones de computadoras y servidores.' },
+          { word: 'ARCHIVO', clue: 'Documento, foto, canción o programa guardado con un nombre dentro del sistema.' },
+          { word: 'CARPETA', clue: 'Contenedor lógico del explorador donde organizas archivos ordenadamente.' },
+          { word: 'CORREO', clue: 'Servicio digital para enviar y recibir mensajes electrónicos con archivos adjuntos.' },
+          { word: 'CLAVE', clue: 'Contraseña secreta personal que protege el acceso a tu cuenta o dispositivo.' },
+          { word: 'ANTIVIRUS', clue: 'Programa defensivo que detecta y bloquea amenazas y archivos sospechosos.' },
+          { word: 'IMPRESORA', clue: 'Periférico de salida que plasma documentos y fotografías digitales sobre papel.' },
+          { word: 'PANTALLA', clue: 'Superficie visual táctil o LCD/OLED donde ves la interfaz gráfica.' },
+          { word: 'NAVEGADOR', clue: 'Aplicación como Chrome o Firefox usada para abrir páginas web.' },
+          { word: 'DISCO', clue: 'Unidad física de almacenamiento (SSD o HDD) que guarda información sin apagarse.' },
+          { word: 'BATERIA', clue: 'Componente recargable que suministra energía eléctrica a laptops y teléfonos.' },
+          { word: 'CAMARA', clue: 'Sensor óptico integrado para videollamadas, fotografías y lectura de QR.' },
+          { word: 'SISTEMA', clue: 'Software base como Windows o Linux que coordina hardware y aplicaciones.' },
+          { word: 'PROGRAMA', clue: 'Conjunto de instrucciones escritas para que la computadora realice una tarea.' },
+          { word: 'SERVIDOR', clue: 'Computadora potente que entrega páginas web, juegos o archivos a otros usuarios.' },
+          { word: 'PIXEL', clue: 'Punto luminoso mínimo de color que compone toda imagen o pantalla digital.' }
+        ],
+        Intermedio: [
+          { word: 'PHISHING', clue: 'Engaño mediante correos o mensajes falsos para robar claves y datos bancarios.' },
+          { word: 'FIREWALL', clue: 'Barrera de seguridad que filtra tráfico de red y bloquea accesos no autorizados.' },
+          { word: 'PROTOCOLO', clue: 'Conjunto formal de reglas que define cómo se comunican dos dispositivos en red.' },
+          { word: 'HARDWARE', clue: 'Todas las partes físicas y electrónicas tangibles de una computadora.' },
+          { word: 'SOFTWARE', clue: 'Programas, aplicaciones y sistemas lógicos intangibles que corren sobre el hardware.' },
+          { word: 'MALWARE', clue: 'Nombre general para cualquier programa hostil diseñado para dañar o espiar equipos.' },
+          { word: 'TROYANO', clue: 'Programa malicioso disfrazado de aplicación inofensiva para engañar al usuario.' },
+          { word: 'MODEM', clue: 'Equipo modulador-demodulador que adapta la señal del proveedor a datos digitales.' },
+          { word: 'SWITCH', clue: 'Dispositivo que interconecta computadoras dentro de una red local usando direcciones MAC.' },
+          { word: 'ETHERNET', clue: 'Estándar cableado clásico con conector RJ45 para redes locales veloces y estables.' },
+          { word: 'DOMINIO', clue: 'Nombre legible de un sitio web (como tiquest.edu) antes de traducirse a IP.' },
+          { word: 'MEMORIA', clue: 'Espacio electrónico donde la computadora retiene datos de forma temporal o permanente.' },
+          { word: 'TERMINAL', clue: 'Consola de comandos de texto para controlar el sistema operativo con precisión.' },
+          { word: 'RESPALDO', clue: 'Copia de seguridad externa para recuperar archivos ante fallos o ransomware.' },
+          { word: 'BINARIO', clue: 'Sistema numérico base 2 que representa toda la información usando solo 0 y 1.' },
+          { word: 'ALGORITMO', clue: 'Secuencia finita de pasos lógicos ordenados para resolver un problema.' },
+          { word: 'DISIPADOR', clue: 'Bloque metálico con aletas o ventilador que extrae calor del procesador.' },
+          { word: 'NUCLEO', clue: 'Unidad de procesamiento independiente dentro del chip de la CPU (core).' },
+          { word: 'ENLACE', clue: 'Vínculo hipertexto o canal de comunicación que une dos puntos.' },
+          { word: 'CONEXION', clue: 'Sesión establecida entre cliente y servidor para intercambiar paquetes de datos.' },
+          { word: 'VENTANA', clue: 'Área rectangular en pantalla donde se muestra y controla una aplicación gráfica.' },
+          { word: 'TARJETA', clue: 'Placa de expansión dedicada, como la gráfica (GPU) o de red.' },
+          { word: 'CONSOLA', clue: 'Interfaz de línea de comandos o terminal usada para administrar software y redes.' },
+          { word: 'GRAFICA', clue: 'Tarjeta o unidad especializada en acelerar videojuegos, render 3D e IA.' }
+        ],
+        Avanzado: [
+          { word: 'MOTHERBOARD', clue: 'Placa base principal que interconecta CPU, RAM, almacenamiento y ranuras PCIe.' },
+          { word: 'PROCESADOR', clue: 'Circuito integrado que ejecuta el ciclo Fetch, Decode y Execute en gigahercios.' },
+          { word: 'RANSOMWARE', clue: 'Malware extorsivo que cifra archivos personales y exige un rescate económico.' },
+          { word: 'ENCRIPTAR', clue: 'Transformar información legible en datos cifrados ilegibles sin la clave correcta.' },
+          { word: 'BANDWIDTH', clue: 'Ancho de banda o capacidad máxima de datos por segundo en un enlace de red.' },
+          { word: 'COMPILADOR', clue: 'Traductor que convierte código fuente completo a lenguaje máquina antes de ejecutarlo.' },
+          { word: 'PSEUDOCODIGO', clue: 'Representación clara de algoritmos en lenguaje humano cercano a la programación.' },
+          { word: 'HIPERTEXTO', clue: 'Sistema de documentos conectados mediante enlaces navegables, base de la Web.' },
+          { word: 'SUBRED', clue: 'Subdivisión lógica de una red IP usando máscara para organizar dispositivos y tráfico.' },
+          { word: 'KERNEL', clue: 'Núcleo privilegiado del sistema operativo que administra CPU, RAM y hardware.' },
+          { word: 'CONTROLADOR', clue: 'Driver que traduce instrucciones del sistema operativo al hardware específico.' },
+          { word: 'FIRMWARE', clue: 'Software permanente grabado en chips como UEFI o BIOS para iniciar el equipo.' },
+          { word: 'LATENCIA', clue: 'Tiempo en milisegundos que tarda un paquete de red en viajar ida y vuelta.' },
+          { word: 'PAQUETE', clue: 'Fragmento numerado de datos que viaja independientemente por redes TCP/IP.' },
+          { word: 'VARIABLE', clue: 'Espacio con nombre en memoria donde un programa guarda valores que pueden cambiar.' },
+          { word: 'CONDICIONAL', clue: 'Estructura if/else que elige qué bloque ejecutar evaluando una expresión booleana.' },
+          { word: 'BUCLE', clue: 'Ciclo repetitivo (for o while) que automatiza tareas hasta cumplir una condición.' },
+          { word: 'FUNCION', clue: 'Bloque modular reutilizable de código que recibe parámetros y retorna un resultado.' },
+          { word: 'DEPURAR', clue: 'Localizar, rastrear y corregir bugs lógicos o de sintaxis en un programa.' },
+          { word: 'PARTICION', clue: 'División lógica independiente dentro de una unidad SSD o HDD.' },
+          { word: 'PUERTO', clue: 'Número lógico (como 80 o 443) o conector físico donde escucha un servicio.' },
+          { word: 'TRANSISTOR', clue: 'Interruptor semiconductor microscópico que sustituyó a las válvulas de vacío.' },
+          { word: 'CORTAFUEGOS', clue: 'Equivalente en español de firewall para filtrar puertos y tráfico peligroso.' },
+          { word: 'ESCANER', clue: 'Herramienta de red o periférico usada para inspeccionar puertos activos o documentos.' }
+        ],
+        Experto: [
+          { word: 'CRIPTOGRAFIA', clue: 'Disciplina matemática que garantiza confidencialidad, integridad y firma digital.' },
+          { word: 'AUTENTICACION', clue: 'Proceso de verificar fehacientemente la identidad de un usuario o servicio (MFA).' },
+          { word: 'VIRTUALIZACION', clue: 'Técnica para ejecutar múltiples máquinas virtuales aisladas sobre un mismo servidor físico.' },
+          { word: 'HIPERVISOR', clue: 'Capa de software o firmware que crea, asigna recursos y gobierna máquinas virtuales.' },
+          { word: 'MULTIPLEXOR', clue: 'Circuito o técnica que combina varias señales independientes en un único canal.' },
+          { word: 'CONTENEDOR', clue: 'Entorno ligero aislado que empaqueta una app con sus dependencias portables.' },
+          { word: 'REPOSITORIO', clue: 'Almacén versionado en Git que conserva historial de commits, ramas y código.' },
+          { word: 'CONCURRENCIA', clue: 'Capacidad de gestionar múltiples hilos o tareas avanzando simultáneamente sin bloqueos.' },
+          { word: 'RECURSIVIDAD', clue: 'Técnica donde una función se invoca a sí misma hasta alcanzar su caso base.' },
+          { word: 'TRAZABILIDAD', clue: 'Registro completo de auditoría para reconstruir qué ocurrió paso a paso en un sistema.' },
+          { word: 'SEGMENTACION', clue: 'Dividir una red corporativa o memoria en zonas aisladas para contener ataques.' },
+          { word: 'VULNERABILIDAD', clue: 'Debilidad de diseño o configuración explotable para comprometer un sistema.' },
+          { word: 'DESBORDAMIENTO', clue: 'Fallo crítico al escribir datos fuera del búfer reservado en memoria.' },
+          { word: 'POLIMORFISMO', clue: 'Principio orientado a objetos donde distintos tipos responden a una misma interfaz.' },
+          { word: 'ENCAPSULAMIENTO', clue: 'Ocultar detalles internos de un módulo o envolver datos con cabeceras de protocolo.' },
+          { word: 'ARQUITECTURA', clue: 'Diseño estructural integral que define componentes, buses e interacciones del sistema.' },
+          { word: 'SINCRONIZACION', clue: 'Coordinación temporal precisa entre relojes, hilos o copias distribuidas.' },
+          { word: 'INTEROPERABILIDAD', clue: 'Capacidad de sistemas y marcas distintas para intercambiar datos sin fricción.' },
+          { word: 'REDUNDANCIA', clue: 'Duplicación estratégica de enlaces, fuentes o discos para tolerar fallos sin caer.' },
+          { word: 'CIBERSEGURIDAD', clue: 'Conjunto integral de controles técnicos y humanos para proteger activos digitales.' },
+          { word: 'CONMUTACION', clue: 'Reenvío rápido de tramas o paquetes dentro de switches y núcleos de red.' },
+          { word: 'ORQUESTACION', clue: 'Automatización del despliegue, escalado y recuperación de múltiples contenedores.' },
+          { word: 'PAGINACION', clue: 'Mecanismo de memoria virtual que divide procesos en bloques fijos entre RAM y disco.' },
+          { word: 'INTERPRETE', clue: 'Motor que lee y ejecuta instrucciones de alto nivel línea por línea al vuelo.' }
+        ]
+      };
 
-      // Seleccionar 8 palabras al azar
-      const selectedWords = [...wordBank].sort(() => Math.random() - 0.5).slice(0, 8);
+      const g5Cfg = ({
+        Novato:     { words: 6,  secs: 20, hint: true,  maskRatio: 0.30, maxBlanks: 3 },
+        Intermedio: { words: 8,  secs: 15, hint: true,  maskRatio: 0.40, maxBlanks: 4 },
+        Avanzado:   { words: 10, secs: 11, hint: false, maskRatio: 0.52, maxBlanks: 6 },
+        Experto:    { words: 12, secs: 8,  hint: false, maskRatio: 0.62, maxBlanks: 9 }
+      })[level] || { words: 8, secs: 15, hint: true, maskRatio: 0.40, maxBlanks: 4 };
+
+      const shuffle = (arr) => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      const buildDynamicMask = (word) => {
+        const letters = word.split('');
+        if (letters.length <= 3) return letters.map((c, idx) => (idx === 1 ? '_' : c)).join(' ');
+        const interiorIndices = [];
+        for (let i = 1; i < letters.length - 1; i++) interiorIndices.push(i);
+        const targetBlanks = Math.min(
+          interiorIndices.length,
+          Math.max(1, Math.min(g5Cfg.maxBlanks, Math.round(letters.length * g5Cfg.maskRatio)))
+        );
+        const pickedBlanks = new Set(shuffle(interiorIndices).slice(0, targetBlanks));
+        return letters.map((ch, idx) => (pickedBlanks.has(idx) ? '_' : ch)).join(' ');
+      };
+
+      this._lastGame5Words = this._lastGame5Words || {};
+      const pool = banksByLevel[level] || banksByLevel.Intermedio;
+      const lastSet = new Set(this._lastGame5Words[level] || []);
+      const unseen = shuffle(pool.filter((item) => !lastSet.has(item.word)));
+      const seen = shuffle(pool.filter((item) => lastSet.has(item.word)));
+      const selectedWords = [...unseen, ...seen].slice(0, g5Cfg.words).map((item) => ({
+        ...item,
+        masked: buildDynamicMask(item.word)
+      }));
+      this._lastGame5Words[level] = selectedWords.map((item) => item.word);
+
       let currentRound = 0;
       let score = 0;
-      let timeLeft = 15;
+      let timeLeft = g5Cfg.secs;
       let timerInterval = null;
+
+      const normalizeAnswer = (str) => String(str || '')
+        .trim()
+        .toUpperCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
 
       const renderRound = () => {
         if (currentRound >= selectedWords.length) {
@@ -1967,20 +2598,21 @@
         }
 
         const item = selectedWords[currentRound];
-        timeLeft = 15;
+        timeLeft = g5Cfg.secs;
+        let roundResolved = false;
 
         container.innerHTML = `
           <div class="mg-play-wrapper">
             <div class="mg-play-header">
               <div class="mg-title-group">
-                <h2>⌨️ Autocompletado Rápido de TI</h2>
-                <span>Lee la pista conceptual y escribe la palabra técnica antes que expire el reloj</span>
+                <h2>⌨️ Autocompletado Rápido de TI · <span style="color:#2E6B06;">${level}</span></h2>
+                <span>Lee la definición técnica y completa la palabra aleatoria antes que expire el reloj (${pool.length} términos en este nivel)</span>
               </div>
               <div class="mg-header-actions">
                 <div class="mg-round-chip">Palabra ${currentRound + 1} / ${selectedWords.length}</div>
                 <div class="mg-score-chip">Puntos: ${score}</div>
-                <div class="mg-timer-chip" id="mg-timer-text">⏱️ 15s</div>
-                <button class="mg-btn-sm mg-btn-hint" id="mg-hint-btn">🤖 Pista IA</button>
+                <div class="mg-timer-chip" id="mg-timer-text">⏱️ ${g5Cfg.secs}s</div>
+                ${g5Cfg.hint ? '<button class="mg-btn-sm mg-btn-hint" id="mg-hint-btn">🤖 Pista IA</button>' : ''}
               </div>
             </div>
 
@@ -2000,7 +2632,7 @@
                   </p>
                 </div>
 
-                <div style="font-family: monospace; font-size: 2.3rem; font-weight: 900; letter-spacing: 6px; color: #0284c7; margin-bottom: 1.5rem; text-shadow: 1px 1px 0 #bae6fd;">
+                <div id="mg-masked-word" style="font-family: monospace; font-size: clamp(1.45rem, 3.3vw, 2.25rem); font-weight: 900; letter-spacing: 5px; color: #0284c7; margin-bottom: 1.5rem; text-shadow: 1px 1px 0 #bae6fd; word-break: break-word;">
                   ${item.masked}
                 </div>
 
@@ -2017,16 +2649,18 @@
         `;
 
         document.getElementById('mg-hint-btn')?.addEventListener('click', () => {
-          this.showAIHint('Pista de Definición', `La palabra comienza por "${item.word.slice(0, 2)}" y tiene ${item.word.length} letras.`);
+          this.showAIHint('Pista de Definición', `La palabra comienza por "${item.word.slice(0, 2)}", termina en "${item.word.slice(-1)}" y tiene ${item.word.length} letras.`);
         });
 
         const inputEl = document.getElementById('mg-input-word');
         setTimeout(() => inputEl?.focus(), 150);
 
         const checkWord = () => {
+          if (roundResolved) return;
+          roundResolved = true;
           clearInterval(timerInterval);
-          const userVal = inputEl?.value.trim().toUpperCase() || '';
-          const isCorrect = (userVal === item.word);
+          const userVal = normalizeAnswer(inputEl?.value || '');
+          const isCorrect = (userVal === normalizeAnswer(item.word));
 
           const box = document.getElementById('mg-game-box');
           if (isCorrect) {
@@ -2046,7 +2680,7 @@
           setTimeout(() => {
             currentRound++;
             renderRound();
-          }, 1500);
+          }, 1250);
         };
 
         document.getElementById('mg-btn-send')?.addEventListener('click', checkWord);
@@ -2060,7 +2694,7 @@
         timerInterval = setInterval(() => {
           timeLeft--;
           if (timerText) timerText.textContent = `⏱️ ${timeLeft}s`;
-          if (timerBar) timerBar.style.width = `${(timeLeft / 15) * 100}%`;
+          if (timerBar) timerBar.style.width = `${(timeLeft / g5Cfg.secs) * 100}%`;
 
           if (timeLeft <= 0) {
             clearInterval(timerInterval);
@@ -2076,7 +2710,7 @@
     // =======================================================================
     // MINIJUEGO 6: Viajero del Tiempo TI (Orden Cronológico)
     // =======================================================================
-    runGame6(container) {
+    runGame6(container, level = 'Novato') {
       const roundsData = [
         {
           title: 'Hitos Pioneros de la Computación (Ronda 1)',
@@ -2158,19 +2792,19 @@
           list.forEach((item, idx) => {
             const card = document.createElement('div');
             card.className = 'mg-timeline-card';
-            card.style.background = '#f8fafc';
-            card.style.border = '2px solid #cbd5e1';
+            card.style.background = '#FBF9F0';
+            card.style.border = '2px solid #E2DAB9';
             card.style.borderRadius = '14px';
             card.style.padding = '0.9rem 1.2rem';
             card.style.display = 'flex';
             card.style.alignItems = 'center';
             card.style.justifyContent = 'space-between';
             card.style.gap = '1rem';
-            card.style.boxShadow = '0 2px 6px rgba(0,0,0,0.03)';
+            card.style.boxShadow = '0 2px 6px rgba(30,53,56,0.05)';
 
             card.innerHTML = `
               <div style="display: flex; align-items: center; gap: 1rem;">
-                <div style="background: #0284c7; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;">
+                <div style="background: #64B816; color: #132C03; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; border: 1.5px solid #2A5B05;">
                   ${idx + 1}
                 </div>
                 <div>
@@ -2267,89 +2901,313 @@
     // =======================================================================
     // MINIJUEGO 7: Cazador de Phishing: ¿Seguro o Trampa?
     // =======================================================================
-    runGame7(container) {
-      const messagesPool = [
-        {
-          isPhishing: true,
-          from: 'seguridad@banc0-nacional.com.xyz',
-          subject: '⚠️ URGENTE: Su cuenta será bloqueada en 24 horas',
-          body: 'Estimado cliente, hemos detectado accesos no autorizados. Haga clic en el botón inferior para verificar su identidad y evitar la suspensión irreversible de sus fondos.',
-          linkText: 'Verificar cuenta ahora en banconacional-seguridad.fake.ru/login',
-          realUrl: 'http://banconacional-seguridad.fake.ru/login',
-          flags: ['Dominio del remitente sospechoso (banc0 con cero y TLD .xyz)', 'Sentido de urgencia amenazante artificial', 'Enlace apunta a un dominio no oficial (.fake.ru)']
-        },
-        {
-          isPhishing: true,
-          from: 'soporte@amaz0n-prime.net',
-          subject: 'Su paquete no pudo ser entregado - Acción requerida',
-          body: 'El transportista no encontró su domicilio. Para reprogramar la entrega de su pedido pendiente, confirme sus datos de facturación y tarjeta de crédito.',
-          linkText: 'Actualizar método de pago en amazon-soporte.phish.co/verify',
-          realUrl: 'http://amazon-soporte.phish.co/verify',
-          flags: ['Sustitución de letra "o" por número "0" en amaz0n', 'Solicitud ilegítima de datos financieros por correo', 'URL de redirección phishing ajena a amazon.com']
-        },
-        {
-          isPhishing: true,
-          from: 'admin@tu-universidad.edu.co.ru',
-          subject: 'Beca Académica 100% aprobada - Responda de inmediato',
-          body: 'Felicitaciones, ha sido beneficiado con una beca de manutención estudiantil. Responda con su cédula, contraseña del campus y clave bancaria para habilitar la transferencia.',
-          linkText: 'Formulario de registro bancario estudiantil',
-          realUrl: 'http://hack-universidad.tk/steal',
-          flags: ['Dominio falso con extensión rusa (.ru) disfrazado de universidad', 'Petición directa de contraseñas confidenciales', 'Presión de respuesta inmediata']
-        },
-        {
-          isPhishing: true,
-          from: 'servicio@netfl1x-cuenta.com',
-          subject: 'Problema con su facturación mensual - Suspensión temporal',
-          body: 'No pudimos procesar el cobro de su membresía premium. Su suscripción finalizará hoy a menos que actualice su número de tarjeta y código CVV.',
-          linkText: 'http://netflix-pay.scam.net/update',
-          realUrl: 'http://netflix-pay.scam.net/update',
-          flags: ['Nombre de marca modificado (netfl1x con número uno)', 'Enlace no oficial scam.net', 'Intimidación con corte de servicio en horas']
-        },
-        {
-          isPhishing: false,
-          from: 'noreply@google.com',
-          subject: 'Alerta de seguridad: Nuevo inicio de sesión en Windows',
-          body: 'Se inició sesión en tu cuenta de Google desde un dispositivo con Windows en Riobamba, Ecuador. Si fuiste tú, no tienes que hacer nada. Si no fuiste tú, revisa tu actividad de seguridad.',
-          linkText: 'myaccount.google.com/notifications',
-          realUrl: 'https://myaccount.google.com/notifications',
-          flags: ['Remitente legítimo oficial (@google.com)', 'No exige contraseñas ni datos sensibles por correo', 'Enlace directo al subdominio oficial con protocolo HTTPS']
-        },
-        {
-          isPhishing: false,
-          from: 'notificaciones@espoch.edu.ec',
-          subject: 'Calificaciones del segundo parcial publicadas',
-          body: 'Estimado estudiante politécnico, los reportes de calificaciones del segundo parcial han sido registrados en el Sistema Académico Oasis. Ingrese con sus credenciales habituales en la plataforma institucional.',
-          linkText: 'oasis.espoch.edu.ec/login',
-          realUrl: 'https://oasis.espoch.edu.ec/login',
-          flags: ['Dominio oficial gubernamental/educativo (.edu.ec)', 'No incluye enlaces de terceros ni pide claves por correo', 'Mensaje de carácter estrictamente informativo']
-        },
-        {
-          isPhishing: false,
-          from: 'team@github.com',
-          subject: 'Se ha fusionado tu Pull Request #142',
-          body: 'Tu contribución al repositorio TI-Quest ha sido aprobada y fusionada en la rama principal por el revisor del proyecto.',
-          linkText: 'github.com/espoch-ti/project/pull/142',
-          realUrl: 'https://github.com/espoch-ti/project/pull/142',
-          flags: ['Dominio auténtico verificado @github.com', 'Contenido coherente con la actividad técnica', 'Sin solicitudes financieras ni urgencia maliciosa']
-        },
-        {
-          isPhishing: false,
-          from: 'soporte@microsoft.com',
-          subject: 'Recordatorio: Renovación de licencia Microsoft 365',
-          body: 'Tu suscripción para estudiantes continuará activa el próximo mes. Puedes gestionar tus licencias educativas y almacenamiento OneDrive en tu cuenta institucional.',
-          linkText: 'account.microsoft.com/services',
-          realUrl: 'https://account.microsoft.com/services',
-          flags: ['Dominio oficial genuino de Microsoft', 'No requiere acción urgente inmediata', 'Protocolo seguro en enlaces oficiales']
-        }
-      ];
+    runGame7(container, level = 'Novato') {
+      const casesByLevel = {
+  "Novato": [
+    {
+      "subject": "Paquete en reparto",
+      "context": "La compra incluye el envío. El seguimiento de la tienda indica que el paquete está en reparto.",
+      "sender": "Ruta Sur",
+      "service": "reparto",
+      "body": "Tu paquete ya salió del almacén. Puedes revisar aquí la próxima parada.",
+      "action": "Seguimiento del envío",
+      "valid": "Entrega prevista de 14 a 16 h. Envío pagado.",
+      "invalid": "Pago pendiente para continuar el reparto.",
+      "advice": "Consulta el pedido desde la tienda donde compraste."
+    },
+    {
+      "subject": "Premio de un sorteo",
+      "context": "Participaste en un sorteo gratuito. Las bases indican que los ganadores se publican en la tienda y la entrega es gratuita.",
+      "sender": "Tienda Plaza",
+      "service": "sorteos",
+      "body": "Ya cerramos el sorteo del sábado. La lista está en la ficha del evento.",
+      "action": "Ver resultado",
+      "valid": "Retirada gratuita en tienda.",
+      "invalid": "Gastos de envío a cargo del ganador.",
+      "advice": "Consulta las bases y la lista desde la tienda."
+    },
+    {
+      "subject": "Cambio de contraseña",
+      "context": "Acabas de cambiar tu contraseña desde los ajustes de tu cuenta.",
+      "sender": "Cuenta Nube",
+      "service": "cuentas",
+      "body": "Se registró un cambio en tu cuenta esta mañana. Te dejamos el detalle.",
+      "action": "Ver actividad",
+      "valid": "Contraseña cambiada. Aviso informativo.",
+      "invalid": "Dato solicitado por el formulario: contraseña anterior.",
+      "advice": "Revisa la actividad desde los ajustes y mantén tus contraseñas en privado."
+    },
+    {
+      "subject": "Recibo del teléfono",
+      "context": "La factura del mes ya aparece pagada en tu aplicación.",
+      "sender": "Línea Norte",
+      "service": "facturas",
+      "body": "Ya está disponible el detalle de tu línea de este mes.",
+      "action": "Ver factura",
+      "valid": "Saldo pendiente: 0. Recibo disponible.",
+      "invalid": "Trámite para evitar el corte: enviar los datos de tarjeta por correo.",
+      "advice": "Comprueba el estado de la línea en la aplicación."
+    },
+    {
+      "subject": "Venta de segunda mano",
+      "context": "La plataforma muestra que el comprador aún no ha pagado.",
+      "sender": "Mercado Patio",
+      "service": "ventas",
+      "body": "Hay una actualización sobre el artículo que pusiste a la venta.",
+      "action": "Ver movimiento",
+      "valid": "Pago pendiente. Conserva el artículo hasta recibir el abono.",
+      "invalid": "Para recibir el dinero se solicitan los datos de la tarjeta del vendedor.",
+      "advice": "Comprueba el saldo dentro de la plataforma antes de entregar el artículo."
+    },
+    {
+      "subject": "Soporte técnico",
+      "context": "Abriste una consulta para saber cuánto espacio libre queda en tu teléfono.",
+      "sender": "Mesa Digital",
+      "service": "soporte",
+      "body": "Sobre tu consulta de ayer, te dejamos la indicación del técnico.",
+      "action": "Leer respuesta",
+      "valid": "Abrir Ajustes y consultar Almacenamiento.",
+      "invalid": "Dato solicitado para consultar el espacio: contraseña del correo.",
+      "advice": "Abre Ajustes en el dispositivo y consulta allí el almacenamiento."
+    }
+  ],
+  "Intermedio": [
+    {
+      "subject": "Reserva de alojamiento",
+      "context": "Tu reserva figura como pagada. La plataforma indica que todos los cargos deben aparecer en la reserva.",
+      "sender": "Posada Mirador",
+      "service": "reservas",
+      "body": "Hola, ya tenemos preparada tu llegada del viernes. Te dejo el detalle de la reserva.",
+      "action": "Abrir reserva",
+      "valid": "Llegada desde las 15 h. Saldo pagado.",
+      "invalid": "Para mantener la reserva figura un nuevo depósito por transferencia externa.",
+      "advice": "Comprueba los cargos desde tu reserva y consulta a soporte dentro de la plataforma."
+    },
+    {
+      "subject": "Una foto compartida",
+      "context": "Una amiga confirmó por teléfono que te envió un álbum con acceso de lectura.",
+      "sender": "Álbum Compartido",
+      "service": "fotos",
+      "body": "Ana compartió contigo las fotos del paseo. Ya puedes abrir el álbum.",
+      "action": "Abrir álbum",
+      "valid": "Acceso solicitado: ver el álbum compartido.",
+      "invalid": "Acceso solicitado: leer tu libreta de contactos.",
+      "advice": "Revisa qué permisos solicita la aplicación antes de aceptarlos."
+    },
+    {
+      "subject": "Reembolso de una compra",
+      "context": "Devolviste un pedido. El comercio confirma que abonará el importe al medio de pago original.",
+      "sender": "Tienda Plaza",
+      "service": "devoluciones",
+      "body": "Recibimos tu devolución en el almacén. Este es el estado del reembolso.",
+      "action": "Consultar abono",
+      "valid": "Abono en curso al medio de pago original.",
+      "invalid": "Paso pendiente: registrar una segunda tarjeta para recibir el importe.",
+      "advice": "Entra en el historial de devoluciones desde la tienda."
+    },
+    {
+      "subject": "Mensaje de un familiar",
+      "context": "Recibes un mensaje desde un número nuevo. Puedes contactar al familiar por su número habitual.",
+      "sender": "Correo Personal",
+      "service": "familia",
+      "body": "Hola, soy Dani. Cambié de número esta semana. ¿Me llamas cuando puedas?",
+      "action": "Consultar conversación",
+      "valid": "En la llamada al número de siempre Dani confirma el mensaje.",
+      "invalid": "En el hilo hay una petición de dinero. Al llamarlo al número de siempre Dani niega haberla enviado.",
+      "advice": "Verifica la identidad por un medio que ya conocías."
+    },
+    {
+      "subject": "Invitación a clase",
+      "context": "El docente anunció una videollamada mediante la aplicación instalada en el aula virtual.",
+      "sender": "Aula Virtual",
+      "service": "clases",
+      "body": "Nos vemos a las diez para la tutoría. Te dejo la invitación de la clase.",
+      "action": "Ver convocatoria",
+      "valid": "Entrada desde la aplicación habitual del aula.",
+      "invalid": "Requisito de acceso: instalar una herramienta de control remoto.",
+      "advice": "Entra por el calendario del aula y consulta al docente si cambia la herramienta."
+    },
+    {
+      "subject": "Aviso de nómina",
+      "context": "Tu empresa publica los recibos en el portal interno. Recursos Humanos confirma que no ha cambiado el procedimiento.",
+      "sender": "Portal Laboral",
+      "service": "nominas",
+      "body": "Ya puedes consultar el recibo de este mes. Gracias, equipo de personal.",
+      "action": "Consultar recibo",
+      "valid": "Disponible en el portal interno habitual.",
+      "invalid": "Para habilitar la descarga se solicita contestar con las credenciales del portal.",
+      "advice": "Abre el portal interno desde tu acceso habitual."
+    }
+  ],
+  "Avanzado": [
+    {
+      "subject": "Código durante una compra",
+      "context": "Estás pagando en la tienda. El banco indica en su aplicación qué operación autoriza cada código.",
+      "sender": "Banco Sierra",
+      "service": "operaciones",
+      "body": "Hay una operación pendiente de confirmación. Revisa los datos en la aplicación.",
+      "action": "Ver operación",
+      "valid": "Compra en el comercio y por el importe que acabas de introducir.",
+      "invalid": "Alta de dispositivo. En la llamada te piden leer el código recibido.",
+      "advice": "Lee el tipo de operación en la aplicación antes de aprobarla."
+    },
+    {
+      "subject": "Factura de un proveedor",
+      "context": "La factura y el importe coinciden con una compra real. Contabilidad exige confirmar por teléfono los cambios de cuenta.",
+      "sender": "Suministros Valle",
+      "service": "facturacion",
+      "body": "Te envío la referencia de la factura de este mes. El importe coincide con el presupuesto.",
+      "action": "Ver orden de pago",
+      "valid": "El proveedor confirma por el teléfono archivado la cuenta de la orden.",
+      "invalid": "El proveedor reconoce la factura pero desconoce la cuenta que figura en la orden.",
+      "advice": "Verifica el beneficiario por el número que ya tenías registrado."
+    },
+    {
+      "subject": "Documento de trabajo",
+      "context": "Esperas un informe de una compañera. TI confirma que el visor habitual solo necesita acceso al archivo compartido.",
+      "sender": "Equipo Editorial",
+      "service": "archivos",
+      "body": "Ya subí el informe que comentamos ayer. Cuando puedas, revisa la última página.",
+      "action": "Abrir informe",
+      "valid": "Permiso solicitado: lectura del informe compartido.",
+      "invalid": "Permiso solicitado: enviar mensajes en tu nombre de forma permanente.",
+      "advice": "Lee el alcance de los permisos aunque reconozcas a la persona que comparte el archivo."
+    },
+    {
+      "subject": "Aviso de mensajería",
+      "context": "Estás vinculando tu propio portátil a la cuenta. Puedes ver el dispositivo y el momento en la aplicación.",
+      "sender": "Mensajería Sur",
+      "service": "dispositivos",
+      "body": "Tu cuenta tiene una solicitud de vinculación pendiente. El detalle aparece en la aplicación.",
+      "action": "Ver dispositivos",
+      "valid": "Equipo: tu portátil. Hora: la de tu solicitud.",
+      "invalid": "Equipo: un segundo portátil desconocido. En el hilo se indica que aprobarlo cancelará la primera solicitud.",
+      "advice": "Revisa los dispositivos vinculados y rechaza los que no reconoces."
+    },
+    {
+      "subject": "Pago de matrícula",
+      "context": "La universidad confirmó por secretaría el importe y el beneficiario institucional.",
+      "sender": "Secretaría Central",
+      "service": "matricula",
+      "body": "Ya está generada la orden de matrícula. Puedes revisar el detalle antes de confirmar.",
+      "action": "Consultar orden",
+      "valid": "Beneficiario: la institución confirmada por secretaría.",
+      "invalid": "Beneficiario: cuenta personal ajena a la institución confirmada.",
+      "advice": "Contrasta el beneficiario en el banco antes de confirmar."
+    },
+    {
+      "subject": "Copia de seguridad",
+      "context": "Pediste recuperar una carpeta. El soporte interno confirma el número del caso y que la restauración se hace dentro de tu cuenta.",
+      "sender": "Mesa Digital",
+      "service": "recuperacion",
+      "body": "Tenemos novedades del caso de recuperación de ayer. Te dejo el movimiento para que lo revises.",
+      "action": "Consultar caso",
+      "valid": "Carpeta restaurada en tu espacio habitual.",
+      "invalid": "Acción pendiente: exportar todo el buzón a una dirección externa al servicio.",
+      "advice": "Consulta el caso en el sistema interno y limita el acceso a lo necesario."
+    }
+  ],
+  "Experto": [
+    {
+      "subject": "Autorización durante una llamada",
+      "context": "Has llamado al banco desde la aplicación para bloquear una tarjeta. La aplicación muestra la operación exacta que estás por aprobar.",
+      "sender": "Banco Sierra",
+      "service": "tarjetas",
+      "body": "Sobre la llamada de esta mañana, ya aparece la gestión de la tarjeta terminada en 4821.",
+      "action": "Revisar gestión",
+      "valid": "Tarjeta 4821 · operación pendiente: bloqueo.",
+      "invalid": "Tarjeta 4821 · operación pendiente: alta en cartera digital.",
+      "advice": "Comprueba el verbo de la operación. Añadir una tarjeta a otra cartera permite usarla y no ejecuta un bloqueo."
+    },
+    {
+      "subject": "Cambio de depósito",
+      "context": "Recibiste el hilo habitual de facturación. Un contacto registrado confirma por teléfono el cambio de cuenta y sus cuatro últimos dígitos, 7318.",
+      "sender": "Suministros Valle",
+      "service": "proveedores",
+      "body": "Buenos días. Te adjunto el detalle actualizado para el pago de la factura del mes. Gracias, Marta.",
+      "action": "Ver orden",
+      "valid": "Beneficiario confirmado · cuenta terminada en 7318.",
+      "invalid": "Beneficiario confirmado · cuenta terminada en 7138.",
+      "advice": "Compara la cuenta completa mediante el canal ya registrado, incluso dentro de una conversación conocida."
+    },
+    {
+      "subject": "Firma de un contrato",
+      "context": "La asesoría confirma que la versión final autoriza una sola compra y que debe firmarse en el portal de siempre.",
+      "sender": "Asesoría Prado",
+      "service": "firmas",
+      "body": "Ya está lista la versión de firma que hablamos el martes. El resumen aparece antes de la última pantalla.",
+      "action": "Revisar documento",
+      "valid": "Autorización de compra · modalidad: única.",
+      "invalid": "Autorización de compra · modalidad: recurrente.",
+      "advice": "Lee el alcance en la pantalla de firma. Un portal auténtico también puede contener una solicitud fraudulenta."
+    },
+    {
+      "subject": "Invitación de proyecto",
+      "context": "Tu compañera confirmó que compartió una carpeta para comentar un borrador. TI registró el visor con acceso exclusivo a esa carpeta.",
+      "sender": "Equipo Editorial",
+      "service": "proyectos",
+      "body": "Hola, dejé el borrador en la carpeta del proyecto. ¿Puedes comentar la segunda propuesta?",
+      "action": "Ver invitación",
+      "valid": "Alcance: comentar documentos de la carpeta compartida.",
+      "invalid": "Alcance: acceso delegado al buzón completo, también sin conexión.",
+      "advice": "Comprueba el recurso y la duración del permiso en la pantalla de consentimiento."
+    },
+    {
+      "subject": "Devolución con recogida",
+      "context": "El comercio confirma la recogida y un abono de 24 dólares. Tu banco distingue en el detalle entre un abono recibido y una solicitud de cobro.",
+      "sender": "Tienda Plaza",
+      "service": "recogidas",
+      "body": "El transportista registró la recogida. Te dejo la referencia del movimiento de 24 dólares.",
+      "action": "Ver movimiento",
+      "valid": "Importe: 24 dólares · tipo: abono recibido.",
+      "invalid": "Importe: 24 dólares · tipo: solicitud de cobro recibida.",
+      "advice": "Comprueba quién paga a quién. Un importe correcto puede corresponder a una operación en sentido contrario."
+    },
+    {
+      "subject": "Recuperación de cuenta",
+      "context": "Solicitaste recuperar el acceso a tu cuenta. El soporte confirmó por un canal independiente que se conservará el teléfono de recuperación terminado en 62.",
+      "sender": "Cuenta Nube",
+      "service": "recuperacion",
+      "body": "Hemos actualizado el caso que abriste esta mañana. Revisa el resumen antes de cerrar la gestión.",
+      "action": "Ver resumen",
+      "valid": "Cambio de contraseña · teléfono de recuperación: termina en 62.",
+      "invalid": "Cambio de contraseña · teléfono de recuperación: termina en 26.",
+      "advice": "Revisa los métodos de recuperación antes de confirmar. Un número ajeno permitiría recuperar la cuenta después."
+    }
+  ]
+};
+      const g7Cfg = ({
+        Novato:     { count: 5, penalty: 15, hint: true },
+        Intermedio: { count: 6, penalty: 20, hint: true },
+        Avanzado:   { count: 6, penalty: 30, hint: false },
+        Experto:    { count: 6, penalty: 45, hint: false }
+      })[level] || { count: 6, penalty: 20, hint: true };
 
-      // Barajar y tomar 6
-      const rounds = [...messagesPool].sort(() => Math.random() - 0.5).slice(0, 6);
+      const shuffle = list => {
+        const copy = [...list];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      const selected = shuffle(casesByLevel[level] || casesByLevel.Novato).slice(0,g7Cfg.count);
+      const traps = Math.floor(selected.length / 2) + (selected.length % 2 && Math.random() < .5 ? 1 : 0);
+      const labels = shuffle(selected.map((_, i) => i < traps));
+      const rounds = selected.map((mail, i) => {
+        const isPhishing = labels[i];
+        const detail = isPhishing ? mail.invalid : mail.valid;
+        const host = mail.sender.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll(' ', '-') + '.example';
+        return { ...mail, from: mail.service + '@' + host, url: 'https://' + host + '/' + mail.service,
+          detail, isPhishing, flags: [detail, mail.advice] };
+      });
       let currentRound = 0;
       let score = 0;
       let shieldHealth = 100;
 
       const renderRound = () => {
+        let answered = false;
         if (currentRound >= rounds.length) {
           this.endGame('game-7', score, rounds.length, `Escudo de Seguridad final: ${shieldHealth}%`);
           return;
@@ -2361,28 +3219,27 @@
           <div class="mg-play-wrapper">
             <div class="mg-play-header">
               <div class="mg-title-group">
-                <h2>🎣 Cazador de Phishing: ¿Seguro o Trampa?</h2>
-                <span>Inspecciona el remitente, enlaces y redacción para desenmascarar estafas digitales</span>
+                <h2>🎣 Cazador de Phishing: ¿Seguro o Trampa? · <span style="color:#2E6B06;">${level}</span></h2>
+                <span>Lee el correo, inspecciona el enlace y contrasta el detalle con lo que ya verificaste.</span>
               </div>
               <div class="mg-header-actions">
                 <div class="mg-round-chip">Mensaje ${currentRound + 1} / ${rounds.length}</div>
                 <div class="mg-score-chip">Puntos: ${score}</div>
                 <div class="mg-timer-chip" style="background: #e0f2fe; color: #0369a1;">🛡️ Escudo: ${shieldHealth}%</div>
-                <button class="mg-btn-sm mg-btn-hint" id="mg-hint-btn">🤖 Pista IA</button>
+                ${g7Cfg.hint ? '<button class="mg-btn-sm mg-btn-hint" id="mg-hint-btn">🤖 Pista IA</button>' : ''}
               </div>
             </div>
 
             <div class="mg-game-box" id="mg-game-box">
               <div style="max-width: 720px; margin: 0 auto; width: 100%;">
                 
+
                 <!-- Bandeja de correo simulada -->
                 <div style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06); margin-bottom: 1.8rem;">
                   <!-- Cabecera de email -->
                   <div style="background: #f8fafc; padding: 1rem 1.4rem; border-bottom: 1px solid #e2e8f0;">
-                    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.4rem; font-size: 0.9rem;">
-                      <span style="font-weight: 700; color: #475569;">De:</span>
-                      <span style="font-family: monospace; background: #e2e8f0; padding: 1px 6px; border-radius: 4px; color: #0f172a;">${msg.from}</span>
-                    </div>
+                    <div style="margin-bottom:.4rem;overflow-wrap:anywhere"><strong>De:</strong> ${msg.sender} &lt;${msg.from}&gt;</div>
+                    <div style="margin-bottom:.4rem"><strong>Para:</strong> Mi bandeja de entrada</div>
                     <div style="display: flex; gap: 0.5rem; font-size: 0.95rem; font-weight: 700; color: #0f172a;">
                       <span style="color: #475569;">Asunto:</span>
                       <span>${msg.subject}</span>
@@ -2391,22 +3248,18 @@
 
                   <!-- Cuerpo del correo -->
                   <div style="padding: 1.5rem; color: #334155; font-size: 1.05rem; line-height: 1.6;">
-                    <p style="margin-top: 0;">${msg.body}</p>
+                    <p style="margin-top: 0;">${msg.body}</p>${level === 'Novato' ? '<p>' + msg.detail + '</p>' : ''}
+                    <details style="background:#f1f5f9;padding:.7rem;border-radius:8px">
+                      <summary style="color:#14516c;cursor:pointer"><strong>${msg.action}</strong> · Inspeccionar enlace</summary>
+                      <p style="overflow-wrap:anywhere"><strong>Destino:</strong> <code>${msg.url}</code></p>
+                      <p><strong>Detalle simulado:</strong> ${msg.detail}</p>
+                    </details>
 
-                    <div style="margin: 1.5rem 0; padding: 0.8rem; background: #f1f5f9; border-radius: 8px; border-left: 4px solid #0284c7;">
-                      <div style="font-size: 0.78rem; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 0.2rem;">
-                        🔗 Enlace adjunto en el correo:
-                      </div>
-                      <a href="javascript:void(0)" id="mg-inspect-link" style="color: #0284c7; font-weight: 600; text-decoration: underline; word-break: break-all;">
-                        ${msg.linkText}
-                      </a>
-                      <div id="mg-link-preview" style="font-size: 0.8rem; color: #e11d48; margin-top: 0.4rem; display: none;">
-                        🔍 Destino real del enlace: <strong>${msg.realUrl}</strong>
-                      </div>
-                    </div>
+
                   </div>
                 </div>
 
+                <details style="margin:0 0 1rem"><summary style="cursor:pointer">Consultar lo que ya verificaste</summary><p>${msg.context}</p></details>
                 <!-- Botones de Decisión -->
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
                   <button class="mg-play-btn" id="btn-mark-phishing" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); padding: 1.1rem; font-size: 1.1rem;">
@@ -2428,22 +3281,12 @@
         `;
 
         document.getElementById('mg-hint-btn')?.addEventListener('click', () => {
-          this.showAIHint('Pista de Ciberseguridad', 'Fíjate con lupa en el dominio exacto del remitente (después del arroba) y si contiene números que sustituyen letras o extensiones extrañas.');
+          this.showAIHint('Pista de Ciberseguridad', 'Compara lo que habías iniciado con lo que te piden ahora. ¿Coinciden el canal, los datos y la acción?');
         });
 
-        // Revelar URL real al pasar el mouse o tocar
-        const inspectLink = document.getElementById('mg-inspect-link');
-        const linkPreview = document.getElementById('mg-link-preview');
-        if (inspectLink && linkPreview) {
-          inspectLink.addEventListener('mouseenter', () => { linkPreview.style.display = 'block'; });
-          inspectLink.addEventListener('mouseleave', () => { linkPreview.style.display = 'none'; });
-          inspectLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            linkPreview.style.display = (linkPreview.style.display === 'none') ? 'block' : 'none';
-          });
-        }
-
         const handleDecision = (userSaidPhishing) => {
+          if (answered) return;
+          answered = true;
           const isCorrect = (userSaidPhishing === msg.isPhishing);
           const box = document.getElementById('mg-game-box');
           const forensicBox = document.getElementById('mg-forensic-box');
@@ -2458,7 +3301,7 @@
             audioHelper.playEffect('correct');
             if (box) box.classList.add('mg-flash-correct');
           } else {
-            shieldHealth = Math.max(0, shieldHealth - 15);
+            shieldHealth = Math.max(0, shieldHealth - g7Cfg.penalty);
             audioHelper.playEffect('wrong');
             if (box) box.classList.add('mg-flash-wrong');
           }
@@ -2477,10 +3320,16 @@
             forensicList.innerHTML = msg.flags.map(f => `<li>${f}</li>`).join('');
           }
 
-          setTimeout(() => {
-            currentRound++;
-            renderRound();
-          }, 3200);
+          container.querySelector('.mg-score-chip').textContent = 'Puntos: ' + score;
+          container.querySelector('.mg-timer-chip').textContent = '🛡️ Escudo: ' + shieldHealth + '%';
+          const next = document.createElement('button');
+          next.type = 'button';
+          next.className = 'mg-btn-sm';
+          next.style.marginTop = '12px';
+          next.textContent = currentRound + 1 === rounds.length ? 'Ver resultados' : 'Siguiente mensaje';
+          forensicBox.append(next);
+          next.onclick = () => { currentRound++; renderRound(); };
+          next.focus({ preventScroll: true });
         };
 
         document.getElementById('btn-mark-phishing')?.addEventListener('click', () => handleDecision(true));
@@ -2893,7 +3742,7 @@
     // =======================================================================
     // MINIJUEGO 10: Sonidos del Pasado y Presente (Hardware Audio)
     // =======================================================================
-    runGame10(container) {
+    runGame10(container, level = 'Novato') {
       const hardwareSounds = [
         {
           id: 'dialup',
@@ -2955,7 +3804,8 @@
               <div class="mg-header-actions">
                 <div class="mg-round-chip">Ronda ${currentRound + 1} / ${rounds.length}</div>
                 <div class="mg-score-chip">Puntos: ${score}</div>
-                <button class="mg-btn-sm mg-btn-hint" id="mg-hint-btn">🤖 Pista IA</button>
+                <button class="mg-btn-sm mg-btn-hint" id="mg-hint-btn">🤖 Pista</button>
+                <button class="mg-btn-sm" id="mg-g10-back">← Volver</button>
               </div>
             </div>
 
@@ -2964,10 +3814,13 @@
                 
                 <canvas id="mg-audio-canvas" class="mg-canvas-audio" width="480" height="100"></canvas>
 
-                <div style="margin: 1.5rem 0;">
-                  <button class="mg-play-btn" id="mg-btn-playsound" style="margin: 0 auto; padding: 0.9rem 2.2rem; font-size: 1.15rem; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+                <div style="margin: 1.1rem 0;">
+                  <button class="mg-play-btn" id="mg-btn-playsound" style="margin: 0 auto; padding: 0.9rem 2.2rem; font-size: 1.1rem;">
                     <span>🔊 Escuchar Sonido de Hardware</span>
                   </button>
+                  <p style="margin: 0.7rem auto 0; max-width: 520px; font-size: 0.88rem; color: #485E60; background: #FFFBEB; border: 1px solid #F1D97A; border-radius: 10px; padding: 0.55rem 0.85rem;">
+                    <strong>Descripción accesible (sin audio):</strong> ${q.hint}
+                  </p>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;">
@@ -2990,6 +3843,11 @@
 
         document.getElementById('mg-hint-btn')?.addEventListener('click', () => {
           this.showAIHint('Pista Acústica', q.hint);
+        });
+        document.getElementById('mg-g10-back')?.addEventListener('click', () => {
+          this.clearTimers();
+          window.TIQuest.nav?.navigateTo('section-arcade');
+          this.renderArcadeHub();
         });
 
         const canvas = document.getElementById('mg-audio-canvas');
@@ -3084,6 +3942,65 @@
       };
 
       renderRound();
+    }
+
+    // =======================================================================
+    // JUEGOS 7 Y 8: BYTE RUNNER (DINO) Y CORTAFUEGOS GALÁCTICO (3 CARRILES)
+    // =======================================================================
+    _mountArcadeAction(gameId, mode, container, level = 'Novato') {
+      const mountFn = mode === 'space'
+        ? window.TIQuest?.byteRunner?.mountSpace
+        : window.TIQuest?.byteRunner?.mountDino;
+
+      if (!mountFn) {
+        container.innerHTML = `<div class="feedback-box wrong">No se pudo cargar el motor Arcade 2.5D. Recarga la página.</div>`;
+        return;
+      }
+
+      if (this.activeByteRunner && typeof this.activeByteRunner.destroy === 'function') {
+        this.activeByteRunner.destroy();
+      }
+
+      const gameLabel = mode === 'space' ? 'Cortafuegos Galáctico: 3 Carriles' : 'Byte Runner: Dino Sin Conexión';
+
+      this.activeByteRunner = mountFn(container, level, {
+        onBack: () => {
+          window.TIQuest.nav?.navigateTo('section-arcade');
+        },
+        onFinish: (res) => {
+          this.activeByteRunner = null;
+          const pctScore = Math.min(res.target, res.score);
+          const extra = `
+            <div style="background:var(--bg-card-alt); border:1.5px solid var(--border-color); border-radius:14px; padding:14px; margin:12px 0; text-align:left;">
+              <strong>📊 Resumen de ${gameLabel} (${level}):</strong>
+              <ul style="margin:8px 0 0; padding-left:18px; font-size:13.5px; line-height:1.6;">
+                <li><strong>Puntuación alcanzada:</strong> ${res.score.toLocaleString('es-ES')} pts (Meta ${level}: ${res.target.toLocaleString('es-ES')} pts)</li>
+                <li><strong>Jefes TI derrotados:</strong> ${res.bossesDefeated}</li>
+                ${mode === 'space' ? `<li><strong>Amenazas destruidas:</strong> ${res.enemiesDestroyed}</li>` : ''}
+                <li><strong>Modo Infinito:</strong> ${res.endlessMode ? `✅ Activado (+${res.endlessXpEarned} XP extra en hitos de 1,000 pts)` : 'Finalizado al superar meta o agotar escudos'}</li>
+              </ul>
+            </div>
+          `;
+          this.endGame(
+            gameId,
+            pctScore,
+            res.target,
+            res.passed
+              ? `¡Meta de ${res.target.toLocaleString('es-ES')} pts completada con ${res.score.toLocaleString('es-ES')} pts totales y ${res.bossesDefeated} Jefe(s) derrotado(s)!`
+              : `Alcanzaste ${res.score.toLocaleString('es-ES')} pts de los ${res.target.toLocaleString('es-ES')} pts requeridos en nivel ${level}.`,
+            !res.passed,
+            { xpCapOverride: res.xpCap, extraHtml: extra }
+          );
+        }
+      });
+    }
+
+    runGameRunner(container, level = 'Novato') {
+      this._mountArcadeAction('game-runner', 'dino', container, level);
+    }
+
+    runGameSpace(container, level = 'Novato') {
+      this._mountArcadeAction('game-space', 'space', container, level);
     }
   }
 

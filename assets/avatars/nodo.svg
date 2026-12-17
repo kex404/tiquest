@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="n_bg" cx="0.5" cy="0.38" r="0.8">
+      <stop offset="0%" stop-color="#0f3d5e"/>
+      <stop offset="65%" stop-color="#0a233d"/>
+      <stop offset="100%" stop-color="#071324"/>
+    </radialGradient>
+    <linearGradient id="n_helmet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="n_vest" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo sala de servidores y enlaces luminosos -->
+  <rect width="256" height="256" fill="url(#n_bg)"/>
+  <g stroke="#38bdf8" stroke-opacity="0.24" stroke-width="2" fill="none">
+    <path d="M20 72 H60 L78 52 M236 72 H196 L178 52 M20 184 H56 M236 184 H200"/>
+    <circle cx="24" cy="72" r="4" fill="#22d3ee"/><circle cx="232" cy="72" r="4" fill="#34d399"/>
+  </g>
+
+  <!-- Chaleco de técnico de red sobre playera azul -->
+  <path d="M42 256 C46 196, 78 176, 128 174 C178 176, 210 196, 214 256 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M62 256 L72 184 L104 178 L112 256 Z" fill="url(#n_vest)"/>
+  <path d="M194 256 L184 184 L152 178 L144 256 Z" fill="url(#n_vest)"/>
+  <!-- Franjas reflectantes del chaleco -->
+  <rect x="68" y="216" width="38" height="8" rx="3" fill="#fde047"/>
+  <rect x="150" y="216" width="38" height="8" rx="3" fill="#fde047"/>
+
+  <!-- Cable de red Cat6 (naranja/azul) colgado al cuello -->
+  <path d="M96 176 C94 218, 162 218, 160 176" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+  <path d="M100 178 C100 212, 156 212, 156 178" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <!-- Conector RJ45 colgando -->
+  <rect x="122" y="206" width="12" height="14" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <path d="M125 208 V213 M128 208 V213 M131 208 V213" stroke="#fbbf24" stroke-width="1.6"/>
+
+  <!-- Cuello y rostro de ingeniero -->
+  <rect x="112" y="150" width="32" height="32" rx="10" fill="#c78a62"/>
+  <ellipse cx="83" cy="116" rx="8" ry="12" fill="#c78a62"/>
+  <ellipse cx="173" cy="116" rx="8" ry="12" fill="#c78a62"/>
+  <!-- Auricular de campo (radio/soporte de rack) -->
+  <rect x="169" y="106" width="11" height="22" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M174 128 Q168 144 146 144" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="145" cy="144" r="3.5" fill="#38bdf8"/>
+
+  <!-- Cabeza -->
+  <path d="M84 96 C84 66, 102 58, 128 58 C154 58, 172 66, 172 96 C172 136, 154 162, 128 164 C102 162, 84 136, 84 96 Z" fill="#d89b72"/>
+  <!-- Cabello asomando bajo el casco -->
+  <path d="M82 94 Q88 74 102 74 Q128 70 154 74 Q168 74 174 94 Q162 84 128 84 Q94 84 82 94 Z" fill="#1e293b"/>
+
+  <!-- Ojos expresivos, cejas y sonrisa segura -->
+  <path d="M95 97 L115 95 M141 95 L161 97" stroke="#1e293b" stroke-width="3.6" stroke-linecap="round"/>
+  <ellipse cx="105" cy="109" rx="5" ry="5.5" fill="#0f172a"/>
+  <ellipse cx="151" cy="109" rx="5" ry="5.5" fill="#0f172a"/>
+  <circle cx="107" cy="107" r="1.8" fill="#ffffff"/>
+  <circle cx="153" cy="107" r="1.8" fill="#ffffff"/>
+  <path d="M128 109 L124 124 L132 125" fill="none" stroke="#9f6542" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M113 136 Q128 148 143 136" fill="none" stroke="#6d3a24" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Casco protector de ingeniero de campo -->
+  <path d="M74 88 C74 44, 98 28, 128 28 C158 28, 182 44, 182 88 Z" fill="url(#n_helmet)" stroke="#78350F" stroke-width="2.5"/>
+  <!-- Cresta central del casco + visera -->
+  <path d="M118 28 H138 L135 66 H121 Z" fill="#fef08a" opacity="0.7"/>
+  <path d="M66 86 Q128 74 190 86 Q186 96 172 95 Q128 86 84 95 Q70 96 66 86 Z" fill="#d97706" stroke="#78350F" stroke-width="2"/>
+  <!-- Emblema Wi-Fi/Red frontal en el casco -->
+  <circle cx="128" cy="56" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M122 59 Q128 53 134 59 M124.5 61.5 Q128 58 131.5 61.5" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Pinza ponchadora RJ45 visible en mano derecha/cinturón -->
+  <g transform="translate(174 166) rotate(-18)">
+    <rect x="0" y="0" width="22" height="16" rx="3" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+    <rect x="4" y="3" width="8" height="10" rx="1" fill="#0ea5e9"/>
+    <path d="M2 16 L-4 54 L6 56 L11 16 Z" fill="#facc15" stroke="#854d0e" stroke-width="1.8"/>
+    <path d="M19 16 L25 54 L15 56 L12 16 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+  </g>
+</svg>

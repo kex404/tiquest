@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="b_bg" cx="0.5" cy="0.38" r="0.8">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="65%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </radialGradient>
+    <linearGradient id="b_apron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo taller cálido con pistas de placa base -->
+  <rect width="256" height="256" fill="url(#b_bg)"/>
+  <g stroke="#78350f" stroke-opacity="0.22" stroke-width="2.5" fill="none">
+    <path d="M18 68 H52 L68 84 M238 68 H204 L188 84 M22 182 H58 M234 182 H198"/>
+    <circle cx="68" cy="84" r="4" fill="#fbbf24"/><circle cx="188" cy="84" r="4" fill="#fbbf24"/>
+  </g>
+
+  <!-- Delantal técnico y camisa de trabajo -->
+  <path d="M40 256 C44 198, 76 176, 128 176 C180 176, 212 198, 216 256 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="2.5"/>
+  <path d="M74 256 L80 184 H176 L182 256 Z" fill="url(#b_apron)"/>
+  <path d="M88 184 V256 M168 184 V256" stroke="#f59e0b" stroke-width="3.5"/>
+  <!-- Bolsillo del delantal con módulo RAM y pasta térmica -->
+  <rect x="96" y="212" width="64" height="32" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+  <rect x="104" y="198" width="18" height="20" rx="2" fill="#16a34a" stroke="#facc15" stroke-width="1.5"/>
+  <rect x="128" y="201" width="24" height="14" rx="2" fill="#38bdf8"/>
+
+  <!-- Cuello y rostro -->
+  <rect x="112" y="150" width="32" height="30" rx="10" fill="#d99a6c"/>
+  <ellipse cx="83" cy="116" rx="8" ry="12" fill="#d99a6c"/>
+  <ellipse cx="173" cy="116" rx="8" ry="12" fill="#d99a6c"/>
+
+  <!-- Gorra puesta hacia atrás + cabello cobrizo despeinado -->
+  <path d="M78 86 C78 46, 98 34, 128 34 C158 34, 178 46, 178 86 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M158 58 H194 Q196 68 180 72 H158 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+  <path d="M110 38 H146 L142 52 H114 Z" fill="#f59e0b"/>
+
+  <!-- Cabeza -->
+  <path d="M84 94 C84 66, 102 58, 128 58 C154 58, 172 66, 172 94 C172 134, 152 162, 128 164 C104 162, 84 134, 84 94 Z" fill="#f0b68a"/>
+  <path d="M82 90 Q100 66 128 70 Q156 66 174 90 Q162 78 134 78 L122 86 L106 76 Q90 80 82 90 Z" fill="#9a3412"/>
+
+  <!-- Cejas, ojos y sonrisa simpática de técnico -->
+  <path d="M94 96 Q105 91 116 96 M140 96 Q151 91 162 96" fill="none" stroke="#7c2d12" stroke-width="3.4" stroke-linecap="round"/>
+  <ellipse cx="105" cy="109" rx="4.8" ry="5.5" fill="#1e293b"/>
+  <ellipse cx="151" cy="109" rx="4.8" ry="5.5" fill="#1e293b"/>
+  <circle cx="107" cy="107" r="1.8" fill="#ffffff"/>
+  <circle cx="153" cy="107" r="1.8" fill="#ffffff"/>
+  <path d="M128 110 L125 123 L132 124" fill="none" stroke="#b97850" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M112 135 Q128 147 144 136" fill="none" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Lentes gruesos técnicos / gafas protectoras de hardware -->
+  <g fill="#bae6fd" fill-opacity="0.32" stroke="#0f172a" stroke-width="3.5">
+    <rect x="86" y="96" width="36" height="25" rx="6"/>
+    <rect x="134" y="96" width="36" height="25" rx="6"/>
+  </g>
+  <path d="M122 106 H134 M80 104 L86 107 M170 107 L176 104" stroke="#0f172a" stroke-width="3.5"/>
+  <path d="M93 102 L106 116 M141 102 L154 116" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Destornillador magnético grande sostenido a la derecha -->
+  <g transform="translate(178 134) rotate(14)">
+    <!-- Mango amarillo/negro ergonómico -->
+    <rect x="0" y="34" width="18" height="44" rx="7" fill="#facc15" stroke="#78350f" stroke-width="2.2"/>
+    <rect x="2" y="42" width="14" height="24" rx="4" fill="#1e293b"/>
+    <rect x="5" y="46" width="8" height="16" rx="2" fill="#facc15"/>
+    <!-- Barra cromada + punta Phillips -->
+    <rect x="6.5" y="-10" width="5" height="44" rx="1.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+    <polygon points="6.5,-10 11.5,-10 10.5,-18 7.5,-18" fill="#64748b"/>
+  </g>
+</svg>

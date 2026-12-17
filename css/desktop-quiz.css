@@ -1,0 +1,28 @@
+.desk-game .desk-box { align-items: center; padding: clamp(12px, 2vw, 28px); }
+.desk-visual-tools { display: flex; justify-content:center; gap:4px; margin:0 0 12px; padding:3px; background:#f4f4e9; border:1px solid #d8dbcb; border-radius:12px; }
+.desk-visual-tools button { border:0; border-radius:9px; color:#2a4941; background:transparent; padding:7px 15px; min-height:38px; font-size:.88rem; line-height:1.25; font-family:inherit; font-weight:700; cursor:pointer; }
+.desk-visual-tools button[aria-pressed="true"] { background:#196558; color:white; }
+.desk-frame { width:min(100%,760px); height:clamp(210px,38vh,360px); overflow:hidden; display:grid; place-items:center; border:1px solid #bdc8bc; border-radius:14px; background:#e3e8e2; }
+.desk-frame > img { display:block; width:100%; height:100%; min-height:0; object-fit:contain; }
+.desk-frame > div { height:100% !important; }
+.desk-form { width:100%; text-align:center; margin-top:16px; }
+.desk-caption { font-size:.85rem; font-weight:700; color:#415951; margin-bottom:10px; }
+.desk-letters,.desk-word,.desk-actions { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; }
+.desk-letters { gap:8px 16px; }
+.desk-word { max-width:100%; gap:3px; }
+.desk-game .desk-tile { box-sizing:border-box; display:grid; place-items:center; width:clamp(21px,4.4vw,37px); height:clamp(37px,5.4vw,48px); border:1px solid transparent; border-radius:7px; background:#e4e9eb; color:#29423d; font:bold clamp(15px,3vw,22px)/1 system-ui,sans-serif; text-align:center; margin:0; padding:0; }
+.desk-game input.desk-tile { background:#f4fbff; border:2px solid #197795; color:#124c67; text-transform:uppercase; }
+.desk-game :focus-visible { outline:3px solid #1466ad; outline-offset:2px; }
+.desk-actions { gap:10px; margin-top:16px; }
+.desk-game .desk-hint,.desk-game .desk-feedback { text-align:center; margin:10px 0 0; font-size:.95rem; }
+.desk-game .desk-feedback:empty { margin:0; }
+.desk-hint { padding:8px 14px; background:#f2f7e6; border-radius:8px; }
+.desk-review { text-align:left; margin-top:15px; }
+.desk-review summary { cursor:pointer; font-weight:700; }
+@media(max-width:540px) {
+  .desk-game .mg-play-header { align-items:flex-start; gap:6px; }
+  .desk-game .mg-header-actions { flex-wrap:wrap; gap:5px; }
+  .desk-frame { height:clamp(175px,52vw,240px); }
+  .desk-letters { gap:6px 8px; }
+  .desk-visual-tools button { min-height:42px; }
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="kb_bg" cx="0.5" cy="0.38" r="0.8">
+      <stop offset="0%" stop-color="#0d4a4f"/>
+      <stop offset="65%" stop-color="#06292d"/>
+      <stop offset="100%" stop-color="#031619"/>
+    </radialGradient>
+    <linearGradient id="kb_metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2f8f5"/>
+      <stop offset="55%" stop-color="#99e2d8"/>
+      <stop offset="100%" stop-color="#4fb3a7"/>
+    </linearGradient>
+    <linearGradient id="kb_visor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="256" height="256" fill="url(#kb_bg)"/>
+  <!-- Trazas PCB fondo -->
+  <g stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="2" fill="none">
+    <path d="M22 44 H58 L72 58 M234 52 H198 L184 66"/>
+    <path d="M24 206 H64 L78 192 M232 208 H192 L178 194"/>
+    <circle cx="22" cy="44" r="3.5" fill="#2dd4bf" opacity="0.35"/>
+    <circle cx="234" cy="52" r="3.5" fill="#f59e0b" opacity="0.45"/>
+  </g>
+
+  <!-- Antena superior -->
+  <line x1="128" y1="54" x2="128" y2="28" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="128" cy="24" r="9" fill="#fbbf24" stroke="#78350f" stroke-width="2.5"/>
+  <circle cx="125" cy="21" r="3" fill="#fef3c7"/>
+
+  <!-- Hombros y chasis de robot -->
+  <path d="M46 256 C50 198, 76 176, 128 176 C180 176, 206 198, 210 256 Z" fill="url(#kb_metal)" stroke="#0f4c46" stroke-width="3"/>
+  <rect x="108" y="160" width="40" height="22" rx="6" fill="#334155"/>
+  <!-- Placa pecho Arduino / microcontrolador -->
+  <rect x="88" y="196" width="80" height="42" rx="10" fill="#0f3d3e" stroke="#f59e0b" stroke-width="2.5"/>
+  <circle cx="106" cy="217" r="8" fill="#2dd4bf" stroke="#ccf5f0" stroke-width="2"/>
+  <rect x="122" y="207" width="34" height="7" rx="3" fill="#fbbf24"/>
+  <rect x="122" y="219" width="24" height="6" rx="3" fill="#38bdf8"/>
+
+  <!-- Auriculares / conectores laterales -->
+  <rect x="48" y="96" width="16" height="46" rx="8" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+  <rect x="192" y="96" width="16" height="46" rx="8" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+
+  <!-- Cabeza robot redondeada -->
+  <rect x="62" y="54" width="132" height="114" rx="38" fill="url(#kb_metal)" stroke="#0f4c46" stroke-width="3.2"/>
+  <path d="M84 64 H172" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Pantalla facial visor -->
+  <rect x="76" y="76" width="104" height="70" rx="22" fill="url(#kb_visor)" stroke="#2dd4bf" stroke-width="2.5"/>
+  <!-- Ojos LED sonrientes -->
+  <path d="M94 108 Q105 94 116 108" fill="none" stroke="#2dd4bf" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M140 108 Q151 94 162 108" fill="none" stroke="#2dd4bf" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Sonrisa luminosa LED -->
+  <path d="M114 126 Q128 136 142 126" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+  <!-- Mejillas pixel -->
+  <rect x="86" y="117" width="10" height="5" rx="2.5" fill="#fb7185" opacity="0.75"/>
+  <rect x="160" y="117" width="10" height="5" rx="2.5" fill="#fb7185" opacity="0.75"/>
+</svg>

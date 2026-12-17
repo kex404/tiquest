@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img"><defs>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb543"/><stop offset=".42" stop-color="#f25919"/><stop offset="1" stop-color="#ce2f13"/></linearGradient>
+<linearGradient id="green" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#b3e12a"/><stop offset=".5" stop-color="#72b313"/><stop offset="1" stop-color="#37871e"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5c8ff"/><stop offset=".43" stop-color="#4e8ce8"/><stop offset="1" stop-color="#1850b3"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5a1"/><stop offset=".45" stop-color="#ffd947"/><stop offset="1" stop-color="#e7a416"/></linearGradient>
+<radialGradient id="orb" cx=".42" cy=".2" r=".9"><stop stop-color="#5b849a"/><stop offset=".55" stop-color="#153c61"/><stop offset=".82" stop-color="#2487ad"/><stop offset="1" stop-color="#0b455e"/></radialGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white" stop-opacity=".7"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<linearGradient id="modern" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0aa9ee"/><stop offset="1" stop-color="#0572ca"/></linearGradient>
+<filter id="shadow" x="-.25" y="-.25" width="1.6" height="1.6"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#183953" flood-opacity=".2"/></filter>
+<clipPath id="orbclip"><circle cx="100" cy="100" r="92"/></clipPath>
+</defs><g transform="translate(35 5) rotate(9 80 90)"><path d="M22 31Q61 15 91 31T160 28v123q-30 18-69 2t-69 2z" fill="#20242a"/><path d="M31 40Q61 28 85 39v45Q60 73 31 84z" fill="#ed5135"/><path d="M96 42q29 10 54 0v45q-28 12-54 0z" fill="#54b948"/><path d="M31 96q28-12 54 0v45q-26-12-54 0z" fill="#3898df"/><path d="M96 99q29 11 54-1v45q-26 13-54 0z" fill="#ffca36"/></g></svg>

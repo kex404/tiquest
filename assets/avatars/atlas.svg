@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="at_bg" cx="0.5" cy="0.38" r="0.8">
+      <stop offset="0%" stop-color="#0d4a3a"/>
+      <stop offset="62%" stop-color="#072c27"/>
+      <stop offset="100%" stop-color="#041819"/>
+    </radialGradient>
+    <linearGradient id="at_armor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo escudo hexagonal ciberseguridad -->
+  <rect width="256" height="256" fill="url(#at_bg)"/>
+  <polygon points="128,18 220,70 220,186 128,238 36,186 36,70" fill="none" stroke="#34d399" stroke-opacity="0.24" stroke-width="2"/>
+  <polygon points="128,32 206,77 206,179 128,224 50,179 50,77" fill="none" stroke="#fbbf24" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- Hombreras y peto de Guardián Digital -->
+  <path d="M34 256 C38 192, 74 170, 128 170 C182 170, 218 192, 222 256 Z" fill="url(#at_armor)" stroke="#10b981" stroke-width="2.5"/>
+  <path d="M52 206 L94 174 L128 202 L162 174 L204 206" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Emblema escudo dorado con candado en el pecho -->
+  <path d="M112 206 H144 V222 C144 234 128 244 128 244 C128 244 112 234 112 222 Z" fill="#064e3b" stroke="#fbbf24" stroke-width="2.5"/>
+  <rect x="122" y="218" width="12" height="10" rx="2" fill="#fbbf24"/>
+  <path d="M124 218 V215 A4 4 0 0 1 132 215 V218" fill="none" stroke="#fbbf24" stroke-width="2"/>
+
+  <!-- Cuello y rostro decidido -->
+  <rect x="112" y="148" width="32" height="30" rx="10" fill="#a87051"/>
+  <ellipse cx="83" cy="114" rx="8" ry="12" fill="#a87051"/>
+  <ellipse cx="173" cy="114" rx="8" ry="12" fill="#a87051"/>
+  <path d="M84 94 C84 62, 102 52, 128 52 C154 52, 172 62, 172 94 C172 134, 152 162, 128 164 C104 162, 84 134, 84 94 Z" fill="#bf825f"/>
+
+  <!-- Cabello esculpido gris-plateado y negro -->
+  <path d="M74 96 C70 50, 96 32, 128 32 C160 32, 186 50, 182 96 L166 68 L142 74 L128 56 L112 74 L88 68 Z" fill="#1e293b"/>
+  <path d="M116 40 Q138 38 160 54" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Ojos y expresión protectora -->
+  <path d="M94 94 L116 98 M162 94 L140 98" stroke="#0f172a" stroke-width="3.6" stroke-linecap="round"/>
+  <ellipse cx="105" cy="109" rx="5" ry="5.5" fill="#0f172a"/>
+  <ellipse cx="151" cy="109" rx="5" ry="5.5" fill="#0f172a"/>
+  <circle cx="107" cy="107" r="1.8" fill="#34d399"/>
+  <circle cx="153" cy="107" r="1.8" fill="#34d399"/>
+  <path d="M128 110 L125 123 L132 124" fill="none" stroke="#855136" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M114 137 Q128 145 142 137" fill="none" stroke="#5b3222" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Visor táctico HUD translúcido sobre ojo derecho -->
+  <path d="M134 96 H174 L168 119 H138 Z" fill="#10b981" fill-opacity="0.38" stroke="#34d399" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M142 104 H160 M142 111 H154" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round"/>
+  <rect x="171" y="102" width="9" height="15" rx="3" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+</svg>

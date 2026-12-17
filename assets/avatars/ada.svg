@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="a_bg" cx="0.45" cy="0.35" r="0.8">
+      <stop offset="0%" stop-color="#3b2d66"/>
+      <stop offset="55%" stop-color="#221c47"/>
+      <stop offset="100%" stop-color="#13112d"/>
+    </radialGradient>
+    <linearGradient id="a_hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c2238"/>
+      <stop offset="65%" stop-color="#0f1324"/>
+      <stop offset="100%" stop-color="#2e4a73"/>
+    </linearGradient>
+    <linearGradient id="a_cardigan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo estudio tech púrpura con símbolos de código -->
+  <rect width="256" height="256" fill="url(#a_bg)"/>
+  <circle cx="128" cy="118" r="96" fill="#6366f1" opacity="0.16"/>
+  <g font-family="monospace" font-size="14" font-weight="800" fill="#a5b4fc" opacity="0.32">
+    <text x="26" y="54">{ }</text><text x="194" y="58">&lt;/&gt;</text>
+    <text x="22" y="136">def</text><text x="206" y="140">=&gt;</text>
+    <text x="34" y="210">[0]</text><text x="192" y="212">py</text>
+  </g>
+
+  <!-- Cabello trasero melena elegante (bob liso) -->
+  <path d="M64 134 C56 68, 78 34, 128 34 C178 34, 200 68, 192 134 C188 164, 174 176, 162 178 L94 178 C82 176, 68 164, 64 134 Z" fill="url(#a_hair)"/>
+  <!-- Reflejo cian moderno en mechón lateral -->
+  <path d="M174 88 C186 112, 184 148, 172 170" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Ropa: cuello alto claro + cárdigan morado tech -->
+  <path d="M44 256 C48 198, 78 176, 128 176 C178 176, 208 198, 212 256 Z" fill="url(#a_cardigan)" stroke="#1e1b4b" stroke-width="2.5"/>
+  <path d="M98 176 L128 242 L158 176 Z" fill="#f8fafc"/>
+  <rect x="110" y="152" width="36" height="32" rx="12" fill="#f5ccb3"/>
+  <!-- Cuello tortuga -->
+  <path d="M104 172 Q128 182 152 172 L148 192 Q128 200 108 192 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <!-- Orejas -->
+  <ellipse cx="82" cy="116" rx="8" ry="12" fill="#f5ccb3"/>
+  <ellipse cx="174" cy="116" rx="8" ry="12" fill="#f5ccb3"/>
+  <circle cx="82" cy="126" r="3" fill="#fbbf24"/>
+  <circle cx="174" cy="126" r="3" fill="#fbbf24"/>
+
+  <!-- Rostro asiático suave y expresivo -->
+  <path d="M84 94 C84 62, 102 52, 128 52 C154 52, 172 62, 172 94 C172 134, 152 162, 128 164 C104 162, 84 134, 84 94 Z" fill="#ffe0cc"/>
+  <!-- Sombras suaves en mejillas y barbilla -->
+  <ellipse cx="97" cy="124" rx="11" ry="6" fill="#fda4af" opacity="0.45"/>
+  <ellipse cx="159" cy="124" rx="11" ry="6" fill="#fda4af" opacity="0.45"/>
+
+  <!-- Ojos rasgados expresivos con destellos -->
+  <path d="M92 108 Q105 99 117 109" fill="none" stroke="#1e1b4b" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M139 109 Q151 99 164 108" fill="none" stroke="#1e1b4b" stroke-width="3.6" stroke-linecap="round"/>
+  <ellipse cx="106" cy="110" rx="5.5" ry="6" fill="#18182e"/>
+  <ellipse cx="150" cy="110" rx="5.5" ry="6" fill="#18182e"/>
+  <circle cx="108" cy="108" r="2" fill="#ffffff"/>
+  <circle cx="152" cy="108" r="2" fill="#ffffff"/>
+  <circle cx="104" cy="113" r="1.1" fill="#38bdf8"/>
+  <circle cx="148" cy="113" r="1.1" fill="#38bdf8"/>
+
+  <!-- Cejas delicadas -->
+  <path d="M93 93 Q106 89 117 94" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M139 94 Q150 89 163 93" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Nariz y sonrisa cálida -->
+  <path d="M128 112 L126 125 L131 126" fill="none" stroke="#d89b7e" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M117 137 Q128 147 139 137" fill="none" stroke="#b95d57" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Gafas redondas finas doradas de programadora -->
+  <g fill="#38bdf8" fill-opacity="0.14" stroke="#f59e0b" stroke-width="2.8">
+    <circle cx="105" cy="110" r="16"/>
+    <circle cx="151" cy="110" r="16"/>
+  </g>
+  <path d="M121 109 Q128 106 135 109 M83 108 L89 110 M167 110 L173 108" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <path d="M96 102 L105 98 M142 102 L151 98" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Flequillo asimétrico + pasadores dorados < > -->
+  <path d="M74 96 C74 52, 96 36, 128 36 C162 36, 182 54, 182 94 C166 76, 148 64, 128 60 C114 78, 94 86, 74 96 Z" fill="url(#a_hair)"/>
+  <path d="M108 48 Q128 42 152 54" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+  <!-- Pasadores en forma de etiquetas < > -->
+  <path d="M158 70 L166 66 L160 76" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 66 L156 62 L150 72" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Pin de consola / corazón código en solapa -->
+  <rect x="148" y="204" width="26" height="16" rx="4" fill="#1e1b4b" stroke="#38bdf8" stroke-width="1.8"/>
+  <path d="M154 212 H168" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

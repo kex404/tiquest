@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="k_bg" cx="0.5" cy="0.38" r="0.8">
+      <stop offset="0%" stop-color="#163042"/>
+      <stop offset="65%" stop-color="#0d1b26"/>
+      <stop offset="100%" stop-color="#070e15"/>
+    </radialGradient>
+    <linearGradient id="k_tee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="k_arch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo terminal Arch Linux oscuro con texto pacman -->
+  <rect width="256" height="256" fill="url(#k_bg)"/>
+  <circle cx="128" cy="126" r="102" fill="#0ea5e9" opacity="0.1"/>
+  <g font-family="monospace" font-size="11" font-weight="700" fill="#38bdf8" opacity="0.32">
+    <text x="18" y="44">$ pacman -Syu</text>
+    <text x="184" y="48">tty1</text>
+    <text x="20" y="190">btw</text>
+    <text x="182" y="190"># root</text>
+  </g>
+
+  <!-- Sudadera abierta + Camiseta gris oscura de Arch Linux -->
+  <path d="M36 256 C40 198, 72 174, 128 174 C184 174, 216 198, 220 256 Z" fill="#111827" stroke="#030712" stroke-width="2.5"/>
+  <path d="M74 176 L128 184 L182 176 L174 256 H82 Z" fill="url(#k_tee)"/>
+  <!-- Solapas de chaqueta sysadmin -->
+  <path d="M62 256 L74 176 L92 182 L82 256 Z" fill="#1f2937"/>
+  <path d="M194 256 L182 176 L164 182 L174 256 Z" fill="#1f2937"/>
+
+  <!-- LOGO ICÓNICO DE ARCH LINUX EN EL PECHO DE LA CAMISETA -->
+  <g transform="translate(128 220)">
+    <circle cx="0" cy="0" r="24" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+    <!-- Silueta oficial delta A de Arch Linux -->
+    <path d="M0 -18 C-4 -9 -8 0 -17 16 C-11 12 -6 11 -2 12 C-4 8 -3 2 0 -1 C3 2 4 8 2 12 C6 11 11 12 17 16 C8 0 4 -9 0 -18 Z" fill="url(#k_arch)"/>
+    <path d="M0 -8 C-2 -3 -5 3 -10 11 C-6 9 -3 8 0 9 C3 8 6 9 10 11 C5 3 2 -3 0 -8 Z" fill="#7dd3fc" opacity="0.5"/>
+    <text x="0" y="21" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="900" fill="#bae6fd" letter-spacing="1.2">ARCH</text>
+  </g>
+
+  <!-- Cuello, orejas y cabeza -->
+  <rect x="112" y="148" width="32" height="32" rx="10" fill="#e5b18a"/>
+  <ellipse cx="83" cy="114" rx="8" ry="12" fill="#e5b18a"/>
+  <ellipse cx="173" cy="114" rx="8" ry="12" fill="#e5b18a"/>
+  <path d="M84 92 C84 58, 102 48, 128 48 C154 48, 172 58, 172 92 C172 134, 152 162, 128 164 C104 162, 84 134, 84 92 Z" fill="#f3c39e"/>
+
+  <!-- Cabello oscuro desordenado de sysadmin -->
+  <path d="M74 96 C70 50, 96 30, 130 32 C164 32, 186 52, 182 96 L168 72 L154 80 L138 58 L120 76 L102 62 L88 80 Z" fill="#1e293b"/>
+  <path d="M108 42 Q132 34 156 50" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.35"/>
+
+  <!-- Cejas, ojos y perilla sutil / sonrisa -->
+  <path d="M94 94 L116 92 M140 92 L162 94" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+  <ellipse cx="105" cy="107" rx="4.5" ry="5" fill="#0f172a"/>
+  <ellipse cx="151" cy="107" rx="4.5" ry="5" fill="#0f172a"/>
+  <circle cx="106.5" cy="105.5" r="1.6" fill="#ffffff"/>
+  <circle cx="152.5" cy="105.5" r="1.6" fill="#ffffff"/>
+  <path d="M128 108 L124 122 L132 123" fill="none" stroke="#b9835e" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M115 135 Q128 144 142 134" fill="none" stroke="#643d2c" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Sutil sombra de barba corta sysadmin -->
+  <path d="M112 146 Q128 158 144 146" fill="none" stroke="#475569" stroke-width="3" opacity="0.45" stroke-linecap="round"/>
+
+  <!-- Lentes rectangulares modernos de administrador -->
+  <g fill="#38bdf8" fill-opacity="0.12" stroke="#0f172a" stroke-width="3">
+    <rect x="87" y="96" width="35" height="22" rx="4"/>
+    <rect x="134" y="96" width="35" height="22" rx="4"/>
+  </g>
+  <path d="M122 105 H134 M81 103 L87 105 M169 105 L175 103" stroke="#0f172a" stroke-width="3"/>
+  <path d="M93 101 L101 112 M140 101 L148 112" stroke="#bae6fd" stroke-width="2" opacity="0.65"/>
+</svg>

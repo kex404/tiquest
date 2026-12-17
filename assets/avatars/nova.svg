@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="nv_bg" cx="0.5" cy="0.35" r="0.8">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="60%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </radialGradient>
+    <linearGradient id="nv_jkt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cielo claro con nubes suaves y órbita de 4 colores estilo Google -->
+  <rect width="256" height="256" fill="url(#nv_bg)"/>
+  <circle cx="128" cy="126" r="108" fill="none" stroke="#4285F4" stroke-width="2" stroke-dasharray="28 18" opacity="0.35"/>
+  <path d="M22 76 Q34 56 54 64 Q68 50 86 64 Q98 66 96 78 Z" fill="#ffffff" opacity="0.85"/>
+  <path d="M168 82 Q180 62 200 70 Q214 58 228 72 Q238 76 234 86 Z" fill="#ffffff" opacity="0.85"/>
+
+  <!-- Chaqueta tech blanca con franja cuatricolor Google (Azul, Rojo, Amarillo, Verde) -->
+  <path d="M38 256 C44 196, 78 174, 128 174 C178 174, 212 196, 218 256 Z" fill="url(#nv_jkt)" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M58 220 H102 M154 220 H198" stroke="#4285F4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M58 228 H98 M158 228 H198" stroke="#EA4335" stroke-width="6" stroke-linecap="round"/>
+  <path d="M62 236 H96 M160 236 H194" stroke="#FBBC05" stroke-width="6" stroke-linecap="round"/>
+  <path d="M66 244 H94 M162 244 H190" stroke="#34A853" stroke-width="6" stroke-linecap="round"/>
+  <!-- Cuello azul eléctrico y cremallera -->
+  <path d="M98 174 L128 212 L158 174 Z" fill="#4285F4"/>
+  <rect x="125" y="198" width="6" height="58" fill="#cbd5e1"/>
+
+  <!-- Insignia de nube multicolor en el pecho -->
+  <circle cx="128" cy="218" r="17" fill="#ffffff" stroke="#4285F4" stroke-width="2.5"/>
+  <path d="M120 223 H137 C140 223 141 219 138 217 C138 213 134 210 130 212 C127 209 121 211 120 216 C117 217 117 223 120 223 Z" fill="none" stroke="#EA4335" stroke-width="2.5"/>
+  <circle cx="123" cy="218" r="2.2" fill="#4285F4"/>
+  <circle cx="129" cy="216" r="2.2" fill="#FBBC05"/>
+  <circle cx="135" cy="219" r="2.2" fill="#34A853"/>
+
+  <!-- Cabello ondulado cálido -->
+  <path d="M68 124 C60 66, 86 38, 128 38 C170 38, 196 66, 188 124 C186 154, 174 168, 162 172 L94 172 C82 168, 70 154, 68 124 Z" fill="#4a2c22"/>
+  <rect x="112" y="150" width="32" height="30" rx="10" fill="#c9855e"/>
+  <ellipse cx="83" cy="116" rx="8" ry="12" fill="#c9855e"/>
+  <ellipse cx="173" cy="116" rx="8" ry="12" fill="#c9855e"/>
+
+  <!-- Rostro luminoso y entusiasta -->
+  <path d="M84 96 C84 66, 102 58, 128 58 C154 58, 172 66, 172 96 C172 134, 152 162, 128 164 C104 162, 84 134, 84 96 Z" fill="#dea079"/>
+  <ellipse cx="98" cy="126" rx="9" ry="5" fill="#fb7185" opacity="0.4"/>
+  <ellipse cx="158" cy="126" rx="9" ry="5" fill="#fb7185" opacity="0.4"/>
+
+  <!-- Ojos brillantes -->
+  <path d="M94 97 Q105 92 116 97 M140 97 Q151 92 162 97" fill="none" stroke="#3b1f17" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="105" cy="110" rx="5.5" ry="6.2" fill="#1e293b"/>
+  <ellipse cx="151" cy="110" rx="5.5" ry="6.2" fill="#1e293b"/>
+  <circle cx="107" cy="108" r="2.2" fill="#ffffff"/>
+  <circle cx="153" cy="108" r="2.2" fill="#ffffff"/>
+  <path d="M128 111 L125 123 L132 124" fill="none" stroke="#9f5f3c" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M113 135 Q128 148 143 135" fill="#ffffff" stroke="#7c2d12" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Gorra icónica de paneles cuatricolores estilo Google -->
+  <path d="M78 82 C78 40, 102 28, 128 28 L128 78 Z" fill="#EA4335"/>
+  <path d="M128 28 C154 28, 178 40, 178 82 L128 78 Z" fill="#4285F4"/>
+  <path d="M78 82 Q102 68 128 72 V28 Q94 34 78 82 Z" fill="#FBBC05" opacity="0.9"/>
+  <!-- Visera verde brillante + botón superior -->
+  <path d="M68 82 Q128 66 188 82 Q178 93 128 87 Q78 93 68 82 Z" fill="#34A853" stroke="#15803d" stroke-width="2"/>
+  <circle cx="128" cy="27" r="5" fill="#FBBC05" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Gafas de exploradora en el borde de la gorra -->
+  <g fill="#38bdf8" fill-opacity="0.55" stroke="#1e293b" stroke-width="2.5">
+    <rect x="86" y="64" width="34" height="16" rx="7"/>
+    <rect x="136" y="64" width="34" height="16" rx="7"/>
+  </g>
+  <path d="M120 71 H136" stroke="#1e293b" stroke-width="3"/>
+</svg>

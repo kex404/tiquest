@@ -39,21 +39,14 @@
     if (window.TIQuest.gamification && typeof window.TIQuest.gamification.markQuestCompleted === 'function') {
       window.TIQuest.gamification.markQuestCompleted(questId);
     }
-    // Guardar en localStorage como respaldo permanente
-    try {
-      localStorage.setItem('tiquest_quest_completed_' + questId, 'true');
-    } catch (e) {}
   }
 
   function isQuestCompleted(questId) {
     try {
-      if (window.TIQuest.gamification && typeof window.TIQuest.gamification.getProfile === 'function') {
-        const prof = window.TIQuest.gamification.getProfile();
-        if (prof && prof.completedQuests && prof.completedQuests.includes(questId)) {
-          return true;
-        }
+      if (window.TIQuest.gamification && typeof window.TIQuest.gamification.isQuestCompleted === 'function') {
+        return window.TIQuest.gamification.isQuestCompleted(questId);
       }
-      return localStorage.getItem('tiquest_quest_completed_' + questId) === 'true';
+      return false;
     } catch (e) {
       return false;
     }
@@ -61,20 +54,45 @@
 
   function safeShowHint(context) {
     if (window.TIQuest.tutor && typeof window.TIQuest.tutor.showHint === 'function') {
-      window.TIQuest.tutor.showHint(context);
+      if (typeof context === 'string') {
+        window.TIQuest.tutor.showHint({ title: 'Pista de Misión', hint: context });
+      } else {
+        window.TIQuest.tutor.showHint(context || {});
+      }
     } else {
-      alert("🤖 Pista del Tutor IA:\n\n" + context);
+      const msg = typeof context === 'string' ? context : (context?.hint || 'Analiza los detalles técnicos.');
+      alert("🤖 Pista del Tutor IA:\n\n" + msg);
     }
   }
 
-  function safeNavigate(sectionId) {
+  function safeNavigate(sectionId, options = {}) {
+    const normalizeMap = {
+      'quests-hub': 'section-quests-hub',
+      'quest-play': 'section-quest-play',
+      'ranked': 'section-ranked',
+      'capsules': 'section-capsules',
+      'gallery': 'section-gallery',
+      'labs': 'section-labs',
+      'arcade': 'section-arcade',
+      'module1': 'section-course',
+      'module2': 'section-course'
+    };
+    const finalId = sectionId.startsWith('section-') ? sectionId : (normalizeMap[sectionId] || ('section-' + sectionId));
+    const finalOpts = { ...options };
+    if (sectionId === 'module1' && !finalOpts.topic) finalOpts.topic = 'hardware';
+    if (sectionId === 'module2' && !finalOpts.topic) finalOpts.topic = 'redes';
+
     if (window.TIQuest.nav && typeof window.TIQuest.nav.navigateTo === 'function') {
-      window.TIQuest.nav.navigateTo(sectionId);
+      window.TIQuest.nav.navigateTo(finalId, finalOpts);
     } else {
-      const el = document.getElementById('section-' + sectionId);
+      const el = document.getElementById(finalId);
       if (el) {
-        document.querySelectorAll('section, .app-section').forEach(s => s.classList.add('hidden'));
-        el.classList.remove('hidden');
+        document.querySelectorAll('.section-view').forEach((s) => {
+          s.classList.remove('active');
+          s.style.display = 'none';
+        });
+        el.classList.add('active');
+        el.style.display = 'block';
       }
     }
   }
@@ -639,8 +657,361 @@
           ]
         }
       ]
+    },
+
+    "quest-history": {
+      id: "quest-history",
+      badgeId: "quest-history-master",
+      title: "Crononauta de la Computación",
+      subtitle: "Misión Integradora de Historia TI",
+      description: "Recorre desde los 18,000 tubos de vacío de ENIAC hasta los transistores, la Altair 8800, ARPANET y la Web moderna superando 6 fases históricas.",
+      requirements: "Recomendado: Historia de la computación y Viajero del Tiempo.",
+      icon: "⏳",
+      xpReward: 500,
+      phases: [
+        {
+          phaseNum: 1,
+          type: "audio",
+          title: "Fase 1: Ecos de la Historia",
+          instruction: "Escucha el audio histórico real y reconoce qué sonido marcó la informática clásica:",
+          variants: [
+            {
+              soundId: "dialup",
+              hint: "Tonos de marcado DTMF y handshake analógico para enlazar la computadora a Internet por línea telefónica.",
+              correctIndex: 0,
+              options: ["Módem Dial-up 56k (Años 90)", "Motor de cinta magnética IBM", "Campana de Mac OS", "Ventilador de ENIAC"]
+            },
+            {
+              soundId: "win31",
+              hint: "Fanfarria corta Tada.wav que simbolizó la llegada del audio multimedia a Windows en 1992.",
+              correctIndex: 1,
+              options: ["Windows XP (2001)", "Windows 3.1 (Tada, 1992)", "Ubuntu Warthog (2004)", "BIOS POST Beep"]
+            },
+            {
+              soundId: "floppy",
+              hint: "Chasquido paso a paso de un cabezal leyendo disquetes portátiles de 1.44 MB.",
+              correctIndex: 2,
+              options: ["Router Cisco", "Disco SSD NVMe", "Disquetera 3.5\"", "Tarjeta gráfica GPU"]
+            }
+          ]
+        },
+        {
+          phaseNum: 2,
+          type: "terminal-diag",
+          title: "Fase 2: Hitos Fundamentales",
+          instruction: "Identifica la tecnología clave que resolvió cada límite histórico:",
+          variants: [
+            {
+              question: "¿Qué invención de 1947 en los Laboratorios Bell reemplazó a los frágiles tubos de vacío al conmutar señales mediante silicio semiconductor?",
+              hint: "Bardeen, Brattain y Shockley recibieron el Premio Nobel por este componente.",
+              correctIndex: 1,
+              options: ["Cable coaxial submarino", "El Transistor", "La memoria DDR5", "El código QR"]
+            },
+            {
+              question: "¿Qué red precursora de 1969 implementó la conmutación de paquetes entre universidades antes de adoptar TCP/IP en 1983?",
+              hint: "Fue financiada por la agencia ARPA estadounidense.",
+              correctIndex: 0,
+              options: ["ARPANET", "Ethernet Wi-Fi 6", "Bluetooth Mesh", "Intranet LAN"]
+            }
+          ]
+        },
+        {
+          phaseNum: 3,
+          type: "terminal-diag",
+          title: "Fase 3: Pioneros del Software y la Web",
+          instruction: "Selecciona la afirmación históricamente exacta:",
+          variants: [
+            {
+              question: "¿Quién creó la World Wide Web (HTTP, HTML y el primer navegador/servidor) en el CERN entre 1989 y 1990?",
+              hint: "Propuso un sistema de hipertexto para compartir documentos científicos.",
+              correctIndex: 2,
+              options: ["Linus Torvalds", "Bill Gates", "Tim Berners-Lee", "Vint Cerf"]
+            },
+            {
+              question: "¿Qué lenguaje y primera programadora documentaron algoritmos para la Máquina Analítica en 1843?",
+              hint: "Su nombre inspira a la asistente principal de TI Quest.",
+              correctIndex: 0,
+              options: ["Ada Lovelace", "Grace Hopper", "Margaret Hamilton", "Katherine Johnson"]
+            }
+          ]
+        },
+        {
+          phaseNum: 4,
+          type: "scenario-eval",
+          title: "Fase 4: Evolución de Arquitectura",
+          instruction: "Analiza la comparación histórica de capacidades y elige la interpretación correcta:",
+          variants: [
+            {
+              scenario: "ENIAC en 1945 consumía cerca de 150 kW, pesaba 30 toneladas y realizaba ~5,000 sumas por segundo. Un smartphone actual cabe en la palma de la mano y ejecuta miles de millones de operaciones por segundo.",
+              hint: "La integración fotolitográfica (Ley de Moore) multiplicó la densidad de transistores en centímetros cuadrados.",
+              correctIndex: 1,
+              options: [
+                "Los teléfonos usan tubos de vacío en miniatura enfriados por nitrógeno",
+                "La microelectrónica de circuitos integrados permitió miles de millones de transistores nanométricos en un solo SoC",
+                "El software moderno elimina por completo la necesidad de electricidad",
+                "ENIAC tenía mayor capacidad RAM que un computador actual"
+              ]
+            }
+          ]
+        },
+        {
+          phaseNum: 5,
+          type: "terminal-diag",
+          title: "Fase 5: Sistemas Abiertos y Microcomputadoras",
+          instruction: "Responde sobre el nacimiento de la computación personal:",
+          variants: [
+            {
+              question: "¿Qué sistema operativo de núcleo libre publicó Linus Torvalds en 1991, base actual de servidores cloud y Android?",
+              hint: "Se combinó con herramientas del proyecto GNU.",
+              correctIndex: 3,
+              options: ["CP/M", "MS-DOS", "Solaris", "Linux"]
+            }
+          ]
+        },
+        {
+          phaseNum: 6,
+          type: "autocomplete",
+          title: "Fase 6: Enigma Histórico",
+          instruction: "Completa el término histórico que describe la duplicación aproximada de transistores cada dos años:",
+          variants: [
+            {
+              definition: "Observación formulada en 1965 sobre el crecimiento exponencial de densidad en microchips:",
+              masked: "L _ Y   D E   M _ O R E",
+              fullWord: "LEY DE MOORE",
+              optionsPool: ["LEY DE MOORE", "LEY DE OHM", "ENIAC", "TURING"]
+            }
+          ]
+        }
+      ]
+    },
+
+    "quest-code": {
+      id: "quest-code",
+      badgeId: "quest-code-master",
+      title: "Arquitecto de Algoritmos y Depuración",
+      subtitle: "Misión Integradora de Programación (PSeInt ↔ Python)",
+      description: "Domina condicionales, ciclos Para/Mientras, funciones, validación de entradas y caza de bugs en 6 fases prácticas.",
+      requirements: "Recomendado: Módulo de Programación y Laboratorio PSeInt ↔ Python.",
+      icon: "🧩",
+      xpReward: 500,
+      phases: [
+        {
+          phaseNum: 1,
+          type: "terminal-diag",
+          title: "Fase 1: Lógica Condicional",
+          instruction: "Evalúa el flujo lógico y selecciona el resultado correcto:",
+          variants: [
+            {
+              question: "En Python, si x = 15 y evaluamos `if x >= 18: print('Mayor') elif x >= 13: print('Joven') else: print('Niño')`, ¿qué imprime?",
+              hint: "15 no es >= 18, pero sí >= 13.",
+              correctIndex: 1,
+              options: ["Mayor", "Joven", "Niño", "Nada"]
+            },
+            {
+              question: "En PSeInt, ¿qué estructura permite elegir entre múltiples casos exactos según el valor entero de una variable `opcion`?",
+              hint: "Equivale a match/case o cadena elif.",
+              correctIndex: 0,
+              options: ["Según opcion Hacer", "Mientras opcion Hacer", "Dimension opcion", "SubProceso"]
+            }
+          ]
+        },
+        {
+          phaseNum: 2,
+          type: "terminal-diag",
+          title: "Fase 2: Bucles e Iteraciones",
+          instruction: "Determina cuántas iteraciones o qué suma acumulada produce el algoritmo:",
+          variants: [
+            {
+              question: "En Python: `suma = 0` y `for i in range(1, 5): suma += i`. ¿Cuál es el valor final de `suma`?",
+              hint: "range(1, 5) genera 1, 2, 3 y 4 (el límite superior 5 no se incluye).",
+              correctIndex: 2,
+              options: ["15", "4", "10", "5"]
+            },
+            {
+              question: "¿Qué diferencia esencial existe entre un ciclo `Mientras` (while) y `Repetir ... Hasta Que` en PSeInt?",
+              hint: "Uno evalúa la condición antes de entrar y el otro después de ejecutar el bloque al menos una vez.",
+              correctIndex: 0,
+              options: [
+                "Repetir ejecuta el cuerpo al menos 1 vez antes de comprobar la condición; Mientras evalúa al inicio",
+                "Mientras solo sirve para números negativos",
+                "Repetir nunca puede detenerse",
+                "No existe ninguna diferencia entre ambos"
+              ]
+            }
+          ]
+        },
+        {
+          phaseNum: 3,
+          type: "terminal-diag",
+          title: "Fase 3: Caza de Bugs en Código",
+          instruction: "Detecta el error clásico que impediría ejecutar el programa correctamente:",
+          variants: [
+            {
+              question: "Un estudiante escribe `if edad = 18:` en Python para comparar si `edad` vale 18. ¿Qué error ocurre y cómo se corrige?",
+              hint: "`=` asigna un valor; la comparación de igualdad requiere doble signo.",
+              correctIndex: 1,
+              options: [
+                "Falta punto y coma `;` al final",
+                "SyntaxError: usó asignación `=` en lugar de comparación `==`",
+                "Falta importar math",
+                "No se pueden comparar números enteros con `if`"
+              ]
+            },
+            {
+              question: "Un bucle `while temp > 70:` imprime `temp` indefinidamente sin actualizar `temp -= 5`. ¿Qué problema produce?",
+              hint: "La condición nunca pasa a falsa.",
+              correctIndex: 0,
+              options: [
+                "Un bucle infinito por falta de actualización de la variable de control",
+                "Un desbordamiento de disco duro instantáneo",
+                "Se borra el código fuente",
+                "Python convierte el while en una función"
+              ]
+            }
+          ]
+        },
+        {
+          phaseNum: 4,
+          type: "terminal-diag",
+          title: "Fase 4: Equivalencia PSeInt ↔ Python",
+          instruction: "Traduce correctamente de pseudocódigo a Python:",
+          variants: [
+            {
+              question: "Si en PSeInt tienes `Escribir 'Hola ', nombre`, ¿cuál es su equivalente válido en Python?",
+              hint: "Python usa print() y entrada con input().",
+              correctIndex: 2,
+              options: [
+                "input('Hola ', nombre)",
+                "writeLine('Hola ' + nombre)",
+                "print('Hola', nombre)",
+                "echo nombre"
+              ]
+            }
+          ]
+        },
+        {
+          phaseNum: 5,
+          type: "scenario-eval",
+          title: "Fase 5: Validación de Casos Límite",
+          instruction: "Aplica buenas prácticas de ingeniería de software al caso propuesto:",
+          variants: [
+            {
+              scenario: "Escribes una función `dividir(a, b)` en Python. Funciona con `(10, 2)`, pero el programa falla cuando el usuario ingresa `b = 0`. ¿Cómo debes robustecer la función?",
+              hint: "Nunca asumas que la entrada del usuario siempre es válida; valida casos borde.",
+              correctIndex: 0,
+              options: [
+                "Validar `if b == 0:` al inicio de la función para retornar un aviso o manejar el error de forma segura",
+                "Eliminar el parámetro `b` de la función",
+                "Multiplicar por cero para evitar dividir",
+                "Ignorar todos los números mayores que cero"
+              ]
+            }
+          ]
+        },
+        {
+          phaseNum: 6,
+          type: "autocomplete",
+          title: "Fase 6: Enigma de Programación",
+          instruction: "Identifica la palabra clave de Python para definir una función reutilizable:",
+          variants: [
+            {
+              definition: "Palabra reservada de Python que declara una función con parámetros y valor de retorno:",
+              masked: "D _ F",
+              fullWord: "DEF",
+              optionsPool: ["DEF", "FOR", "VAR", "END"]
+            }
+          ]
+        }
+      ]
     }
   };
+
+  const QUICK_QUIZ_TOPICS = [
+    {
+      id: "historia",
+      name: "Historia de la Computación",
+      icon: "⏳",
+      color: "#D97706",
+      desc: "ENIAC, transistores, microprocesadores, ARPANET y la Web.",
+      questions: [
+        { q: "¿Qué componente electrónico permitió a ENIAC operar sin engranajes móviles en 1945?", opts: ["Tubos de vacío", "Fibra óptica", "SSD NVMe", "Relés Bluetooth"], ans: 0, exp: "ENIAC utilizó cerca de 18,000 tubos de vacío para conmutar estados eléctricos." },
+        { q: "¿Quién es reconocida históricamente por publicar el primer algoritmo pensado para una máquina en 1843?", opts: ["Marie Curie", "Ada Lovelace", "Hedy Lamarr", "Rosalind Franklin"], ans: 1, exp: "Ada Lovelace escribió las notas y algoritmo sobre la Máquina Analítica de Babbage." },
+        { q: "¿Qué avance de 1947 sustituyó los tubos de vacío permitiendo computadoras más pequeñas y frías?", opts: ["El transistor", "El disquete 3.5", "El router Wi-Fi", "La pantalla LCD"], ans: 0, exp: "El transistor semiconductor redujo drásticamente tamaño, calor y consumo eléctrico." },
+        { q: "¿Qué protocolo unificó las redes heterogéneas en 1983 dando forma a Internet?", opts: ["HDMI", "TCP/IP", "USB-C", "BIOS"], ans: 1, exp: "La adopción de la familia de protocolos TCP/IP permitió interconectar redes distintas." },
+        { q: "¿Qué institución albergó la invención de la World Wide Web (HTTP/HTML) en 1989?", opts: ["NASA", "CERN", "UNESCO", "ONU"], ans: 1, exp: "Tim Berners-Lee diseñó la Web mientras trabajaba en el CERN." }
+      ]
+    },
+    {
+      id: "hardware",
+      name: "El Mundo del Hardware",
+      icon: "🖥️",
+      color: "#2563EB",
+      desc: "CPU, memoria RAM, almacenamiento SSD, placa base, GPU y fuentes PSU.",
+      questions: [
+        { q: "¿Qué memoria conserva los datos aunque apagues por completo la computadora?", opts: ["Memoria caché L1", "Memoria RAM DDR5", "Unidad SSD / HDD", "Registros de la CPU"], ans: 2, exp: "El almacenamiento secundario (SSD/HDD) es no volátil y guarda archivos y SO." },
+        { q: "¿Qué hace la prueba POST al encender el equipo?", opts: ["Envía correos pendientes", "Verifica CPU, RAM y video antes de iniciar el SO", "Instala drivers gráficos", "Borra la BIOS"], ans: 1, exp: "El Power-On Self Test comprueba el hardware esencial antes de cargar el sistema operativo." },
+        { q: "¿Qué ventaja tiene activar doble canal (Dual Channel) con dos módulos de RAM?", opts: ["Duplica la capacidad del SSD", "Aumenta el ancho de banda de transferencia hacia la CPU", "Reduce el ruido del ventilador", "Convierte el monitor en táctil"], ans: 1, exp: "Dos canales paralelos duplican el ancho de banda efectivo del bus de memoria." },
+        { q: "¿Qué ranura de la placa base ofrece la mayor velocidad directa para una tarjeta gráfica dedicada?", opts: ["PCIe x16", "SATA III", "Puerto PS/2", "Zócalo M.2 Wi-Fi"], ans: 0, exp: "PCI Express x16 brinda el mayor ancho de banda para GPU dedicadas." },
+        { q: "¿Para qué sirve la pasta térmica entre el procesador y el disipador?", opts: ["Conducir mejor el calor eliminando bolsas de aire microscópicas", "Pegar permanentemente la CPU", "Aumentar la velocidad de Internet", "Suministrar electricidad a los pines"], ans: 0, exp: "Mejora la transferencia térmica entre la tapa metálica de la CPU y el bloque del disipador." }
+      ]
+    },
+    {
+      id: "sistemas-operativos",
+      name: "Sistemas Operativos",
+      icon: "💿",
+      color: "#16A34A",
+      desc: "Kernel, procesos, multitarea, Windows, Linux, macOS y permisos.",
+      questions: [
+        { q: "¿Qué componente del sistema operativo gestiona directamente CPU, RAM y dispositivos de hardware?", opts: ["El navegador web", "El núcleo o Kernel", "El fondo de pantalla", "La papelera de reciclaje"], ans: 1, exp: "El kernel actúa como intermediario privilegiado entre aplicaciones y hardware físico." },
+        { q: "¿Por qué Linux y macOS usan cuentas estándar y elevación (`sudo`) para cambios críticos?", opts: ["Para hacer más lento el equipo", "Para aplicar mínimo privilegio y evitar daños accidentales o malware", "Para apagar el monitor", "Porque no tienen interfaz gráfica"], ans: 1, exp: "Separar tareas cotidianas de privilegios administrativos protege la integridad del sistema." },
+        { q: "¿Qué comando en terminal Linux muestra el directorio de trabajo actual?", opts: ["ls", "pwd", "cd ..", "mkdir"], ans: 1, exp: "`pwd` (Print Working Directory) imprime la ruta completa actual." },
+        { q: "¿Qué función cumple un controlador o driver?", opts: ["Traducir llamadas del sistema operativo a instrucciones específicas de un dispositivo", "Comprimir archivos ZIP", "Generar contraseñas aleatorias", "Diseñar gráficos 3D manualmente"], ans: 0, exp: "Permite que el kernel controle impresoras, GPUs o tarjetas de red sin conocer cada modelo de fábrica." },
+        { q: "¿Cuál de estas distribuciones Linux está orientada principalmente a pruebas de ciberseguridad?", opts: ["Kali Linux", "Linux Mint", "Ubuntu MATE", "Zorin OS"], ans: 0, exp: "Kali Linux incluye herramientas preinstaladas de auditoría y análisis de seguridad." }
+      ]
+    },
+    {
+      id: "redes",
+      name: "Redes e Internet",
+      icon: "🌐",
+      color: "#0D9488",
+      desc: "Switch, router, IPv4, DNS, TCP/UDP, cables RJ45 T568A/B y ping.",
+      questions: [
+        { q: "¿Qué dispositivo interconecta distintas redes o subredes y enruta paquetes hacia Internet?", opts: ["Switch no administrable", "Router (Enrutador)", "Fuente ATX", "Teclado USB"], ans: 1, exp: "El router trabaja en capa 3 (IP) conectando tu red local con otras redes o tu ISP." },
+        { q: "¿Cuál es la función del sistema DNS?", opts: ["Traducir nombres de dominio legibles (ej. tiq.edu) a direcciones IP", "Medir temperatura de la CPU", "Enfriar el rack de servidores", "Ponchar cables Ethernet"], ans: 0, exp: "DNS funciona como la guía telefónica de Internet resolviendo dominios a IPs." },
+        { q: "¿Qué protocolo usa `ping` para verificar si un host responde en la red?", opts: ["HTTP", "ICMP", "SMTP", "USB"], ans: 1, exp: "Ping envía solicitudes Eco ICMP y mide la latencia de respuesta." },
+        { q: "En un cable directo Ethernet para conectar PC a Switch, ¿qué norma debe usarse en ambos extremos?", opts: ["T568B en un lado y T568A en el otro", "La misma norma (ej. T568B) en ambos extremos", "Solo 2 hilos conectados", "Solo fibra multimodo"], ans: 1, exp: "Un cable directo (straight-through) mantiene el mismo esquema T568A o T568B en ambas puntas." },
+        { q: "¿Cuál de estas direcciones IPv4 pertenece al rango privado local?", opts: ["8.8.8.8", "192.168.1.25", "1.1.1.1", "172.217.1.1"], ans: 1, exp: "El bloque 192.168.0.0/16 está reservado por RFC 1918 para redes privadas internas." }
+      ]
+    },
+    {
+      id: "programacion",
+      name: "Programación (PSeInt y Python)",
+      icon: "🧩",
+      color: "#7C3AED",
+      desc: "Variables, condicionales, bucles Para/Mientras, funciones y depuración.",
+      questions: [
+        { q: "¿Qué tipo de bucle resulta ideal cuando sabes exactamente cuántas veces debe repetirse un bloque?", opts: ["Bucle Para / for", "Condicional Si", "Comentario", "Impresión print"], ans: 0, exp: "`for` / `Para` recorre un rango o colección con inicio y fin definidos." },
+        { q: "¿Qué operador devuelve el residuo (resto) de una división entera en Python?", opts: ["/", "%", "//", "**"], ans: 1, exp: "El operador módulo `%` devuelve el resto; por ejemplo `10 % 3 == 1`." },
+        { q: "Si `lista = [10, 20, 30]` en Python, ¿qué valor devuelve `lista[1]`?", opts: ["10", "20", "30", "Error"], ans: 1, exp: "Los índices en Python comienzan en 0, por lo que el índice 1 es el segundo elemento (20)." },
+        { q: "¿Qué función cumple `return` dentro de una función Python?", opts: ["Reiniciar la computadora", "Devolver un resultado al punto donde fue llamada y terminar la función", "Crear una tabla HTML", "Borrar la variable global"], ans: 1, exp: "`return` entrega el valor calculado por la función para reutilizarlo." },
+        { q: "¿Cuál es la práctica recomendada antes de aceptar entradas de usuario en un algoritmo?", opts: ["Validar tipos, rangos y casos borde (como división entre cero)", "Confiar siempre en que escribirán bien", "Quitar todos los mensajes de error", "Convertir todo a imágenes"], ans: 0, exp: "La validación temprana evita fallos de ejecución y resultados incoherentes." }
+      ]
+    },
+    {
+      id: "ciberseguridad",
+      name: "Ciberseguridad y Precaución",
+      icon: "🛡️",
+      color: "#DC2626",
+      desc: "Phishing, entropía de contraseñas, 2FA/MFA, ransomware y redes seguras.",
+      questions: [
+        { q: "¿Qué pista delata con mayor claridad un correo de phishing?", opts: ["Dominio falso similar al real, urgencia artificial y solicitud de credenciales", "Incluye el nombre completo del titular", "Está redactado sin enlaces", "Llega en horario laboral"], ans: 0, exp: "Los atacantes combinan dominios suplantados (typosquatting) con urgencia para inducir errores." },
+        { q: "¿Qué característica aporta MÁS resistencia frente a ataques de fuerza bruta en una contraseña?", opts: ["Usar el año de nacimiento", "Longitud alta (12-16+ caracteres) y frase impredecible", "Repetir una sola palabra común", "Usar '123456'"], ans: 1, exp: "Cada carácter adicional multiplica exponencialmente el espacio de búsqueda." },
+        { q: "¿Qué ofrece la autenticación multifactor (2FA/MFA)?", opts: ["Acelera la carga de páginas web", "Exige una segunda prueba independiente además de la contraseña", "Reemplaza al sistema operativo", "Elimina el Wi-Fi"], ans: 1, exp: "Incluso si filtran tu clave, el atacante no posee el segundo factor (app TOTP o llave física)." },
+        { q: "¿Qué medida protege mejor tus archivos frente a un ataque de Ransomware?", opts: ["Pagar siempre al instante", "Mantener copias de seguridad periódicas bajo la regla 3-2-1 con copia aislada", "Desactivar el antivirus", "Abrir todo archivo .exe adjunto"], ans: 1, exp: "Un respaldo desconectado o inmutable permite recuperar los archivos sin ceder al chantaje." },
+        { q: "¿Qué precaución debes tomar en una red Wi-Fi abierta de aeropuerto o cafetería?", opts: ["Evitar operaciones bancarias sensibles o usar un túnel VPN confiable", "Desactivar el firewall", "Compartir carpetas sin clave", "Aceptar certificados desconocidos"], ans: 0, exp: "Las redes abiertas sin cifrado facilitan ataques Man-in-the-Middle o gemelo malvado." }
+      ]
+    }
+  ];
 
   class QuestsManager {
     constructor() {
@@ -648,6 +1019,11 @@
       this.currentPhaseIndex = 0;
       this.selectedVariants = [];
       this.userAnswers = []; // { phaseNum, isCorrect, chosenText, correctText, explanation }
+      this.hubTab = 'missions'; // 'missions' | 'quizzes'
+      this.activeQuizTopic = null;
+      this.activeQuizIdx = 0;
+      this.activeQuizScore = 0;
+      this.activeQuizHistory = [];
     }
 
     getCurrentQuest() {
@@ -657,87 +1033,268 @@
     // =========================================================================
     // RENDER: HUB DE SELECCIÓN DE QUESTS
     // =========================================================================
-    renderQuestsHub() {
+    renderQuestsHub(options = {}) {
       const container = document.getElementById('section-quests-hub');
       if (!container) return;
+      if (options.tab) this.hubTab = options.tab;
 
-      const q1Done = isQuestCompleted('quest-1');
-      const q2Done = isQuestCompleted('quest-2');
+      const questList = Object.values(QUEST_DEFINITIONS);
+      const completedCount = questList.filter(q => isQuestCompleted(q.id)).length;
+      const gam = window.TIQuest.gamification;
+      const profile = gam ? gam.getProfile() : null;
 
       container.innerHTML = `
         <div class="quests-hub-container">
           <div class="quests-hub-header">
-            <span class="hub-pill">Centro de Desafíos Supremos</span>
-            <h1 class="hub-title">Quests de Certificación TI Quest</h1>
-            <p class="hub-subtitle">
-              Demuestra que dominas la teoría, el diagnóstico práctico y la ciberdefensa.
-              Cada Quest consta de <b>6 fases críticas</b>. Necesitas al menos <b>5 aciertos (83%)</b> para graduarte y obtener tu insignia dorada oficial y <b>+500 XP</b>.
-            </p>
-          </div>
-
-          <div class="quests-cards-grid">
-            <!-- Tarjeta Quest 1 -->
-            <div class="quest-card ${q1Done ? 'quest-card-done' : ''}" id="hub-card-quest-1">
-              <div class="quest-card-top">
-                <div class="quest-icon-shield">🏆</div>
-                <div class="quest-status-badge">
-                  ${q1Done ? '✅ Completada con Éxito' : '⭐ Lista para Iniciar'}
-                </div>
-              </div>
-              <div class="quest-card-body">
-                <span class="quest-subtag">Módulo 1: Hardware & SO</span>
-                <h3 class="quest-card-title">Maestro del Hardware y los Sistemas Operativos</h3>
-                <p class="quest-card-desc">
-                  Enfréntate a 6 fases intensivas: identifica sonidos de arranque históricos, reconoce interfaces visuales, soluciona fallos en el laboratorio de diagnóstico y resuelve enigmas de hardware.
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+              <div>
+                <span class="hub-pill">Centro de Desafíos y Evaluación</span>
+                <h1 class="hub-title">Quizzes y Misiones TI Quest</h1>
+                <p class="hub-subtitle">
+                  Pon a prueba tu dominio en las <b>6 áreas temáticas</b> con Quizzes rápidos de repaso o supera las <b>4 Misiones integradoras</b> de 6 fases (≥5 aciertos para obtener diploma e insignia).
                 </p>
-                <div class="quest-card-reqs">
-                  <span>📌 <b>Requisito:</b> Conocimientos de Módulo 1</span>
-                  <span>🎖️ <b>Recompensa:</b> 500 XP + Insignia 'Maestro del Hardware'</span>
-                </div>
               </div>
-              <div class="quest-card-footer">
-                <button class="tq-btn tq-btn-primary quest-start-btn" data-quest="quest-1">
-                  ${q1Done ? '🔄 Repetir Quest 1' : '⚔️ Iniciar Quest 1'}
-                </button>
-              </div>
-            </div>
-
-            <!-- Tarjeta Quest 2 -->
-            <div class="quest-card ${q2Done ? 'quest-card-done' : ''}" id="hub-card-quest-2">
-              <div class="quest-card-top">
-                <div class="quest-icon-shield">🛡️</div>
-                <div class="quest-status-badge">
-                  ${q2Done ? '✅ Completada con Éxito' : '⭐ Lista para Iniciar'}
-                </div>
-              </div>
-              <div class="quest-card-body">
-                <span class="quest-subtag">Módulo 2: Redes & Seguridad</span>
-                <h3 class="quest-card-title">Guardián de las Redes y la Ciberseguridad</h3>
-                <p class="quest-card-desc">
-                  Pon a prueba tu instinto de defensa: reconoce señales acústicas de data centers, analiza correos fraudulentos en tiempo real, identifica dispositivos de red y frena ciberataques.
-                </p>
-                <div class="quest-card-reqs">
-                  <span>📌 <b>Requisito:</b> Conocimientos de Módulo 2</span>
-                  <span>🎖️ <b>Recompensa:</b> 500 XP + Insignia 'Guardián Digital'</span>
-                </div>
-              </div>
-              <div class="quest-card-footer">
-                <button class="tq-btn tq-btn-primary quest-start-btn" data-quest="quest-2">
-                  ${q2Done ? '🔄 Repetir Quest 2' : '⚔️ Iniciar Quest 2'}
-                </button>
+              <div class="quests-stats-chip">
+                <strong>${completedCount} / ${questList.length}</strong>
+                <span>Misiones superadas</span>
               </div>
             </div>
           </div>
+
+          <div class="quests-mode-tabs" role="tablist">
+            <button type="button" class="quests-mode-btn ${this.hubTab === 'missions' ? 'active' : ''}" data-hub-tab="missions">
+              ⚔️ Misiones Integradoras (${questList.length})
+            </button>
+            <button type="button" class="quests-mode-btn ${this.hubTab === 'quizzes' ? 'active' : ''}" data-hub-tab="quizzes">
+              ⚡ Quizzes Rápidos por Área (${QUICK_QUIZ_TOPICS.length})
+            </button>
+          </div>
+
+          ${this.hubTab === 'missions' ? `
+            <div class="quests-cards-grid">
+              ${questList.map((q) => {
+                const done = isQuestCompleted(q.id);
+                return `
+                  <div class="quest-card ${done ? 'quest-card-done' : ''}" id="hub-card-${q.id}">
+                    <div class="quest-card-top">
+                      <div class="quest-icon-shield">${q.icon}</div>
+                      <div class="quest-status-badge">
+                        ${done ? '✅ Completada con Éxito' : '⭐ Lista para Iniciar'}
+                      </div>
+                    </div>
+                    <div class="quest-card-body">
+                      <span class="quest-subtag">${q.subtitle}</span>
+                      <h3 class="quest-card-title">${q.title}</h3>
+                      <p class="quest-card-desc">${q.description}</p>
+                      <div class="quest-card-reqs">
+                        <span>📌 <b>Base:</b> ${q.requirements}</span>
+                        <span>🎖️ <b>Recompensa:</b> +${q.xpReward} XP + Insignia '${q.badgeId}'</span>
+                      </div>
+                    </div>
+                    <div class="quest-card-footer">
+                      <button type="button" class="tq-btn tq-btn-primary quest-start-btn" data-quest="${q.id}">
+                        ${done ? '🔄 Repetir Misión' : '⚔️ Iniciar Misión'}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="quiz-topic-grid">
+              ${QUICK_QUIZ_TOPICS.map((t) => {
+                const best = profile?.activityHistory?.[`quiz-area-${t.id}`]?.bestScore ?? null;
+                return `
+                  <div class="quiz-topic-card" style="--qt-color:${t.color}">
+                    <div class="qt-top-row">
+                      <span class="qt-icon">${t.icon}</span>
+                      <span class="qt-pill">${best !== null ? `Mejor marca: ${best}/${t.questions.length}` : `${t.questions.length} preguntas`}</span>
+                    </div>
+                    <h3 class="qt-title">${t.name}</h3>
+                    <p class="qt-desc">${t.desc}</p>
+                    <div class="qt-footer">
+                      <button type="button" class="tq-btn tq-btn-primary quiz-topic-start-btn" data-quiz-topic="${t.id}">
+                        ⚡ Iniciar Quiz →
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
         </div>
       `;
 
-      // Eventos para iniciar quest
+      container.querySelectorAll('[data-hub-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          safePlayEffect('tab');
+          this.hubTab = btn.getAttribute('data-hub-tab') || 'missions';
+          this.renderQuestsHub();
+        });
+      });
+
       container.querySelectorAll('.quest-start-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const qId = btn.getAttribute('data-quest');
           safePlayEffect('click');
           this.startQuest(qId);
         });
+      });
+
+      container.querySelectorAll('.quiz-topic-start-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tId = btn.getAttribute('data-quiz-topic');
+          safePlayEffect('click');
+          this.startTopicQuiz(tId);
+        });
+      });
+    }
+
+    startTopicQuiz(topicId) {
+      const topic = QUICK_QUIZ_TOPICS.find(t => t.id === topicId);
+      if (!topic) return;
+      this.activeQuizTopic = topic;
+      this.activeQuizIdx = 0;
+      this.activeQuizScore = 0;
+      this.activeQuizHistory = [];
+      safeNavigate('section-quest-play');
+      this.renderCurrentQuizQuestion();
+    }
+
+    renderCurrentQuizQuestion() {
+      const container = document.getElementById('section-quest-play');
+      const topic = this.activeQuizTopic;
+      if (!container || !topic) return;
+
+      if (this.activeQuizIdx >= topic.questions.length) {
+        this.finishTopicQuiz();
+        return;
+      }
+
+      const item = topic.questions[this.activeQuizIdx];
+      const total = topic.questions.length;
+      const pct = Math.round((this.activeQuizIdx / total) * 100);
+
+      container.innerHTML = `
+        <div class="quest-play-wrapper">
+          <div class="quest-play-topbar">
+            <div class="qp-quest-info">
+              <span class="qp-icon">${topic.icon}</span>
+              <div>
+                <h2 class="qp-title">Quiz Rápido: ${topic.name}</h2>
+                <span class="qp-phase-lbl">Pregunta ${this.activeQuizIdx + 1} de ${total} · Aciertos: ${this.activeQuizScore}</span>
+              </div>
+            </div>
+            <button type="button" class="tq-btn tq-btn-sm tq-btn-ghost" id="qq-exit-btn">← Volver a Quizzes</button>
+          </div>
+
+          <div class="qp-progress-wrap">
+            <div class="qp-progress-bar">
+              <div class="qp-progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+
+          <div class="qp-phase-card">
+            <h3 class="qp-phase-title">${item.q}</h3>
+            <div class="q-options-grid q-options-vertical" style="margin-top:16px;">
+              ${item.opts.map((opt, idx) => `
+                <button type="button" class="q-opt-btn" data-qq-idx="${idx}">
+                  <span class="q-opt-letter">${String.fromCharCode(65 + idx)}</span>
+                  <span class="q-opt-text">${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="qq-feedback" class="qp-feedback-msg" style="margin-top:16px;"></div>
+          </div>
+        </div>
+      `;
+
+      container.querySelector('#qq-exit-btn')?.addEventListener('click', () => {
+        safePlayEffect('click');
+        safeNavigate('section-quests-hub');
+        this.renderQuestsHub({ tab: 'quizzes' });
+      });
+
+      const opts = container.querySelectorAll('[data-qq-idx]');
+      opts.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = parseInt(btn.getAttribute('data-qq-idx'), 10);
+          const isOk = chosen === item.ans;
+          opts.forEach(b => { b.disabled = true; });
+          if (isOk) {
+            this.activeQuizScore++;
+            btn.classList.add('btn-opt-correct');
+            safePlayEffect('correct');
+          } else {
+            btn.classList.add('btn-opt-wrong');
+            opts[item.ans]?.classList.add('btn-opt-correct');
+            safePlayEffect('wrong');
+          }
+          this.activeQuizHistory.push({ q: item.q, ok: isOk, correct: item.opts[item.ans], exp: item.exp });
+          const fb = container.querySelector('#qq-feedback');
+          if (fb) {
+            fb.innerHTML = `<div class="${isOk ? 'feedback-good' : 'feedback-bad'}">${isOk ? '✅ ¡Correcto!' : '❌ Incorrecto.'} ${item.exp}</div>`;
+          }
+          setTimeout(() => {
+            this.activeQuizIdx++;
+            this.renderCurrentQuizQuestion();
+          }, 1500);
+        });
+      });
+    }
+
+    finishTopicQuiz() {
+      const container = document.getElementById('section-quest-play');
+      const topic = this.activeQuizTopic;
+      if (!container || !topic) return;
+
+      const total = topic.questions.length;
+      const pct = Math.round((this.activeQuizScore / total) * 100);
+      const passed = pct >= 60;
+      let reward = { xpAwarded: 0, bestScore: this.activeQuizScore };
+      if (window.TIQuest.gamification?.recordActivityResult) {
+        reward = window.TIQuest.gamification.recordActivityResult({
+          id: `quiz-area-${topic.id}`,
+          type: 'quiz',
+          score: this.activeQuizScore,
+          maxScore: total,
+          xpCap: 120,
+          passed,
+          title: `Quiz Rápido: ${topic.name}`
+        });
+      }
+      if (passed) safePlayEffect('fanfare');
+
+      container.innerHTML = `
+        <div class="quest-play-wrapper">
+          <div class="qp-phase-card" style="text-align:center;">
+            <div style="font-size:46px; margin-bottom:8px;">${passed ? '🏆' : '📘'}</div>
+            <h2 style="margin:0 0 6px;">${passed ? '¡Quiz Completado!' : 'Sigue practicando'} · ${topic.name}</h2>
+            <p style="font-size:15px; color:var(--text-secondary);">Obtuviste <b>${this.activeQuizScore} / ${total}</b> (${pct}%) · +${reward.xpAwarded} pts nuevos · Mejor marca: ${reward.bestScore}/${total}${reward.rewardStatusText ? ` · <em>${reward.rewardStatusText}</em>` : ''}</p>
+
+            <div style="text-align:left; margin:18px 0; display:flex; flex-direction:column; gap:10px;">
+              ${this.activeQuizHistory.map((h, i) => `
+                <div class="fail-item" style="border-left:4px solid ${h.ok ? '#16A34A' : '#DC2626'};">
+                  <strong>${i + 1}. ${h.q}</strong>
+                  <div style="font-size:13px; margin-top:4px;">${h.ok ? '✅ Acertado' : `❌ Respuesta correcta: <b>${h.correct}</b>`} · <span style="color:var(--text-secondary);">${h.exp}</span></div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="tq-btn tq-btn-primary" id="qq-retry">🔄 Reintentar Quiz</button>
+              <button type="button" class="tq-btn tq-btn-outline" id="qq-goto-course">📖 Repasar Área</button>
+              <button type="button" class="tq-btn tq-btn-ghost" id="qq-back-hub">← Volver a Quizzes y Misiones</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelector('#qq-retry')?.addEventListener('click', () => this.startTopicQuiz(topic.id));
+      container.querySelector('#qq-goto-course')?.addEventListener('click', () => safeNavigate('section-course', { topic: topic.id }));
+      container.querySelector('#qq-back-hub')?.addEventListener('click', () => {
+        safeNavigate('section-quests-hub');
+        this.renderQuestsHub({ tab: 'quizzes' });
       });
     }
 
@@ -768,7 +1325,7 @@
       });
 
       // Navegar a la pantalla de juego
-      safeNavigate('quest-play');
+      safeNavigate('section-quest-play');
       this.renderCurrentPhase();
     }
 
@@ -1001,11 +1558,9 @@
       const abandonBtn = container.querySelector('#qp-abandon-btn');
       if (abandonBtn) {
         abandonBtn.addEventListener('click', () => {
-          if (confirm('¿Deseas salir de la Quest? Tu progreso actual no se guardará.')) {
-            safePlayEffect('click');
-            safeNavigate('quests-hub');
-            this.renderQuestsHub();
-          }
+          safePlayEffect('click');
+          safeNavigate('section-quests-hub');
+          this.renderQuestsHub();
         });
       }
 
@@ -1026,7 +1581,7 @@
         hintBtn.addEventListener('click', () => {
           safePlayEffect('click');
           const hintText = v.hint || "Presta atención a los detalles técnicos y descarta las opciones que no coincidan con los estándares de la industria.";
-          safeShowHint(`Pista para ${currentPhase.title}:\n\n${hintText}`);
+          safeShowHint({ title: currentPhase.title, hint: hintText });
         });
       }
 
@@ -1117,9 +1672,20 @@
       if (!container) return;
 
       if (passed) {
-        // --- QUEST APROBADA (5 o 6 aciertos) ---
+        // --- QUEST APROBADA (5 o 6 aciertos) - Recompensa idempotente ---
         safePlayEffect('quest-complete');
-        safeAddXP(this.currentQuest.xpReward, `Superó la ${this.currentQuest.title}`);
+        let rewardRes = { xpAwarded: 0, bestScore: correctCount };
+        if (window.TIQuest.gamification?.recordActivityResult) {
+          rewardRes = window.TIQuest.gamification.recordActivityResult({
+            id: this.currentQuest.id,
+            type: 'quest',
+            score: correctCount,
+            maxScore: totalPhases,
+            xpCap: this.currentQuest.xpReward,
+            passed: true,
+            title: this.currentQuest.title
+          });
+        }
         safeAwardBadge(this.currentQuest.badgeId);
         safeMarkQuestCompleted(this.currentQuest.id);
 
@@ -1132,19 +1698,20 @@
                 <div class="cert-inner">
                   <div class="cert-header">
                     <span class="cert-seal">🏅</span>
-                    <h2 class="cert-main-title">Certificado de Excelencia Técnica</h2>
-                    <span class="cert-sub">TI Quest Educational Academy</span>
+                    <h2 class="cert-main-title">Reconocimiento de Misión Completada</h2>
+                    <span class="cert-sub">TI Quest · Logro formativo local (no constituye certificación oficial)</span>
                   </div>
 
                   <div class="cert-body">
-                    <p class="cert-intro">Se certifica formalmente que el estudiante ha superado con éxito las 6 fases de evaluación de:</p>
+                    <p class="cert-intro">Has superado las fases evaluativas de la misión educativa:</p>
                     <h3 class="cert-quest-name">${this.currentQuest.title}</h3>
                     <p class="cert-score-line">
-                      Calificación Final: <b>${correctCount} / ${totalPhases} Acertadas</b> (${Math.round((correctCount/totalPhases)*100)}%)
+                      Resultado del intento: <b>${correctCount} / ${totalPhases} Acertadas</b> (${Math.round((correctCount/totalPhases)*100)}%) · Mejor marca: <b>${rewardRes.bestScore}/${totalPhases}</b>
                     </p>
                     <div class="cert-reward-pills">
-                      <span class="pill-xp">⚡ +${this.currentQuest.xpReward} XP Obtenidos</span>
-                      <span class="pill-badge">🎖️ Insignia Otorgada: ${this.currentQuest.badgeId}</span>
+                      <span class="pill-xp">⚡ +${rewardRes.xpAwarded} pts nuevos</span>
+                      <span class="pill-badge">🎖️ Insignia: ${this.currentQuest.badgeId}</span>
+                      ${rewardRes.rewardStatusText ? `<span class="pill-xp" style="background:#FFFBEB; border-color:#F59E0B; color:#92400E;">${rewardRes.rewardStatusText}</span>` : ''}
                     </div>
                   </div>
 
@@ -1174,18 +1741,18 @@
 
         container.querySelector('#cert-goto-ranking')?.addEventListener('click', () => {
           safePlayEffect('click');
-          safeNavigate('ranked');
+          safeNavigate('section-ranked');
         });
 
         container.querySelector('#cert-goto-hub')?.addEventListener('click', () => {
           safePlayEffect('click');
-          safeNavigate('quests-hub');
+          safeNavigate('section-quests-hub');
           this.renderQuestsHub();
         });
 
       } else {
         // --- QUEST NO SUPERADA (< 5 aciertos) ---
-        safePlayEffect('error');
+        safePlayEffect('wrong');
 
         const wrongAnswers = this.userAnswers.filter(a => !a.isCorrect);
 
@@ -1234,16 +1801,18 @@
 
         container.querySelector('#fail-review-btn')?.addEventListener('click', () => {
           safePlayEffect('click');
-          if (this.currentQuest.id === 'quest-1') {
-            safeNavigate('module1');
-          } else {
-            safeNavigate('module2');
-          }
+          const topicMap = {
+            'quest-1': 'hardware',
+            'quest-2': 'ciberseguridad',
+            'quest-history': 'historia',
+            'quest-code': 'programacion'
+          };
+          safeNavigate('section-course', { topic: topicMap[this.currentQuest.id] || 'historia' });
         });
 
         container.querySelector('#fail-hub-btn')?.addEventListener('click', () => {
           safePlayEffect('click');
-          safeNavigate('quests-hub');
+          safeNavigate('section-quests-hub');
           this.renderQuestsHub();
         });
       }

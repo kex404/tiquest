@@ -42,14 +42,27 @@
     }
   }
 
-  function safeNavigate(sectionId) {
+  function safeNavigate(sectionId, options = {}) {
+    const normalizeMap = {
+      'capsules': 'section-capsules',
+      'quests-hub': 'section-quests-hub',
+      'quest-play': 'section-quest-play',
+      'gallery': 'section-gallery',
+      'ranked': 'section-ranked',
+      'labs': 'section-labs',
+      'arcade': 'section-arcade',
+      'module1': 'section-course',
+      'module2': 'section-course'
+    };
+    const finalId = sectionId.startsWith('section-') ? sectionId : (normalizeMap[sectionId] || ('section-' + sectionId));
     if (window.TIQuest.nav && typeof window.TIQuest.nav.navigateTo === 'function') {
-      window.TIQuest.nav.navigateTo(sectionId);
+      window.TIQuest.nav.navigateTo(finalId, options);
     } else {
-      const el = document.getElementById('section-' + sectionId);
+      const el = document.getElementById(finalId);
       if (el) {
-        document.querySelectorAll('section, .app-section').forEach(s => s.classList.add('hidden'));
-        el.classList.remove('hidden');
+        document.querySelectorAll('.section-view').forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
+        el.classList.add('active');
+        el.style.display = 'block';
       }
     }
   }
@@ -157,24 +170,7 @@
       });
 
       // Hardware cards TTS & interactive tabs
-      container.querySelectorAll('.hw-tts-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const text = btn.getAttribute('data-tts');
-          if (text) safeSpeak(text);
-        });
-      });
-
-      container.querySelectorAll('.hw-subnav-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const card = btn.closest('.hw-card');
-          const tabKey = btn.getAttribute('data-hwtab');
-          card.querySelectorAll('.hw-subnav-btn').forEach(b => b.classList.remove('active'));
-          card.querySelectorAll('.hw-tab-pane').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          const targetPane = card.querySelector(`.hw-tab-pane[data-pane="${tabKey}"]`);
-          if (targetPane) targetPane.classList.add('active');
-        });
-      });
+      this._bindHardwareCardEvents(container);
 
       // OS Museum Audio & TTS
       container.querySelectorAll('.os-play-sound-btn').forEach(btn => {
@@ -192,6 +188,8 @@
           if (text) safeSpeak(text);
         });
       });
+
+      window.TIQuest.museum?.bindContainerZoomEvents?.(container);
     }
 
     // --- HTML SUB-SECCIÓN A: Línea de Tiempo ---
@@ -374,586 +372,20 @@
       `;
     }
 
-    // --- HTML SUB-SECCIÓN B: Hardware Interno ---
+    // --- HTML SUB-SECCIÓN B: Hardware Interno HD (Ampliable) ---
     getHardwareHTML() {
-      const components = [
-        {
-          id: "motherboard",
-          name: "Placa Base (Motherboard)",
-          subtitle: "La columna vertebral y sistema circulatorio del computador",
-          svg: `
-            <svg class="hw-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-              <rect x="10" y="10" width="180" height="140" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
-              <!-- Socket CPU -->
-              <rect x="35" y="30" width="45" height="45" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
-              <rect x="42" y="37" width="31" height="31" fill="#475569"/>
-              <text x="44" y="56" fill="#f8fafc" font-size="8" font-family="monospace">SOCKET</text>
-              <!-- Ranuras RAM DIMM -->
-              <rect x="95" y="25" width="8" height="60" fill="#0f172a" stroke="#eab308" stroke-width="1"/>
-              <rect x="110" y="25" width="8" height="60" fill="#0f172a" stroke="#eab308" stroke-width="1"/>
-              <rect x="125" y="25" width="8" height="60" fill="#0f172a" stroke="#eab308" stroke-width="1"/>
-              <rect x="140" y="25" width="8" height="60" fill="#0f172a" stroke="#eab308" stroke-width="1"/>
-              <!-- Ranura PCIe x16 -->
-              <rect x="35" y="95" width="115" height="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-              <text x="65" y="104" fill="#38bdf8" font-size="8" font-family="monospace">PCIe x16 GPU</text>
-              <!-- Ranura M.2 SSD -->
-              <rect x="35" y="115" width="60" height="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
-              <!-- Chipset Heatsink -->
-              <rect x="115" y="105" width="45" height="35" rx="3" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
-              <line x1="120" y1="110" x2="155" y2="110" stroke="#6b7280" stroke-width="2"/>
-              <line x1="120" y1="120" x2="155" y2="120" stroke="#6b7280" stroke-width="2"/>
-              <line x1="120" y1="130" x2="155" y2="130" stroke="#6b7280" stroke-width="2"/>
-              <!-- Panel I/O Trasero -->
-              <rect x="10" y="20" width="12" height="70" fill="#64748b"/>
-            </svg>
-          `,
-          overview: "El circuito impreso multicapa (PCB) principal que interconecta eléctrica y lógicamente cada componente del computador. Contiene los buses de datos, líneas de alimentación y el firmware UEFI/BIOS que inicializa el sistema.",
-          specs: [
-            "<strong>Factores de Forma:</strong> ATX (305x244 mm), Micro-ATX (244x244 mm), Mini-ITX (170x170 mm).",
-            "<strong>Sockets Populares:</strong> AMD AM4/AM5 (LGA 1718), Intel LGA 1700 / LGA 1851.",
-            "<strong>Chipsets:</strong> Controlan líneas PCIe auxiliares, puertos SATA y USB (Ej. AMD B650/X670, Intel B760/Z790).",
-            "<strong>VRM (Voltage Regulator Module):</strong> Fases de poder encargadas de reducir y limpiar los 12V de la fuente a ~1.2V exactos que demanda el procesador."
-          ],
-          trivia: "Las placas madre modernas pueden tener entre 6 y 12 capas internas de cobre laminado para transportar miles de trazas microscópicas sin interferencia electromagnética cruzada (crosstalk).",
-          tips: "Al ensamblar, utiliza siempre los separadores dorados (standoffs) entre el chasis y la placa para evitar cortocircuitos mortales al encender. Nunca toques los pines del socket LGA con los dedos."
-        },
-        {
-          id: "cpu",
-          name: "Procesador (CPU)",
-          subtitle: "La Unidad Central de Procesamiento: cerebro lógico y aritmético",
-          svg: `
-            <svg class="hw-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-              <!-- PCB verde del CPU -->
-              <rect x="35" y="15" width="130" height="130" rx="6" fill="#047857" stroke="#10b981" stroke-width="2"/>
-              <!-- Marcador de orientación pin 1 -->
-              <polygon points="40,20 48,20 40,28" fill="#fbbf24"/>
-              <!-- Disipador Integrado (IHS) de níquel cobreado -->
-              <rect x="50" y="30" width="100" height="100" rx="8" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>
-              <rect x="58" y="38" width="84" height="84" rx="4" fill="#64748b"/>
-              <text x="70" y="70" fill="#f8fafc" font-family="monospace" font-size="11" font-weight="bold">OCTA-CORE</text>
-              <text x="72" y="85" fill="#38bdf8" font-family="monospace" font-size="9">4.8 GHz Turbo</text>
-              <text x="68" y="100" fill="#cbd5e1" font-family="monospace" font-size="8">L3 Cache: 32MB</text>
-            </svg>
-          `,
-          overview: "Ejecuta miles de millones de instrucciones por segundo mediante el ciclo fundamental: Búsqueda (Fetch), Decodificación (Decode) y Ejecución (Execute). Procesa desde el movimiento del puntero del mouse hasta simulaciones científicas complejas.",
-          specs: [
-            "<strong>Frecuencia de Reloj:</strong> Medida en Gigahertz (GHz). Frecuencia base vs. Turbo Boost dinámico.",
-            "<strong>Núcleos e Hilos:</strong> Núcleos físicos (Cores) y lógicos mediante SMT/Hyper-Threading (Ej. 8 núcleos / 16 hilos).",
-            "<strong>Memoria Caché:</strong> Almacenamiento ultrarrápido on-die (L1 para instrucciones inmediatas, L2 por núcleo, L3 compartida).",
-            "<strong>TDP (Thermal Design Power):</strong> Consumo energético térmico estimado en vatios (65W - 250W+)."
-          ],
-          trivia: "Un procesador moderno de 3 nanómetros contiene más de 15,000 millones de transistores en un área menor al tamaño de una moneda de 10 centavos.",
-          tips: "Aplica siempre la cantidad correcta de pasta térmica (tamaño de un grano de guisante en el centro del IHS) para eliminar microburbujas de aire entre la CPU y el disipador."
-        },
-        {
-          id: "ram",
-          name: "Memoria RAM",
-          subtitle: "Memoria de Acceso Aleatorio: almacén temporal ultrarrápido",
-          svg: `
-            <svg class="hw-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-              <!-- Módulo DIMM -->
-              <rect x="15" y="45" width="170" height="60" rx="4" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
-              <!-- Disipador de aluminio negro con detalles azules -->
-              <rect x="20" y="48" width="160" height="42" rx="3" fill="#1e293b"/>
-              <!-- Chips DRAM -->
-              <rect x="30" y="55" width="22" height="28" rx="2" fill="#000" stroke="#475569" stroke-width="1"/>
-              <rect x="60" y="55" width="22" height="28" rx="2" fill="#000" stroke="#475569" stroke-width="1"/>
-              <rect x="90" y="55" width="22" height="28" rx="2" fill="#000" stroke="#475569" stroke-width="1"/>
-              <rect x="120" y="55" width="22" height="28" rx="2" fill="#000" stroke="#475569" stroke-width="1"/>
-              <rect x="150" y="55" width="22" height="28" rx="2" fill="#000" stroke="#475569" stroke-width="1"/>
-              <!-- Contactos dorados inferiores con muesca divisoria -->
-              <rect x="20" y="94" width="60" height="12" fill="#fbbf24"/>
-              <!-- Muesca central clave -->
-              <rect x="80" y="94" width="8" height="14" fill="#0f172a"/>
-              <rect x="88" y="94" width="92" height="12" fill="#fbbf24"/>
-              <!-- Tira RGB superior -->
-              <rect x="25" y="46" width="150" height="4" fill="#a855f7"/>
-            </svg>
-          `,
-          overview: "Almacenamiento volátil de lectura y escritura ultrarrápida donde el procesador carga el kernel del sistema operativo, aplicaciones abiertas y datos en uso inmediato. Pierde todos sus datos al apagar el equipo.",
-          specs: [
-            "<strong>Estándares Actuales:</strong> DDR4 (2133 - 3600 MT/s) y DDR5 (4800 - 7200+ MT/s).",
-            "<strong>Latencias (CAS / CL):</strong> Ciclos de reloj de espera antes de entregar datos (ej. CL16 en DDR4, CL30 en DDR5).",
-            "<strong>Arquitectura de Canal:</strong> Dual-Channel duplica el ancho de banda efectivo de 64 bits a 128 bits.",
-            "<strong>Capacidades Estándar:</strong> 16 GB (uso general / oficina), 32 GB (gaming moderno y multitarea pesada), 64+ GB (edición 4K y render 3D)."
-          ],
-          trivia: "El término 'Acceso Aleatorio' significa que el tiempo requerido para leer o escribir cualquier byte de memoria es exactamente el mismo, sin importar su ubicación física dentro de los chips DRAM.",
-          tips: "Instala los módulos en las ranuras 2 y 4 (A2 y B2) según el manual de tu placa base para habilitar el modo Dual Channel y activa el perfil XMP / EXPO en la BIOS."
-        },
-        {
-          id: "storage",
-          name: "Almacenamiento (HDD, SSD SATA, NVMe M.2)",
-          subtitle: "Persistencia permanente de datos de alta velocidad",
-          svg: `
-            <svg class="hw-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-              <!-- HDD Clásico a la izquierda -->
-              <rect x="15" y="25" width="75" height="110" rx="5" fill="#334155" stroke="#64748b" stroke-width="2"/>
-              <circle cx="52" cy="70" r="28" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>
-              <circle cx="52" cy="70" r="8" fill="#475569"/>
-              <line x1="52" y1="70" x2="70" y2="92" stroke="#ef4444" stroke-width="2.5"/>
-              <text x="25" y="125" fill="#f8fafc" font-size="8">HDD 7200 RPM</text>
-              <!-- NVMe M.2 SSD a la derecha -->
-              <rect x="105" y="30" width="80" height="24" rx="3" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
-              <rect x="115" y="34" width="16" height="16" fill="#000"/>
-              <rect x="135" y="34" width="20" height="16" fill="#0f172a"/>
-              <rect x="160" y="34" width="20" height="16" fill="#0f172a"/>
-              <rect x="182" y="37" width="5" height="10" fill="#fbbf24"/>
-              <text x="110" y="66" fill="#10b981" font-size="8" font-family="monospace">NVMe PCIe 4.0</text>
-              <text x="110" y="78" fill="#94a3b8" font-size="7">7,000 MB/s lectura</text>
-              <!-- SSD SATA 2.5 pulgadas abajo -->
-              <rect x="105" y="90" width="80" height="45" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-              <text x="115" y="112" fill="#38bdf8" font-size="8">SSD SATA III</text>
-              <text x="115" y="124" fill="#94a3b8" font-size="7">550 MB/s lectura</text>
-            </svg>
-          `,
-          overview: "Almacenamiento no volátil donde se guardan de forma permanente el sistema operativo, las fotos, los documentos y los juegos. Ha evolucionado de platos magnéticos a memoria flash NAND sólida ultrarrápida.",
-          specs: [
-            "<strong>HDD (Hard Disk Drive):</strong> Platos mecánicos (5400/7200 RPM), interfaz SATA III (~150 MB/s). Gran capacidad y bajo costo por gigabyte.",
-            "<strong>SSD SATA 2.5\":</strong> Memoria Flash NAND sin partes móviles (~550 MB/s). Ideal para revivir computadoras antiguas.",
-            "<strong>SSD NVMe M.2:</strong> Conexión directa a las líneas PCIe (Gen 3: ~3,500 MB/s, Gen 4: ~7,500 MB/s, Gen 5: ~14,000 MB/s). Protocolo diseñado específicamente para memoria sólida.",
-            "<strong>TBW (Terabytes Written):</strong> Índice de vida útil garantizada antes del desgaste de las celdas de silicio."
-          ],
-          trivia: "El cabezal de lectura de un disco mecánico HDD 'vuela' sobre la superficie del plato magnético a una distancia de solo 3 nanómetros, menor que el grosor de una hebra de humo o una huella dactilar.",
-          tips: "Nunca desfragmentes un SSD; acortarás su vida útil inútilmente. Los sistemas operativos modernos utilizan el comando TRIM para gestionar el borrado de bloques en segundo plano."
-        },
-        {
-          id: "psu",
-          name: "Fuente de Alimentación (PSU)",
-          subtitle: "La central de energía: transforma la red eléctrica en voltaje puro",
-          svg: `
-            <svg class="hw-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-              <!-- Chasis ATX negro -->
-              <rect x="20" y="20" width="160" height="120" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
-              <!-- Rejilla y ventilador central de 120mm -->
-              <circle cx="95" cy="80" r="42" fill="#09090b" stroke="#71717a" stroke-width="1.5"/>
-              <circle cx="95" cy="80" r="14" fill="#27272a"/>
-              <!-- Aspas simuladas -->
-              <line x1="95" y1="42" x2="95" y2="118" stroke="#52525b" stroke-width="2"/>
-              <line x1="57" y1="80" x2="133" y2="80" stroke="#52525b" stroke-width="2"/>
-              <!-- Insignia 80 PLUS Gold -->
-              <rect x="145" y="32" width="25" height="30" rx="3" fill="#ca8a04" stroke="#facc15" stroke-width="1.5"/>
-              <text x="148" y="46" fill="#000" font-size="7" font-weight="bold">80</text>
-              <text x="148" y="55" fill="#000" font-size="6" font-weight="bold">PLUS</text>
-              <!-- Conectores modulares abajo a la derecha -->
-              <rect x="145" y="75" width="26" height="50" rx="2" fill="#000"/>
-              <circle cx="152" cy="85" r="2" fill="#ef4444"/>
-              <circle cx="163" cy="85" r="2" fill="#ef4444"/>
-              <circle cx="152" cy="98" r="2" fill="#fbbf24"/>
-              <circle cx="163" cy="98" r="2" fill="#fbbf24"/>
-              <circle cx="152" cy="112" r="2" fill="#22c55e"/>
-              <circle cx="163" cy="112" r="2" fill="#22c55e"/>
-            </svg>
-          `,
-          overview: "Convierte la corriente alterna de alta tensión (AC 110V/220V) del tomacorriente de pared en corrientes continuas de bajo voltaje perfectamente reguladas (DC +12V para GPU/CPU, +5V y +3.3V para placa base y almacenamiento).",
-          specs: [
-            "<strong>Potencia Nominal (Vatios):</strong> Rangos típicos de 550W para equipos de oficina hasta 850W-1200W para estaciones de trabajo y gaming extremo.",
-            "<strong>Certificación 80 PLUS:</strong> Mide la eficiencia energética (White > Bronze > Silver > Gold > Platinum > Titanium). Una fuente Gold garantiza más de 90% de eficiencia a media carga.",
-            "<strong>Diseño Modular:</strong> Cables no modulares (todos fijos), semi-modulares o full modulares (solo conectas los cables que tu equipo necesita para un flujo de aire óptimo).",
-            "<strong>Protecciones OVP/UVP/OCP/SCP:</strong> Circuitos de corte automático ante sobretensiones o cortocircuitos que salvan el resto de tus componentes."
-          ],
-          trivia: "Una fuente de alimentación ineficiente o defectuosa no solo desperdicia energía en forma de calor residual, sino que puede generar ruido de rizado (ripple) que degrada silenciosamente los condensadores de tu placa base.",
-          tips: "Nunca escatimes en la fuente de poder al armar una PC. Si falla catastróficamente, puede enviar picos de tensión letales a través del riel de 12V y freír el procesador y la tarjeta gráfica."
-        },
-        {
-          id: "gpu-nic",
-          name: "Tarjeta Gráfica (GPU) y Red (NIC)",
-          subtitle: "Aceleración visual masiva y conectividad con el mundo exterior",
-          svg: `
-            <svg class="hw-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-              <!-- Tarjeta Gráfica GPU -->
-              <rect x="15" y="20" width="170" height="85" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="2"/>
-              <!-- Dos ventiladores de disipación -->
-              <circle cx="65" cy="58" r="25" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
-              <circle cx="65" cy="58" r="8" fill="#312e81"/>
-              <circle cx="130" cy="58" r="25" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
-              <circle cx="130" cy="58" r="8" fill="#312e81"/>
-              <!-- Conector PCIe x16 dorado -->
-              <rect x="45" y="103" width="90" height="10" fill="#fbbf24"/>
-              <!-- Soporte metálico I/O trasero -->
-              <rect x="15" y="15" width="8" height="95" fill="#94a3b8"/>
-              <!-- Tarjeta de red NIC inferior -->
-              <rect x="25" y="120" width="110" height="28" rx="3" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
-              <!-- Puerto RJ45 Ethernet -->
-              <rect x="145" y="122" width="22" height="24" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
-              <circle cx="152" cy="126" r="2" fill="#22c55e"/> <!-- LED verde link -->
-              <circle cx="160" cy="126" r="2" fill="#f59e0b"/> <!-- LED naranja actividad -->
-            </svg>
-          `,
-          overview: "La GPU posee miles de núcleos de procesamiento paralelo especializados en álgebra lineal y renderizado de píxeles. La tarjeta de interfaz de red (NIC) conecta la estación a redes locales cableadas (Ethernet) o inalámbricas (Wi-Fi 6E/7).",
-          specs: [
-            "<strong>Núcleos GPU:</strong> CUDA Cores (NVIDIA) o Stream Processors (AMD) junto a núcleos Tensor y RT (Ray Tracing).",
-            "<strong>Memoria de Video (VRAM):</strong> GDDR6 / GDDR6X conectada a un bus de 128 a 384 bits con anchos de banda superiores a 1000 GB/s.",
-            "<strong>NIC Ethernet:</strong> Puertos RJ45 de 1 Gbps, 2.5 Gbps o 10 Gbps con soporte para tramas Jumbo y Wake-on-LAN.",
-            "<strong>Conectividad Inalámbrica:</strong> Wi-Fi 6E / Wi-Fi 7 en bandas de 2.4 GHz, 5 GHz y 6 GHz con Bluetooth integrado."
-          ],
-          trivia: "La arquitectura paralela de las GPUs demostró ser tan eficiente multiplicando matrices que se convirtió en el motor indispensable para entrenar todos los modelos de Inteligencia Artificial modernos.",
-          tips: "Mantén limpios los ventiladores de la GPU con aire comprimido cada 6 meses. Si la temperatura sobrepasa los 85°C de forma sostenida, la tarjeta aplicará 'thermal throttling' reduciendo drásticamente su rendimiento."
-        }
-      ];
-
-      return `
-        <div class="hardware-intro">
-          <p class="hardware-lead">
-            Haz clic en los diferentes aspectos de cada componente para entender cómo trabajan en perfecta sincronía dentro del gabinete.
-          </p>
-        </div>
-        <div class="hardware-grid">
-          ${components.map(comp => `
-            <div class="hw-card" id="hw-card-${comp.id}">
-              <div class="hw-card-top">
-                <div class="hw-diagram-box">
-                  ${comp.svg}
-                </div>
-                <div class="hw-header-info">
-                  <h3 class="hw-title">${comp.name}</h3>
-                  <p class="hw-subtitle">${comp.subtitle}</p>
-                  <p class="hw-overview">${comp.overview}</p>
-                </div>
-              </div>
-
-              <!-- Navegación interna de la tarjeta -->
-              <div class="hw-subnav">
-                <button class="hw-subnav-btn active" data-hwtab="specs">📋 Especificaciones</button>
-                <button class="hw-subnav-btn" data-hwtab="trivia">💡 Curiosidades</button>
-                <button class="hw-subnav-btn" data-hwtab="tips">🛠️ Consejos Técnicos</button>
-              </div>
-
-              <div class="hw-tab-bodies">
-                <div class="hw-tab-pane active" data-pane="specs">
-                  <ul class="hw-specs-list">
-                    ${comp.specs.map(s => `<li>${s}</li>`).join('')}
-                  </ul>
-                </div>
-                <div class="hw-tab-pane" data-pane="trivia">
-                  <div class="hw-trivia-box">
-                    <span class="trivia-icon">🔍</span>
-                    <p>${comp.trivia}</p>
-                  </div>
-                </div>
-                <div class="hw-tab-pane" data-pane="tips">
-                  <div class="hw-tips-box">
-                    <span class="tips-icon">⚠️</span>
-                    <p>${comp.tips}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="hw-card-actions">
-                <button class="tq-btn tq-btn-sm tq-btn-outline hw-tts-btn" data-tts="${comp.name}. ${comp.overview}">
-                  🔊 Escuchar Resumen
-                </button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
+      if (window.TIQuest.museum?.renderHardwareGrid) {
+        return window.TIQuest.museum.renderHardwareGrid();
+      }
+      return '<p>Cargando colección HD de Hardware...</p>';
     }
 
-    // --- HTML SUB-SECCIÓN C: Museo de SO ---
+    // --- HTML SUB-SECCIÓN C: Museo de SO en HD ---
     getOSMuseumHTML() {
-      const osList = [
-        {
-          id: "win95",
-          name: "Windows 95",
-          year: "1995",
-          soundId: "win95",
-          tag: "Revolución de la GUI",
-          desc: "Introdujo el mítico botón 'Inicio', la barra de tareas y el modelo Plug and Play. Su sonido de inicio de 6 segundos fue compuesto por el músico Brian Eno en una Mac.",
-          mockup: `
-            <div class="os-mockup os-mockup-win95">
-              <div class="win95-desktop">
-                <div class="win95-icon"><div class="win-ico-box">💻</div><span>Mi PC</span></div>
-                <div class="win95-icon"><div class="win-ico-box">📁</div><span>Red</span></div>
-                <div class="win95-icon"><div class="win-ico-box">🗑️</div><span>Papelera</span></div>
-              </div>
-              <div class="win95-taskbar">
-                <button class="win95-start-btn"><b>Inicio</b></button>
-                <div class="win95-clock">12:00 PM</div>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "win98",
-          name: "Windows 98",
-          year: "1998",
-          soundId: "win98",
-          tag: "Integración de Internet",
-          desc: "Optimizó el soporte para periféricos USB, incorporó el sistema de archivos FAT32 para discos grandes y vino integrado con Internet Explorer 4 y Windows Update.",
-          mockup: `
-            <div class="os-mockup os-mockup-win98">
-              <div class="win98-desktop">
-                <div class="win95-icon"><div class="win-ico-box">🌐</div><span>Internet</span></div>
-                <div class="win98-window">
-                  <div class="win98-titlebar"><span>Canal Activo</span><span class="btn-x">X</span></div>
-                  <div class="win98-body">Bienvenido a la Web</div>
-                </div>
-              </div>
-              <div class="win98-taskbar">
-                <button class="win95-start-btn">Inicio</button>
-                <div class="win95-clock">04:20 PM</div>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "winxp",
-          name: "Windows XP",
-          year: "2001",
-          soundId: "winxp",
-          tag: "El Clásico Inmortal",
-          desc: "Fusionó la estabilidad del núcleo corporativo NT con la facilidad de uso del hogar. Su tema visual 'Luna' con azul brillante y la colina verde 'Bliss' enamoraron al mundo.",
-          mockup: `
-            <div class="os-mockup os-mockup-winxp">
-              <div class="winxp-desktop">
-                <!-- Colina Bliss simulada con degradado -->
-                <div class="winxp-bliss-sky"></div>
-                <div class="winxp-bliss-hill"></div>
-                <div class="winxp-icon"><span>Mi PC</span></div>
-              </div>
-              <div class="winxp-taskbar">
-                <button class="winxp-start-btn">inicio</button>
-                <div class="winxp-tray">10:45 AM</div>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "winvista",
-          name: "Windows Vista",
-          year: "2006",
-          soundId: "winvista",
-          tag: "Interfaz Aero Glass",
-          desc: "Pionero en aceleración gráfica 3D para el escritorio con transparencias Aero Glass, el Control de Cuentas de Usuario (UAC) y Windows Search indexado.",
-          mockup: `
-            <div class="os-mockup os-mockup-vista">
-              <div class="vista-desktop">
-                <div class="vista-window-aero">
-                  <div class="vista-aero-bar"><span>Equipo</span></div>
-                  <div class="vista-content">Disco C: (Seguro)</div>
-                </div>
-                <div class="vista-sidebar">
-                  <div class="vista-gadget">Reloj</div>
-                </div>
-              </div>
-              <div class="vista-taskbar">
-                <div class="vista-start-orb">❖</div>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "win7",
-          name: "Windows 7",
-          year: "2009",
-          soundId: "winvista",
-          tag: "Eficiencia y Elegancia",
-          desc: "Perfeccionó la visión de Vista eliminando la sobrecarga de recursos. Introdujo la 'Superbar' con iconos anclados, Aero Snap para dividir ventanas y bibliotecas de archivos.",
-          mockup: `
-            <div class="os-mockup os-mockup-win7">
-              <div class="win7-desktop">
-                <div class="win7-window">
-                  <div class="win7-bar"><span>Panel de Control</span></div>
-                </div>
-              </div>
-              <div class="win7-taskbar">
-                <div class="win7-orb">❖</div>
-                <div class="win7-app-icons">
-                  <span class="ico">📁</span>
-                  <span class="ico">🌐</span>
-                  <span class="ico">🎵</span>
-                </div>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "win10",
-          name: "Windows 10",
-          year: "2015",
-          soundId: "win10",
-          tag: "Windows como Servicio",
-          desc: "Reconcilió a los usuarios restaurando el menú Inicio tradicional fusionado con Live Tiles. Incorporó escritorios virtuales, el navegador Edge y la asistente de voz Cortana.",
-          mockup: `
-            <div class="os-mockup os-mockup-win10">
-              <div class="win10-desktop">
-                <div class="win10-startmenu">
-                  <div class="win10-tiles">
-                    <span class="tile tile-blue"></span>
-                    <span class="tile tile-green"></span>
-                  </div>
-                </div>
-              </div>
-              <div class="win10-taskbar">
-                <span class="win-logo">⊞</span>
-                <span class="cortana-circle">◯</span>
-                <span class="taskview-ico">🗖</span>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "win11",
-          name: "Windows 11",
-          year: "2021",
-          soundId: "win10",
-          tag: "Diseño Centrado y Fluent",
-          desc: "Rediseño completo con esquinas redondeadas, barra de tareas e inicio centrados, Snap Layouts para productividad rápida y exigencia estricta de chip de seguridad TPM 2.0.",
-          mockup: `
-            <div class="os-mockup os-mockup-win11">
-              <div class="win11-desktop">
-                <div class="win11-bloom"></div>
-              </div>
-              <div class="win11-taskbar">
-                <div class="win11-dock">
-                  <span>⊞</span>
-                  <span>🔍</span>
-                  <span>📁</span>
-                  <span>🌐</span>
-                  <span>💬</span>
-                </div>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "linux-mint",
-          name: "Linux Mint",
-          year: "2006",
-          soundId: "win7",
-          tag: "El Refugio Familiar Libre",
-          desc: "Distribución derivada de Ubuntu que creó el entorno de escritorio Cinnamon. Su filosofía busca ofrecer una transición sumamente amigable y libre de frustraciones para usuarios que vienen de Windows.",
-          mockup: `
-            <div class="os-mockup os-mockup-mint">
-              <div class="mint-desktop">
-                <div class="mint-logo-watermark">🍃</div>
-              </div>
-              <div class="mint-taskbar">
-                <button class="mint-menu-btn">LM</button>
-                <div class="mint-apps"><span>📂</span><span>🦊</span><span>⚙️</span></div>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "ubuntu",
-          name: "Ubuntu",
-          year: "2004",
-          soundId: "winxp",
-          tag: "Linux para Seres Humanos",
-          desc: "Fundada por Mark Shuttleworth con Canonical. Popularizó el software libre para el usuario de a pie con su ciclo de lanzamientos semestrales y soporte a largo plazo (LTS).",
-          mockup: `
-            <div class="os-mockup os-mockup-ubuntu">
-              <div class="ubuntu-dock">
-                <span>📁</span>
-                <span>🦊</span>
-                <span>🎧</span>
-                <span>⚙️</span>
-              </div>
-              <div class="ubuntu-desktop">
-                <div class="ubuntu-topbar"><span>Actividades</span><span>14:30</span></div>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "macos",
-          name: "macOS (Apple)",
-          year: "2001",
-          soundId: "mac-chime",
-          tag: "Unix con Estilo Supremo",
-          desc: "Construido sobre el núcleo Darwin basado en Unix y Mach. Destaca por su motor gráfico Quartz, el dock flotante característico y una integración impecable con el hardware de Apple.",
-          mockup: `
-            <div class="os-mockup os-mockup-macos">
-              <div class="macos-topbar">
-                <span> Finder Archivo Edición</span>
-                <span>100% 🔋 10:45 AM</span>
-              </div>
-              <div class="macos-desktop"></div>
-              <div class="macos-dock">
-                <span>Finder</span><span>Safari</span><span>Mail</span><span>Fotos</span>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "android",
-          name: "Android (Google)",
-          year: "2008",
-          soundId: "win10",
-          tag: "El Gigante Móvil Abierto",
-          desc: "Sistema operativo de código abierto basado en el núcleo de Linux. Con más del 70% de cuota mundial, motoriza smartphones, tablets, televisores y vehículos inteligentes.",
-          mockup: `
-            <div class="os-mockup os-mockup-android">
-              <div class="droid-screen">
-                <div class="droid-clock">09:41</div>
-                <div class="droid-search">G Buscar...</div>
-                <div class="droid-icons">
-                  <span>📞</span><span>💬</span><span>📷</span><span>Chrome</span>
-                </div>
-              </div>
-            </div>
-          `
-        },
-        {
-          id: "ios",
-          name: "iOS (Apple)",
-          year: "2007",
-          soundId: "mac-chime",
-          tag: "Fluidez y Seguridad Cerrada",
-          desc: "Originalmente bautizado como iPhone OS. Su interfaz multitáctil capacitiva, gestos de pellizco para zoom y la App Store revolucionaron para siempre la telefonía mundial.",
-          mockup: `
-            <div class="os-mockup os-mockup-ios">
-              <div class="ios-screen">
-                <div class="ios-notch"></div>
-                <div class="ios-grid">
-                  <div class="ios-app">✉️</div>
-                  <div class="ios-app">📷</div>
-                  <div class="ios-app">🗺️</div>
-                  <div class="ios-app">⚙️</div>
-                </div>
-                <div class="ios-dock">
-                  <span>📞</span><span>Safari</span><span>Mensajes</span><span>Música</span>
-                </div>
-              </div>
-            </div>
-          `
-        }
-      ];
-
-      return `
-        <div class="os-museum-intro">
-          <p class="os-lead">
-            Recorre la evolución visual y auditiva de los sistemas operativos más trascendentales. Pulsa el botón para escuchar su icónico sonido de arranque sintetizado.
-          </p>
-        </div>
-        <div class="os-grid">
-          ${osList.map(os => `
-            <div class="os-card" id="os-${os.id}">
-              <div class="os-card-header">
-                <div>
-                  <h3 class="os-title">${os.name}</h3>
-                  <span class="os-year">${os.year} • ${os.tag}</span>
-                </div>
-              </div>
-              <div class="os-card-preview">
-                ${os.mockup}
-              </div>
-              <div class="os-card-body">
-                <p class="os-desc">${os.desc}</p>
-              </div>
-              <div class="os-card-footer">
-                <button class="tq-btn tq-btn-sm tq-btn-sound os-play-sound-btn" data-sound="${os.soundId}">
-                  🔊 Sonido de Inicio
-                </button>
-                <button class="tq-btn tq-btn-sm tq-btn-ghost os-tts-btn" data-tts="${os.name}, año ${os.year}. ${os.desc}">
-                  🗣️ Narrar
-                </button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
+      if (window.TIQuest.museum?.renderOSMuseumGrid) {
+        return window.TIQuest.museum.renderOSMuseumGrid();
+      }
+      return '<p>Cargando Museo HD de Sistemas Operativos...</p>';
     }
 
     // =========================================================================
@@ -1677,11 +1109,23 @@
           }
 
           if (foundCount === 6) {
-            safePlayEffect('success');
-            safeAddXP(50, 'Experto en detección de Phishing');
+            safePlayEffect('correct');
+            let xpMsg = 'Reto completado.';
+            if (window.TIQuest.gamification?.recordActivityResult) {
+              const r = window.TIQuest.gamification.recordActivityResult({
+                id: 'module2-phishing-demo',
+                type: 'practice',
+                score: 6,
+                maxScore: 6,
+                xpCap: 50,
+                passed: true,
+                title: 'Detector Phishing Módulo 2'
+              });
+              xpMsg = r.xpAwarded > 0 ? `¡Ganaste +${r.xpAwarded} pts!` : (r.rewardStatusText || 'Completado previamente.');
+            }
             setTimeout(() => {
               if (feedbackEl) {
-                feedbackEl.innerHTML = "🎉 <b>¡Excelente trabajo de ciberseguridad!</b> Has identificado las 6 señales de alerta de este ataque de ingeniería social. ¡Ganaste +50 XP!";
+                feedbackEl.innerHTML = `🎉 <b>¡Excelente trabajo de ciberseguridad!</b> Has identificado las 6 señales de alerta de este ataque de ingeniería social. <strong>${xpMsg}</strong>`;
                 feedbackEl.className = "phish-feedback-box feedback-completed";
               }
             }, 300);
@@ -1788,46 +1232,75 @@
     // =========================================================================
     // GALERÍA MULTIMEDIA UNIFICADA
     // =========================================================================
-    renderGallery() {
+    renderGallery(options = {}) {
       const container = document.getElementById('section-gallery');
       if (!container) return;
+      if (options.tab) this.currentGalleryTab = options.tab;
+      const validTabs = ['os', 'hardware', 'historia', 'redes', 'programacion', 'ciberseguridad', 'soundboard', 'capsules'];
+      if (!validTabs.includes(this.currentGalleryTab)) this.currentGalleryTab = 'os';
 
+      const m = window.TIQuest.museum;
+      const osCount = m?.getExhibitsByCategory?.('os')?.length || 56;
       container.innerHTML = `
         <div class="module-container">
-          <!-- Cabecera de la Galería -->
+          <!-- Cabecera del Museo y Colección -->
           <div class="module-header bg-gradient-gallery">
             <div class="module-header-content">
-              <span class="module-badge">Multimedia</span>
-              <h1 class="module-title">Galería Interactiva y Sala de Sonidos</h1>
+              <span class="module-badge">MUSEO INTERACTIVO &amp; COLECCIÓN TEMÁTICA</span>
+              <h1 class="module-title">🏛️ Museo Interactivo, Sistemas y Sala de Sonidos</h1>
               <p class="module-subtitle">
-                Explora el museo de sistemas operativos, el hardware al microscopio, experimenta con el sintetizador de sonidos retro y accede a las cápsulas animadas.
+                Explora sistemas operativos de Windows, Linux y otros entornos con sus logotipos y escritorios reales, piezas internas de hardware, reliquias históricas, redes, código, ciberseguridad y sonidos auténticos.
               </p>
             </div>
           </div>
 
-          <!-- Pestañas de la Galería -->
-          <div class="module-subnav">
-            <button class="subnav-tab ${this.currentGalleryTab === 'os' ? 'active' : ''}" data-target="os">
-              🖥️ Sistemas Operativos
+          <!-- Pestañas del Museo acorde a las 6 áreas del temario -->
+          <div class="module-subnav museum-subnav-wrap">
+            <button type="button" class="subnav-tab ${this.currentGalleryTab === 'os' ? 'active' : ''}" data-target="os">
+              🖥️ Sistemas Operativos (${osCount})
             </button>
-            <button class="subnav-tab ${this.currentGalleryTab === 'hardware' ? 'active' : ''}" data-target="hardware">
-              ⚙️ Hardware
+            <button type="button" class="subnav-tab ${this.currentGalleryTab === 'hardware' ? 'active' : ''}" data-target="hardware">
+              ⚙️ Hardware (6)
             </button>
-            <button class="subnav-tab ${this.currentGalleryTab === 'soundboard' ? 'active' : ''}" data-target="soundboard">
+            <button type="button" class="subnav-tab ${this.currentGalleryTab === 'historia' ? 'active' : ''}" data-target="historia">
+              ⏳ Historia y Reliquias (7)
+            </button>
+            <button type="button" class="subnav-tab ${this.currentGalleryTab === 'redes' ? 'active' : ''}" data-target="redes">
+              🌐 Redes e Internet (5)
+            </button>
+            <button type="button" class="subnav-tab ${this.currentGalleryTab === 'programacion' ? 'active' : ''}" data-target="programacion">
+              💻 Programación (5)
+            </button>
+            <button type="button" class="subnav-tab ${this.currentGalleryTab === 'ciberseguridad' ? 'active' : ''}" data-target="ciberseguridad">
+              🛡️ Ciberseguridad (4)
+            </button>
+            <button type="button" class="subnav-tab ${this.currentGalleryTab === 'soundboard' ? 'active' : ''}" data-target="soundboard">
               🎹 Sala de Sonidos
             </button>
-            <button class="subnav-tab ${this.currentGalleryTab === 'capsules' ? 'active' : ''}" data-target="capsules">
+            <button type="button" class="subnav-tab ${this.currentGalleryTab === 'capsules' ? 'active' : ''}" data-target="capsules">
               🎬 Cápsulas de Video
             </button>
           </div>
 
-          <!-- Contenido de las Pestañas de Galería -->
+          <!-- Contenido de las Pestañas de Museo y Galería -->
           <div class="module-tab-content">
             <div id="gal-tab-os" class="subtab-panel ${this.currentGalleryTab === 'os' ? 'active' : ''}">
               ${this.getOSMuseumHTML()}
             </div>
             <div id="gal-tab-hardware" class="subtab-panel ${this.currentGalleryTab === 'hardware' ? 'active' : ''}">
               ${this.getHardwareHTML()}
+            </div>
+            <div id="gal-tab-historia" class="subtab-panel ${this.currentGalleryTab === 'historia' ? 'active' : ''}">
+              ${m ? m.renderArchiveCategoryGrid('historia') : ''}
+            </div>
+            <div id="gal-tab-redes" class="subtab-panel ${this.currentGalleryTab === 'redes' ? 'active' : ''}">
+              ${m ? m.renderArchiveCategoryGrid('redes') : ''}
+            </div>
+            <div id="gal-tab-programacion" class="subtab-panel ${this.currentGalleryTab === 'programacion' ? 'active' : ''}">
+              ${m ? m.renderArchiveCategoryGrid('programacion') : ''}
+            </div>
+            <div id="gal-tab-ciberseguridad" class="subtab-panel ${this.currentGalleryTab === 'ciberseguridad' ? 'active' : ''}">
+              ${m ? m.renderArchiveCategoryGrid('ciberseguridad') : ''}
             </div>
             <div id="gal-tab-soundboard" class="subtab-panel ${this.currentGalleryTab === 'soundboard' ? 'active' : ''}">
               ${this.getSoundboardHTML()}
@@ -1840,6 +1313,29 @@
       `;
 
       this.attachGalleryEvents(container);
+    }
+
+    _bindHardwareCardEvents(container) {
+      container.querySelectorAll('.hw-tts-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-tts');
+          if (text) safeSpeak(text);
+        });
+      });
+
+      container.querySelectorAll('.hw-subnav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          safePlayEffect('click');
+          const card = btn.closest('.hw-card');
+          if (!card) return;
+          const tabKey = btn.getAttribute('data-hwtab');
+          card.querySelectorAll('.hw-subnav-btn').forEach(b => b.classList.remove('active'));
+          card.querySelectorAll('.hw-tab-pane').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          const targetPane = card.querySelector(`.hw-tab-pane[data-pane="${tabKey}"]`);
+          if (targetPane) targetPane.classList.add('active');
+        });
+      });
     }
 
     attachGalleryEvents(container) {
@@ -1855,6 +1351,8 @@
           if (panel) panel.classList.add('active');
         });
       });
+
+      this._bindHardwareCardEvents(container);
 
       // Soundboard pad buttons
       container.querySelectorAll('.sound-pad').forEach(pad => {
@@ -1886,41 +1384,49 @@
         });
       });
 
+      window.TIQuest.museum?.bindContainerZoomEvents?.(container);
+
       // Capsules jump button
       container.querySelectorAll('.goto-capsule-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const capId = btn.getAttribute('data-capsule');
-          safeNavigate('capsules');
-          if (window.TIQuest.capsules && typeof window.TIQuest.capsules.playCapsule === 'function') {
-            setTimeout(() => window.TIQuest.capsules.playCapsule(capId), 200);
-          }
+          safePlayEffect('click');
+          safeNavigate('section-capsules', { capsuleId: capId, autoplay: true });
         });
       });
     }
 
     getSoundboardHTML() {
       const sounds = [
-        { id: "win95", name: "Windows 95", isEffect: false, icon: "🪟", color: "#2563eb" },
-        { id: "win98", name: "Windows 98", isEffect: false, icon: "💻", color: "#0284c7" },
-        { id: "winxp", name: "Windows XP", isEffect: false, icon: "🌄", color: "#16a34a" },
+        { id: "win31", name: "Windows 3.1 (Tada)", isEffect: false, icon: "🎺", color: "#0f766e" },
+        { id: "win95", name: "Windows 95 Original", isEffect: false, icon: "🪟", color: "#2563eb" },
+        { id: "win98", name: "Windows 98 Original", isEffect: false, icon: "💻", color: "#0284c7" },
+        { id: "win2000", name: "Windows 2000 Original", isEffect: false, icon: "🖥️", color: "#0369a1" },
+        { id: "winxp", name: "Windows XP Original", isEffect: false, icon: "🌄", color: "#16a34a" },
         { id: "winvista", name: "Windows Vista", isEffect: false, icon: "💎", color: "#0d9488" },
-        { id: "win10", name: "Windows 10", isEffect: false, icon: "💠", color: "#4f46e5" },
-        { id: "mac-chime", name: "Mac Chime", isEffect: false, icon: "🍎", color: "#9333ea" },
-        { id: "modem", name: "Modem Dial-up 56k", isEffect: true, icon: "📞", color: "#ea580c" },
-        { id: "cpu-beep", name: "BIOS Beep", isEffect: true, icon: "⚡", color: "#ca8a04" },
-        { id: "harddrive", name: "Acceso Disco HDD", isEffect: true, icon: "💾", color: "#475569" },
-        { id: "server-hum", name: "Zumbido Servidor", isEffect: true, icon: "🏢", color: "#0891b2" },
-        { id: "quest-complete", name: "¡Fanfarria de Victoria!", isEffect: true, icon: "🏆", color: "#eab308" },
-        { id: "click", name: "Clic Mecánico", isEffect: true, icon: "🔘", color: "#64748b" },
-        { id: "success", name: "Acierto / Éxito", isEffect: true, icon: "✅", color: "#10b981" },
-        { id: "error", name: "Error Crítico", isEffect: true, icon: "❌", color: "#ef4444" }
+        { id: "win7", name: "Windows 7 Original", isEffect: false, icon: "✨", color: "#0284c7" },
+        { id: "win10", name: "Windows 10 Logon", isEffect: false, icon: "💠", color: "#4f46e5" },
+        { id: "win11", name: "Windows 11 Original", isEffect: false, icon: "🚀", color: "#2563eb" },
+        { id: "ubuntu-classic", name: "Ubuntu Clásico", isEffect: false, icon: "🟠", color: "#ea580c" },
+        { id: "mac-chime", name: "Mac Chime Real", isEffect: false, icon: "🍎", color: "#9333ea" },
+        { id: "dialup", name: "Módem Dial-up 56k", isEffect: false, icon: "📞", color: "#c2410c" },
+        { id: "floppy", name: "Disquetera 3.5\"", isEffect: false, icon: "💾", color: "#64748b" },
+        { id: "bios-ok", name: "BIOS POST Beep", isEffect: false, icon: "⚡", color: "#ca8a04" },
+        { id: "hdd", name: "Disco Duro HDD", isEffect: false, icon: "💿", color: "#475569" },
+        { id: "server-fans", name: "Ventiladores Servidor", isEffect: false, icon: "🏢", color: "#0891b2" },
+        { id: "win-error", name: "Windows Error Real", isEffect: false, icon: "❌", color: "#ef4444" },
+        { id: "win-uac", name: "Windows UAC Real", isEffect: false, icon: "🛡️", color: "#d97706" },
+        { id: "win-connect", name: "USB Conectado", isEffect: false, icon: "🔌", color: "#10b981" },
+        { id: "win-recycle", name: "Papelera Windows", isEffect: false, icon: "🗑️", color: "#6b7280" },
+        { id: "win-shutdown", name: "Windows Shutdown", isEffect: false, icon: "⏻", color: "#7c3aed" },
+        { id: "quest-complete", name: "¡Fanfarria de Victoria!", isEffect: true, icon: "🏆", color: "#eab308" }
       ];
 
       return `
         <div class="soundboard-container">
           <div class="soundboard-header">
-            <h3>🎹 Sintetizador y Soundboard Web Audio</h3>
-            <p>Todos estos sonidos son generados en tiempo real mediante el motor de síntesis Web Audio API, sin requerir descargas de archivos mp3 externos.</p>
+            <h3>🎧 Estudio de Sonidos Reales (Windows, Linux, macOS y Hardware)</h3>
+            <p>Explora grabaciones auténticas de arranque histórico de Windows, Ubuntu y Apple, alertas oficiales de sistema y audios mecánicos reales de hardware clásico y moderno.</p>
           </div>
           <div class="soundboard-grid">
             ${sounds.map(s => `
@@ -1939,43 +1445,75 @@
       const capsules = [
         {
           id: "capsule-1",
+          topicName: "Historia",
           title: "De los Tubos de Vacío al Bolsillo",
           dur: "45 segundos",
-          desc: "Un viaje visual acelerado que muestra la miniaturización extrema desde los 18,000 tubos de la ENIAC hasta los chips nanométricos en tu teléfono.",
+          desc: "Un viaje visual acelerado desde los 18,000 tubos de la ENIAC hasta los chips nanométricos en tu teléfono.",
           icon: "⏳"
         },
         {
+          id: "capsule-4",
+          topicName: "Hardware",
+          title: "Dentro del PC: CPU, RAM y SSD en Acción",
+          dur: "40 segundos",
+          desc: "Observa cómo cooperan el ciclo Fetch-Decode-Execute, la memoria RAM volátil y el SSD NVMe.",
+          icon: "🖥️"
+        },
+        {
+          id: "capsule-5",
+          topicName: "Sistemas Operativos",
+          title: "Kernel, Procesos y Permisos del SO",
+          dur: "40 segundos",
+          desc: "Descubre cómo el Kernel programa procesos en CPU, aísla memoria y protege el equipo con mínimo privilegio.",
+          icon: "💿"
+        },
+        {
           id: "capsule-2",
+          topicName: "Redes e Internet",
           title: "El Viaje de un Paquete de Datos",
           dur: "45 segundos",
-          desc: "Acompaña a un paquete de datos TCP/IP atravesando servidores DNS, switches y cables submarinos transoceánicos.",
+          desc: "Acompaña a un paquete de datos TCP/IP atravesando servidores DNS, switches y cables submarinos.",
           icon: "🌐"
         },
         {
+          id: "capsule-6",
+          topicName: "Programación",
+          title: "De PSeInt a Python: Lógica y Código",
+          dur: "40 segundos",
+          desc: "Conecta diagramas de flujo, decisiones condicionales, ciclos y casos de prueba de depuración.",
+          icon: "🧩"
+        },
+        {
           id: "capsule-3",
+          topicName: "Ciberseguridad",
           title: "Escudo Digital: Detectar Phishing en 5 Segundos",
           dur: "40 segundos",
-          desc: "Técnica ultra rápida de 5 pasos para escanear y neutralizar correos fraudulentos e ingeniería social antes de hacer clic.",
+          desc: "Técnica rápida de 5 pasos para detectar dominios suplantados, enlaces trampa y ataques de ingeniería social.",
           icon: "🛡️"
         }
       ];
 
       return `
         <div class="capsules-gallery-view">
-          <div class="capsules-header">
-            <h3>🎬 Micro-Videos Educativos Interactivos</h3>
-            <p>Animaciones sincronizadas en tiempo real sobre Canvas con narración por voz artificial (TTS).</p>
+          <div class="capsules-gallery-head">
+            <h3>🎬 Micro-Videos Educativos Interactivos (6 Áreas Temáticas)</h3>
+            <p>Animaciones sincronizadas en tiempo real sobre Canvas con subtítulos y narración por voz natural (TTS).</p>
           </div>
           <div class="capsules-card-grid">
             ${capsules.map(c => `
               <div class="capsule-preview-card">
-                <div class="cap-card-icon">${c.icon}</div>
+                <div class="cap-card-top">
+                  <div class="cap-card-icon">${c.icon}</div>
+                  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                    <span class="cap-topic-pill">${c.topicName}</span>
+                    <span class="cap-duration">⏱️ ${c.dur}</span>
+                  </div>
+                </div>
                 <div class="cap-card-body">
-                  <span class="cap-duration">⏱️ ${c.dur}</span>
                   <h4 class="cap-title">${c.title}</h4>
                   <p class="cap-desc">${c.desc}</p>
                 </div>
-                <button class="tq-btn tq-btn-primary goto-capsule-btn" data-capsule="${c.id}">
+                <button type="button" class="tq-btn tq-btn-primary goto-capsule-btn" data-capsule="${c.id}">
                   ▶️ Ver Cápsula en Vivo
                 </button>
               </div>

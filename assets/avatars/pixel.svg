@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="p_bg" cx="0.5" cy="0.38" r="0.8">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="60%" stop-color="#2e1065"/>
+      <stop offset="100%" stop-color="#170936"/>
+    </radialGradient>
+    <linearGradient id="p_hood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="p_hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo arcade neon -->
+  <rect width="256" height="256" fill="url(#p_bg)"/>
+  <circle cx="128" cy="126" r="102" fill="#ec4899" opacity="0.16"/>
+  <!-- Estrellas pixel art -->
+  <g fill="#fde047" opacity="0.6">
+    <rect x="34" y="48" width="6" height="6"/><rect x="40" y="42" width="6" height="6"/><rect x="40" y="54" width="6" height="6"/><rect x="46" y="48" width="6" height="6"/>
+    <rect x="206" y="54" width="6" height="6"/><rect x="212" y="48" width="6" height="6"/><rect x="218" y="54" width="6" height="6"/><rect x="212" y="60" width="6" height="6"/>
+  </g>
+
+  <!-- Espada/Stylus gamer ninja en la espalda -->
+  <g transform="translate(174 42) rotate(32)">
+    <rect x="0" y="0" width="10" height="72" rx="3" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+    <rect x="-5" y="0" width="20" height="7" rx="2" fill="#ec4899"/>
+    <rect x="1" y="-22" width="8" height="22" rx="2" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/>
+  </g>
+
+  <!-- Traje ninja gamer neón -->
+  <path d="M40 256 C44 198, 78 176, 128 176 C178 176, 212 198, 216 256 Z" fill="url(#p_hood)" stroke="#0f172a" stroke-width="2.5"/>
+  <!-- Arnés ninja con botones arcade ABXY -->
+  <path d="M74 186 L128 242 L182 186" fill="none" stroke="#ec4899" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="152" cy="212" r="5" fill="#22d3ee"/><circle cx="164" cy="204" r="5" fill="#facc15"/>
+
+  <!-- Diadema y orejas de auriculares gamer RGB -->
+  <path d="M64 114 V88 C64 42, 92 28, 128 28 C164 28, 192 42, 192 88 V114" fill="none" stroke="#1e1b4b" stroke-width="11" stroke-linecap="round"/>
+  <!-- Orejas luminosas tipo gamer cat-ear sobre los cascos -->
+  <polygon points="74,56 84,26 102,44" fill="#1e1b4b" stroke="#22d3ee" stroke-width="2.8" stroke-linejoin="round"/>
+  <polygon points="182,56 172,26 154,44" fill="#1e1b4b" stroke="#ec4899" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Cascos luminosos laterales -->
+  <rect x="59" y="96" width="18" height="38" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="3"/>
+  <rect x="179" y="96" width="18" height="38" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="3"/>
+
+  <!-- Cabello ninja dinámico coral-fucsia -->
+  <path d="M74 102 C72 52, 96 36, 128 36 C160 36, 184 52, 182 102 L166 78 L142 86 L128 66 L112 86 L88 78 Z" fill="url(#p_hair)"/>
+
+  <!-- Cara + cinta ninja en la frente -->
+  <path d="M84 92 C84 64, 102 58, 128 58 C154 58, 172 64, 172 92 C172 134, 152 162, 128 164 C104 162, 84 134, 84 92 Z" fill="#fbd2bc"/>
+  <!-- Banda frontal ninja con placa pixel shuriken -->
+  <path d="M80 72 Q128 64 176 72 L175 88 Q128 80 81 88 Z" fill="#0f172a" stroke="#ec4899" stroke-width="2"/>
+  <rect x="112" y="69" width="32" height="16" rx="4" fill="#334155" stroke="#22d3ee" stroke-width="2"/>
+  <polygon points="128,71 131,75 135,77 131,79 128,83 125,79 121,77 125,75" fill="#22d3ee"/>
+
+  <!-- Ojos ninja decididos con reflejo magenta/cian -->
+  <path d="M92 98 L116 102 M164 98 L140 102" stroke="#1e1b4b" stroke-width="3.6" stroke-linecap="round"/>
+  <ellipse cx="105" cy="109" rx="6.5" ry="6.5" fill="#1e1b4b"/>
+  <ellipse cx="151" cy="109" rx="6.5" ry="6.5" fill="#1e1b4b"/>
+  <circle cx="105" cy="110" r="3" fill="#22d3ee"/>
+  <circle cx="151" cy="110" r="3" fill="#ec4899"/>
+  <circle cx="107" cy="107" r="2" fill="#ffffff"/>
+  <circle cx="153" cy="107" r="2" fill="#ffffff"/>
+
+  <!-- Mascarilla ninja oscura cubriendo nariz/boca con detalle neón -->
+  <path d="M82 122 Q128 114 174 122 C172 156, 152 178, 128 182 C104 178, 84 156, 82 122 Z" fill="#0f172a" stroke="#312e81" stroke-width="2.5"/>
+  <path d="M106 142 L114 148 L128 140 L142 148 L150 142" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 158 H138" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

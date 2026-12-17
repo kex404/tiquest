@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="cl_bg" cx="0.5" cy="0.35" r="0.82">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="65%" stop-color="#0f2447"/>
+      <stop offset="100%" stop-color="#071226"/>
+    </radialGradient>
+    <linearGradient id="cl_skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde1c7"/>
+      <stop offset="100%" stop-color="#eeb993"/>
+    </linearGradient>
+    <linearGradient id="cl_hoodie" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="256" height="256" fill="url(#cl_bg)"/>
+  <!-- Malla de nube detrás -->
+  <path d="M44 134 C30 134, 24 114, 38 106 C38 82, 66 72, 82 88 C94 64, 140 60, 154 84 C174 70, 206 82, 204 106 C220 112, 218 134, 200 134 Z" fill="#ffffff" opacity="0.1"/>
+  <g stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="1.8">
+    <line x1="36" y1="54" x2="64" y2="74"/><circle cx="36" cy="54" r="4" fill="#38bdf8"/>
+    <line x1="220" y1="58" x2="192" y2="76"/><circle cx="220" cy="58" r="4" fill="#38bdf8"/>
+  </g>
+
+  <!-- Sudadera arquitecta cloud -->
+  <path d="M42 256 C48 198, 78 176, 128 176 C178 176, 208 198, 214 256 Z" fill="url(#cl_hoodie)" stroke="#075985" stroke-width="3"/>
+  <path d="M84 182 Q128 214 172 182" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/>
+  <!-- Pin nube blanca -->
+  <path d="M111 224 C104 224, 102 214, 110 212 C112 202, 127 200, 132 208 C140 205, 149 212, 145 224 Z" fill="#ffffff"/>
+
+  <!-- Cabello bob elegante detrás -->
+  <path d="M62 152 C56 96, 82 46, 128 46 C174 46, 200 96, 194 152 C188 170, 174 178, 162 174 L166 130 L90 130 L94 174 C82 178, 68 170, 62 152 Z" fill="#1e1b4b"/>
+
+  <!-- Cuello y rostro -->
+  <rect x="114" y="152" width="28" height="28" rx="10" fill="#eab38c"/>
+  <path d="M84 106 C84 74, 102 62, 128 62 C154 62, 172 74, 172 106 C172 140, 152 162, 128 162 C104 162, 84 140, 84 106 Z" fill="url(#cl_skin)"/>
+
+  <!-- Flequillo asimétrico moderno -->
+  <path d="M78 106 C80 62, 108 50, 136 52 C164 54, 178 76, 176 106 C164 86, 148 76, 122 82 C104 86, 92 94, 78 106 Z" fill="#1e1b4b"/>
+
+  <!-- Gafas circulares plateadas -->
+  <circle cx="107" cy="112" r="14" fill="rgba(224,242,254,0.28)" stroke="#e2e8f0" stroke-width="3"/>
+  <circle cx="149" cy="112" r="14" fill="rgba(224,242,254,0.28)" stroke="#e2e8f0" stroke-width="3"/>
+  <line x1="121" y1="112" x2="135" y2="112" stroke="#e2e8f0" stroke-width="3"/>
+
+  <!-- Ojos y sonrisa -->
+  <circle cx="107" cy="112" r="4.8" fill="#0f172a"/><circle cx="109" cy="110" r="1.6" fill="#ffffff"/>
+  <circle cx="149" cy="112" r="4.8" fill="#0f172a"/><circle cx="151" cy="110" r="1.6" fill="#ffffff"/>
+  <path d="M117 137 Q128 145 139 137" fill="none" stroke="#be6a4c" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Diadema headset cloud -->
+  <path d="M74 108 C72 60, 98 40, 128 40 C158 40, 184 60, 182 108" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <rect x="65" y="98" width="14" height="30" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="177" y="98" width="14" height="30" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M74 126 Q86 144 108 144" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="110" cy="144" r="4" fill="#38bdf8"/>
+</svg>
