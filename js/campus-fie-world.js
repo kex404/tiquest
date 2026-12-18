@@ -653,6 +653,58 @@
       });
     }
 
+    /**
+     * Carga asíncrona de modelos .GLB optimizados (requiere babylonjs.loaders.min.js)
+     * conservando colisiones AABB independientes y fallback procedural instantáneo.
+     */
+    function loadGlbProp(opts) {
+      if (!BABYLON.SceneLoader || typeof BABYLON.SceneLoader.ImportMeshAsync !== 'function') return;
+      if (typeof location !== 'undefined' && location.protocol === 'file:') return;
+      const folder = opts.folder || 'assets/inspection/';
+      const file = opts.file;
+      if (!file) return;
+
+      BABYLON.SceneLoader.ImportMeshAsync('', folder, file, scene)
+        .then((result) => {
+          if (!scene || scene.isDisposed) return;
+          const root = result.meshes[0];
+          if (!root) return;
+          root.parent = opts.parent || worldRoot;
+          if (opts.position) root.position.set(opts.position[0], opts.position[1], opts.position[2]);
+          if (opts.rotation) {
+            root.rotationQuaternion = null;
+            root.rotation.set(opts.rotation[0], opts.rotation[1], opts.rotation[2]);
+          }
+          const s = typeof opts.scale === 'number' ? [opts.scale, opts.scale, opts.scale] : (opts.scale || [1, 1, 1]);
+          root.scaling.set(s[0], s[1], s[2]);
+
+          const pickMeshes = [];
+          result.meshes.forEach((m) => {
+            if (m.getTotalVertices && m.getTotalVertices() > 0) {
+              if (castShadow && shadowGenerator) shadowGenerator.addShadowCaster(m);
+              m.receiveShadows = true;
+              pickMeshes.push(m);
+            }
+          });
+
+          if (opts.inspectInfo && pickMeshes.length) {
+            bindInspectable(pickMeshes, opts.inspectInfo);
+          }
+          if (Array.isArray(opts.hideFallbackMeshes)) {
+            opts.hideFallbackMeshes.forEach((fm) => {
+              if (fm) {
+                fm.isVisible = false;
+                fm.isPickable = false;
+              }
+            });
+          }
+          if (typeof opts.onLoaded === 'function') opts.onLoaded(root, pickMeshes);
+        })
+        .catch(() => {
+          // Conserva silenciosamente el prop procedural si no hay red o el .glb no está presente
+        });
+    }
+
     // Mobiliario ergonómico estilizado (Silla giratoria + Planta ornamental)
     function addSwivelChair(x, y, z, facingYaw = 0) {
       addCylinder(0.55, 0.05, x, y + 0.04, z, mats.chrome, worldRoot, 10);
@@ -1606,11 +1658,48 @@
       pulsePowerOrb.isVisible = false;
       pulseDataOrb.isVisible = false;
 
-      // Pedestal giratorio Placa Base ATX ampliada
+      // Pedestal giratorio Placa Base ATX ampliada (con modelo HD placa-atx.glb + fallback procedural + colisión AABB)
       addCylinder(1.3, 0.92, -6.8, 0.46, -12.4, mats.steel, worldRoot, 16);
       addCollider(-7.5, -6.1, -13.1, -11.7, 0, 1.3, 'pedestal');
-      const demoMb = addBox(1.75, 1.48, 0.12, -6.8, 1.04, -12.4, mats.mbPcb, false, worldRoot, false, true);
+      const demoMbHolder = new BABYLON.TransformNode('demoMbHolder', scene);
+      demoMbHolder.position.set(-6.8, 1.04, -12.4);
+      demoMbHolder.parent = worldRoot;
+      const demoMb = addBox(1.75, 1.48, 0.12, 0, 0, 0, mats.mbPcb, false, demoMbHolder, false, true);
       const demoRing = addTorus(1.15, 0.04, -6.8, 1.78, -12.4, rgbCyanMat, worldRoot, 20, null, true);
+      loadGlbProp({
+        file: 'placa-atx.glb',
+        parent: demoMbHolder,
+        position: [0, 0.42, 0],
+        rotation: [Math.PI * 0.36, 0, 0],
+        scale: 4.4,
+        hideFallbackMeshes: [demoMb],
+        inspectInfo: {
+          id: 'mb',
+          classroomId: 'hardware',
+          stationId: stId,
+          label: rm.components[0].label,
+          role: rm.components[0].role,
+          spec: rm.components[0].spec,
+          focusPos: [-6.8, 1.35, -12.2]
+        }
+      });
+      // Prop HD adicional en el mesón técnico: Tarjeta Gráfica GPU .GLB a escala de exposición
+      loadGlbProp({
+        file: 'tarjeta-grafica-gpu.glb',
+        parent: worldRoot,
+        position: [benchX + 1.1, pcY + 0.01, benchZ + 0.42],
+        rotation: [0, 0.18, 0],
+        scale: 1.9,
+        inspectInfo: {
+          id: 'gpu',
+          classroomId: 'hardware',
+          stationId: stId,
+          label: rm.components[3].label,
+          role: rm.components[3].role,
+          spec: rm.components[3].spec,
+          focusPos: [benchX + 1.1, pcY + 0.15, benchZ + 0.42]
+        }
+      });
 
       let hwExploded = false;
       let hwPowered = true;
@@ -1736,7 +1825,7 @@
           pulseDataOrb.isVisible = false;
         }
 
-        demoMb.rotation.y = Math.sin(t * 0.7) * 0.32;
+        demoMbHolder.rotation.y = Math.sin(t * 0.7) * 0.32;
         demoRing.rotation.z = t * 0.9;
       });
 
@@ -1946,6 +2035,40 @@
         role: rm.components[1].role,
         spec: rm.components[1].spec,
         focusPos: [-18.2, fy + 1.0, -8.8]
+      });
+      // Sustituir cilindro procedural por modelo 3D real router.glb + servidor-2u.glb sobre la mesa conservando colisiones AABB
+      loadGlbProp({
+        file: 'router.glb',
+        parent: worldRoot,
+        position: [-18.2, fy + 0.88, -8.8],
+        rotation: [0, 0, 0],
+        scale: 3.1,
+        hideFallbackMeshes: routerMeshes,
+        inspectInfo: {
+          id: 'router',
+          classroomId: 'redes',
+          stationId: stId,
+          label: rm.components[1].label,
+          role: rm.components[1].role,
+          spec: rm.components[1].spec,
+          focusPos: [-18.2, fy + 1.05, -8.8]
+        }
+      });
+      loadGlbProp({
+        file: 'servidor-2u.glb',
+        parent: worldRoot,
+        position: [-19.6, fy + 0.85, -11.4],
+        rotation: [0, 0.25, 0],
+        scale: 1.9,
+        inspectInfo: {
+          id: 'rack',
+          classroomId: 'redes',
+          stationId: stId,
+          label: rm.components[0].label,
+          role: rm.components[0].role,
+          spec: rm.components[0].spec,
+          focusPos: [-19.6, fy + 1.0, -11.4]
+        }
       });
 
       const t568b = ['#FB923C', '#EA580C', '#86EFAC', '#2563EB', '#93C5FD', '#16A34A', '#D97706', '#78350F'];

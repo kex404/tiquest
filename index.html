@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#64B816">
   <meta name="description" content="TI Quest – Enciclopedia Interactiva de Tecnologías de la Información: 6 áreas temáticas, 4 niveles progresivos, talleres 3D de ensamblaje y ponchado RJ45, gamificación y exploración RA/RV.">
   <title>TI Quest · Enciclopedia Interactiva de Tecnología</title>
-  <link rel="stylesheet" href="css/styles.css?v=41">
+  <link rel="stylesheet" href="css/styles.css?v=42">
   <link rel="stylesheet" href="css/lab-3d.css?v=6">
   <link rel="stylesheet" href="css/campus-fie.css?v=12">
-  <link rel="stylesheet" href="css/inspection.css?v=1">
+  <link rel="stylesheet" href="css/inspection.css?v=2">
   <link rel="stylesheet" href="css/desktop-quiz.css?v=1">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%232EA096%22 stroke=%22%233E8F17%22 stroke-width=%224%22/><circle cx=%2232%22 cy=%2232%22 r=%2225%22 fill=%22none%22 stroke=%22%23EFF176%22 stroke-width=%222.5%22/><path d=%22M32 10 L37.5 26.5 L54 32 L37.5 37.5 L32 54 L26.5 37.5 L10 32 L26.5 26.5 Z%22 fill=%22%23FFF066%22/></svg>">
 </head>
@@ -633,9 +633,14 @@
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:6px;">
-        <button type="button" id="btn-ai-api-cfg" class="btn btn-cream btn-sm" title="Configurar API de Ada y Voz" style="padding:4px 8px; font-size:11px;">⚙️ API</button>
+        <button type="button" id="btn-ai-api-cfg" class="btn btn-cream btn-sm" title="Configurar API de Ada y Voz" style="padding:4px 9px; font-size:11.5px; font-weight:800;">🔑 API Gemini</button>
         <button type="button" id="btn-ai-close" class="ai-close-btn" aria-label="Cerrar panel de guía">&times;</button>
       </div>
+    </div>
+
+    <div id="ai-api-connect-banner" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; background:linear-gradient(90deg, #FFFBEB, #ECFCCB); border-bottom:1.5px solid #D9E6A8; font-size:11.5px; color:#1E3538;">
+      <span>🤖 <strong>Modo Local:</strong> conecta Gemini gratis para IA generativa.</span>
+      <button type="button" id="btn-ai-connect-banner" class="btn btn-encarta-green btn-sm" style="padding:3px 9px; font-size:11px; white-space:nowrap;">🔑 Conectar Gemini</button>
     </div>
 
     <div class="ai-panel-body" id="ai-messages">
@@ -677,39 +682,40 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/exporters/GLTFExporter.js"></script>
   <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
 
   <!-- Core & 3D Engine -->
   <script src="js/audio-engine.js?v=11"></script>
   <script src="js/tts.js?v=5"></script>
-  <script src="js/settings.js?v=8"></script>
+  <script src="js/settings.js?v=9"></script>
   <script src="js/gamification.js?v=21"></script>
   <script src="js/qr-mini.js?v=1"></script>
   <script src="js/museum-data.js?v=4"></script>
-  <script src="js/ai-tutor.js?v=2"></script>
+  <script src="js/ai-tutor.js?v=3"></script>
   <script src="js/hardware-catalog.js?v=6"></script>
   <script src="js/engine-3d.js?v=6"></script>
 
   <!-- Curriculum & Labs -->
   <script src="js/curriculum-visuals.js?v=5"></script>
-  <script src="js/curriculum.js?v=11"></script>
-  <script src="js/labs.js?v=6"></script></script>
+  <script src="js/curriculum.js?v=12"></script>
+  <script src="js/labs.js?v=7"></script>
 
   <!-- Feature modules -->
   <script src="js/modules.js?v=7"></script>
   <script src="js/desktop-quiz.js?v=1"></script>
-  <script src="js/byte-runner.js?v=5"></script>
+  <script src="js/byte-runner.js?v=6"></script>
   <script src="js/minigames.js?v=24"></script>
-  <script src="js/quests.js?v=3"></script>
+  <script src="js/quests.js?v=4"></script>
   <script src="js/video-capsules.js?v=4"></script>
-  <script src="js/campus-fie-world.js?v=12"></script>
+  <script src="js/campus-fie-world.js?v=13"></script>
   <script src="js/campus-fie-3d.js?v=13"></script>
-  <script src="js/inspection-models.js?v=1"></script>
-  <script src="js/ar-module.js?v=10"></script>
-  <script src="js/vr-module.js?v=10"></script>
+  <script src="js/inspection-models.js?v=2"></script>
+  <script src="js/ar-module.js?v=11"></script>
+  <script src="js/vr-module.js?v=11"></script>
 
   <!-- App Controller -->
   <script src="js/chispas-data.js?v=2"></script>
   <script src="js/wiki.js?v=2"></script>
-  <script src="js/app.js?v=27"></script>
+  <script src="js/app.js?v=28"></script>
 </body>
 </html>

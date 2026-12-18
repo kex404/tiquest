@@ -597,9 +597,74 @@
             cmd: 'Directo: T568B <====> T568B (8 pines OK)',
             explain: 'Un cable directo usa el mismo estándar de colores en las dos puntas y pasa el tester 1 al 8.'
           }
+        ],
+        Experto: [
+          {
+            q: 'Un Router muestra "GigabitEthernet0/1 is administratively down, line protocol is down". ¿Cuál es la causa exacta?',
+            options: ['La interfaz está apagada por configuración y requiere "no shutdown"', 'El servidor DNS externo falló', 'La memoria RAM de la PC está llena'],
+            correct: 0,
+            demo: 'noshut',
+            cmd: 'R1(config)# interface g0/1 -> no shutdown',
+            explain: '"Administratively down" en Cisco IOS indica que el puerto tiene shutdown activo, no falla física de cable.'
+          },
+          {
+            q: '¿Qué ruta estática en R1 envía tráfico destinado a la subred 10.20.30.0/24 a través del siguiente salto 192.168.99.2?',
+            options: ['ip route 10.20.30.0 255.255.255.0 192.168.99.2', 'ping route 10.20.30.0 /24', 'set gateway 10.20.30.0 to 192.168.99.2'],
+            correct: 0,
+            demo: 'router',
+            cmd: 'R1(config)# ip route 10.20.30.0 255.255.255.0 192.168.99.2',
+            explain: 'En Cisco IOS, ip route recibe: red destino + máscara de subred + IP del next-hop (o interfaz de salida).'
+          },
+          {
+            q: 'En una subred 192.168.10.0/26 (máscara 255.255.255.192), ¿cuántas direcciones IP utilizables para hosts existen?',
+            options: ['62 hosts utilizables (64 totales menos Red y Broadcast)', '254 hosts utilizables', 'Solo 4 hosts utilizables'],
+            correct: 0,
+            demo: 'dhcp',
+            cmd: '/26 -> 2^(32-26) - 2 = 64 - 2 = 62 hosts (.1 a .62)',
+            explain: 'Con 6 bits de host (32 - 26 = 6) hay 64 direcciones: .0 es Red, .63 es Broadcast y quedan 62 útiles.'
+          },
+          {
+            q: 'En una ACL extendida de Cisco, deseas bloquear ping (ICMP echo) hacia 192.168.2.10 pero permitir el resto del tráfico IP. ¿Qué secuencia es correcta?',
+            options: ['deny icmp any host 192.168.2.10 echo  seguido de  permit ip any any', 'deny ip any any  únicamente', 'shutdown icmp all'],
+            correct: 0,
+            demo: 'firewall',
+            cmd: 'access-list 101 deny icmp any host 192.168.2.10 echo | permit ip any any',
+            explain: 'Toda ACL termina con un "deny any" implícito; por eso tras bloquear ICMP específico debes permitir el tráfico válido restante.'
+          },
+          {
+            q: '¿Qué protocolo y modo de puerto permite transportar múltiples VLANs simultáneamente entre dos Switches por un solo cable?',
+            options: ['Enlace Trunk con etiquetado IEEE 802.1Q (switchport mode trunk)', 'Puerto Access sin etiquetas', 'Cable serial RS-232 analógico'],
+            correct: 0,
+            demo: 'switch',
+            cmd: 'SW1(config-if)# switchport mode trunk  (IEEE 802.1Q)',
+            explain: 'El estándar 802.1Q inserta una etiqueta (tag) de 4 bytes en la trama Ethernet para identificar a qué VLAN pertenece.'
+          },
+          {
+            q: 'Si "ping 8.8.8.8" responde con éxito pero "ping google.com" falla con "could not find host", ¿dónde está el problema?',
+            options: ['En la resolución DNS configurada en el host o red', 'El cable RJ45 está cortado', 'La interfaz del Router está en shutdown'],
+            correct: 0,
+            demo: 'dns',
+            cmd: 'nslookup google.com 8.8.8.8  (Diagnóstico de DNS)',
+            explain: 'Si hay ping hacia una IP externa ya tienes salida Capa 3 a Internet; el fallo está en traducir el dominio mediante DNS.'
+          },
+          {
+            q: '¿Qué función cumple NAT Overload (PAT) en el Router de borde que conecta una LAN privada a Internet?',
+            options: ['Traduce múltiples IPs privadas (RFC 1918) a una IP pública usando puertos únicos', 'Asigna direcciones MAC a los teclados', 'Cambia la frecuencia del monitor'],
+            correct: 0,
+            demo: 'router',
+            cmd: 'R1(config)# ip nat inside source list 1 interface g0/1 overload',
+            explain: 'PAT permite que decenas de equipos con IPs privadas salgan a Internet compartiendo una única IPv4 pública.'
+          },
+          {
+            q: 'Al ejecutar "show ip route" en un Router Cisco, ¿qué significan los códigos "C" y "S" al inicio de cada ruta?',
+            options: ['C = Red directamente Conectada · S = Ruta Estática configurada', 'C = Cable roto · S = Sin señal', 'C = Correo · S = Sonido'],
+            correct: 0,
+            demo: 'router',
+            cmd: 'R1# show ip route  ->  C 192.168.1.0/24, S 10.0.0.0/8',
+            explain: 'La tabla de enrutamiento marca con C las subredes de sus propias interfaces activas y con S las rutas estáticas manuales.'
+          }
         ]
       };
-      FROGGY_BANK.Experto = FROGGY_BANK.Avanzado;
 
       const renderLiveDemoSVG = (demoType) => {
         if (demoType === 'firewall') {
@@ -690,7 +755,7 @@
       const renderFroggyMode = () => {
         const levelKey = FROGGY_BANK[this.activeLevel] ? this.activeLevel : 'Novato';
         const questions = FROGGY_BANK[levelKey];
-        const secLimit = levelKey === 'Novato' ? 25 : levelKey === 'Intermedio' ? 20 : 15;
+        const secLimit = levelKey === 'Novato' ? 25 : levelKey === 'Intermedio' ? 20 : levelKey === 'Avanzado' ? 16 : 14;
 
         const state = {
           qIdx: 0,
@@ -1073,61 +1138,104 @@
         };
 
         const drawBoard = () => {
-          const dev = model.devices[model.selectedDevice];
           const r1 = model.devices.R1;
           const doorOpen = r1.interfaces['g0/0'].up && r1.interfaces['g0/1'].up;
+          const diagNow = diagnoseConnection();
+          const allHealthy = diagNow.ok;
+          const faultStep = allHealthy ? -1 : diagNow.stopAt;
 
           container.innerHTML = `
             <div class="lab-shell fade-in">
               ${this._labHeaderHTML(meta)}
               <div class="netflow-board">
                 <div class="netflow-topbar">
-                  <p class="netflow-lead">Toca cualquier <strong>cable rojo</strong> o la <strong>puerta del Router</strong> y pulsa Enviar:</p>
+                  <div>
+                    <p class="netflow-lead" style="margin:0;">Conecta los <strong>3 tramos de red</strong> y activa el <strong>Router</strong> para transmitir paquetes de extremo a extremo:</p>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; font-size:11.5px; font-weight:800;">
+                      <span style="padding:2px 9px; border-radius:999px; background:${model.links.pca_s1 ? '#DCFCE7; color:#166534' : '#FEE2E2; color:#991B1B'};">${model.links.pca_s1 ? '✓' : '✕'} 1. Cable PC A → Switch</span>
+                      <span style="padding:2px 9px; border-radius:999px; background:${model.links.s1_r1 ? '#DCFCE7; color:#166534' : '#FEE2E2; color:#991B1B'};">${model.links.s1_r1 ? '✓' : '✕'} 2. Cable Switch → Router</span>
+                      <span style="padding:2px 9px; border-radius:999px; background:${doorOpen ? '#DCFCE7; color:#166534' : '#FEE2E2; color:#991B1B'};">${doorOpen ? '✓' : '✕'} 3. Puertos Router (no shutdown)</span>
+                      <span style="padding:2px 9px; border-radius:999px; background:${model.links.pcb_s1 ? '#DCFCE7; color:#166534' : '#FEE2E2; color:#991B1B'};">${model.links.pcb_s1 ? '✓' : '✕'} 4. Cable Router → PC B</span>
+                    </div>
+                  </div>
                   <div class="netflow-actions">
-                    <button type="button" class="btn btn-encarta-green" id="btn-cisco-send-magic">🚀 Enviar Mensaje</button>
-                    <button type="button" class="btn btn-cream btn-sm" id="btn-cisco-random-fault">🎲 Nuevo reto</button>
-                    <button type="button" class="btn btn-primary btn-sm" id="btn-back-froggy">🐸 Volver al Juego de la Rana</button>
+                    <button type="button" class="btn btn-encarta-green" id="btn-cisco-send-magic">🚀 Probar Ping Animado</button>
+                    <button type="button" class="btn btn-cream btn-sm" id="btn-cisco-random-fault">🎲 Simular Falla</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-back-froggy">🐸 Volver al Reto Froggy</button>
                   </div>
                 </div>
-                <svg viewBox="0 0 680 230" width="100%" class="netflow-svg">
-                  <rect x="0" y="0" width="680" height="230" rx="18" fill="#F0F9FF"/>
+                <svg viewBox="0 0 680 242" width="100%" class="netflow-svg">
+                  <rect x="0" y="0" width="680" height="242" rx="18" fill="#F0F9FF"/>
+                  <rect x="16" y="18" width="320" height="206" rx="14" fill="rgba(34,197,94,0.06)" stroke="#BBF7D0" stroke-dasharray="5 4"/>
+                  <text x="28" y="36" font-size="10.5" font-weight="800" fill="#15803D">SUBRED LAN A · 192.168.1.0/24</text>
+                  <rect x="344" y="18" width="320" height="206" rx="14" fill="rgba(59,130,246,0.06)" stroke="#BFDBFE" stroke-dasharray="5 4"/>
+                  <text x="650" y="36" text-anchor="end" font-size="10.5" font-weight="800" fill="#1D4ED8">SUBRED LAN B · 192.168.2.0/24</text>
+
+                  ${allHealthy ? `
+                    <line x1="118" y1="118" x2="558" y2="118" stroke="rgba(16,185,129,0.22)" stroke-width="16" stroke-linecap="round"/>
+                    <circle r="6" cy="118" fill="#10B981">
+                      <animate attributeName="cx" values="118;558;118" dur="3.2s" repeatCount="indefinite"/>
+                    </circle>
+                  ` : ''}
+
                   <g class="netflow-click" data-toggle-link="pca_s1" style="cursor:pointer;">
                     <line x1="118" y1="118" x2="214" y2="118" stroke="transparent" stroke-width="34"/>
+                    ${faultStep === 1 ? '<circle cx="166" cy="118" r="24" fill="rgba(239,68,68,0.18)"><animate attributeName="r" values="18;28;18" dur="1.2s" repeatCount="indefinite"/></circle>' : ''}
                     <line x1="118" y1="118" x2="214" y2="118" stroke="${model.links.pca_s1 ? '#22C55E' : '#EF4444'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${model.links.pca_s1 ? 'none' : '11 9'}"/>
-                    <rect x="134" y="82" width="64" height="24" rx="12" fill="${model.links.pca_s1 ? '#DCFCE7' : '#FEE2E2'}" stroke="${model.links.pca_s1 ? '#16A34A' : '#DC2626'}" stroke-width="1.8"/>
-                    <text x="166" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">${model.links.pca_s1 ? '✓ Unido' : '✂️ Unir'}</text>
+                    <rect x="132" y="82" width="68" height="24" rx="12" fill="${model.links.pca_s1 ? '#DCFCE7' : '#FEE2E2'}" stroke="${model.links.pca_s1 ? '#16A34A' : '#DC2626'}" stroke-width="1.8"/>
+                    <text x="166" y="98" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F172A">${model.links.pca_s1 ? '✓ Cable 1' : '✂️ Conectar'}</text>
                   </g>
                   <g class="netflow-click" data-toggle-link="s1_r1" style="cursor:pointer;">
                     <line x1="298" y1="118" x2="386" y2="118" stroke="transparent" stroke-width="34"/>
+                    ${faultStep === 3 ? '<circle cx="342" cy="118" r="24" fill="rgba(239,68,68,0.18)"><animate attributeName="r" values="18;28;18" dur="1.2s" repeatCount="indefinite"/></circle>' : ''}
                     <line x1="298" y1="118" x2="386" y2="118" stroke="${model.links.s1_r1 ? '#22C55E' : '#EF4444'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${model.links.s1_r1 ? 'none' : '11 9'}"/>
-                    <rect x="310" y="82" width="64" height="24" rx="12" fill="${model.links.s1_r1 ? '#DCFCE7' : '#FEE2E2'}" stroke="${model.links.s1_r1 ? '#16A34A' : '#DC2626'}" stroke-width="1.8"/>
-                    <text x="342" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">${model.links.s1_r1 ? '✓ Unido' : '✂️ Unir'}</text>
+                    <rect x="308" y="82" width="68" height="24" rx="12" fill="${model.links.s1_r1 ? '#DCFCE7' : '#FEE2E2'}" stroke="${model.links.s1_r1 ? '#16A34A' : '#DC2626'}" stroke-width="1.8"/>
+                    <text x="342" y="98" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F172A">${model.links.s1_r1 ? '✓ Cable 2' : '✂️ Conectar'}</text>
                   </g>
                   <g class="netflow-click" data-toggle-link="pcb_s1" style="cursor:pointer;">
                     <line x1="490" y1="118" x2="558" y2="118" stroke="transparent" stroke-width="34"/>
+                    ${faultStep === 5 ? '<circle cx="524" cy="118" r="24" fill="rgba(239,68,68,0.18)"><animate attributeName="r" values="18;28;18" dur="1.2s" repeatCount="indefinite"/></circle>' : ''}
                     <line x1="490" y1="118" x2="558" y2="118" stroke="${model.links.pcb_s1 ? '#3B82F6' : '#EF4444'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${model.links.pcb_s1 ? 'none' : '11 9'}"/>
-                    <rect x="492" y="82" width="64" height="24" rx="12" fill="${model.links.pcb_s1 ? '#DBEAFE' : '#FEE2E2'}" stroke="${model.links.pcb_s1 ? '#2563EB' : '#DC2626'}" stroke-width="1.8"/>
-                    <text x="524" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">${model.links.pcb_s1 ? '✓ Unido' : '✂️ Unir'}</text>
+                    <rect x="490" y="82" width="68" height="24" rx="12" fill="${model.links.pcb_s1 ? '#DBEAFE' : '#FEE2E2'}" stroke="${model.links.pcb_s1 ? '#2563EB' : '#DC2626'}" stroke-width="1.8"/>
+                    <text x="524" y="98" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F172A">${model.links.pcb_s1 ? '✓ Cable 3' : '✂️ Conectar'}</text>
                   </g>
-                  <g><circle cx="76" cy="118" r="42" fill="#FEF2F2" stroke="#EF4444" stroke-width="3"/><text x="76" y="114" text-anchor="middle" font-size="28">💻</text><text x="76" y="138" text-anchor="middle" font-size="11.5" font-weight="900" fill="#991B1B">Tu Compu</text></g>
-                  <g><rect x="214" y="80" width="84" height="76" rx="18" fill="#FFFBEB" stroke="#F59E0B" stroke-width="3"/><text x="256" y="113" text-anchor="middle" font-size="26">🔀</text><text x="256" y="138" text-anchor="middle" font-size="12" font-weight="900" fill="#92400E">Switch</text></g>
+
+                  <g>
+                    <circle cx="76" cy="118" r="42" fill="#FFFFFF" stroke="#16A34A" stroke-width="3"/>
+                    <text x="76" y="114" text-anchor="middle" font-size="27">💻</text>
+                    <text x="76" y="137" text-anchor="middle" font-size="11" font-weight="900" fill="#14532D">Tu Compu</text>
+                    <text x="76" y="177" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">192.168.1.10</text>
+                  </g>
+                  <g>
+                    <rect x="214" y="80" width="84" height="76" rx="18" fill="#FFFBEB" stroke="#F59E0B" stroke-width="3"/>
+                    <text x="256" y="113" text-anchor="middle" font-size="25">🔀</text>
+                    <text x="256" y="137" text-anchor="middle" font-size="11.5" font-weight="900" fill="#92400E">Switch L2</text>
+                    <text x="256" y="175" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">Tabla MAC</text>
+                  </g>
                   <g class="netflow-click" id="svg-router-door" style="cursor:pointer;">
+                    ${faultStep === 4 ? '<rect x="376" y="66" width="124" height="104" rx="24" fill="none" stroke="#EF4444" stroke-width="3"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="1.1s" repeatCount="indefinite"/></rect>' : ''}
                     <rect x="382" y="72" width="112" height="92" rx="20" fill="${doorOpen ? '#ECFDF5' : '#FEF2F2'}" stroke="${doorOpen ? '#10B981' : '#EF4444'}" stroke-width="3.2"/>
-                    <text x="438" y="102" text-anchor="middle" font-size="25">🌉</text>
-                    <text x="438" y="124" text-anchor="middle" font-size="12" font-weight="900" fill="#0F172A">Router</text>
-                    <rect x="390" y="132" width="96" height="24" rx="10" fill="${doorOpen ? '#10B981' : '#EF4444'}"/>
-                    <text x="438" y="148" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${doorOpen ? '🟢 Abierta' : '🚪 Abrir puerta'}</text>
+                    <text x="438" y="101" text-anchor="middle" font-size="24">🌉</text>
+                    <text x="438" y="122" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0F172A">Router R1</text>
+                    <rect x="390" y="131" width="96" height="24" rx="10" fill="${doorOpen ? '#10B981' : '#EF4444'}"/>
+                    <text x="438" y="147" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">${doorOpen ? '🟢 G0/0 & G0/1 UP' : '🚪 Activar Puertos'}</text>
+                    <text x="438" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">.1.1 ⇄ .2.1</text>
                   </g>
-                  <g><circle cx="604" cy="118" r="42" fill="#EFF6FF" stroke="#3B82F6" stroke-width="3"/><text x="604" y="114" text-anchor="middle" font-size="28">🖥️</text><text x="604" y="138" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1E3A8A">Otra Compu</text></g>
+                  <g>
+                    <circle cx="604" cy="118" r="42" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+                    <text x="604" y="114" text-anchor="middle" font-size="27">🖥️</text>
+                    <text x="604" y="137" text-anchor="middle" font-size="11" font-weight="900" fill="#1E3A8A">Otra Compu</text>
+                    <text x="604" y="177" text-anchor="middle" font-size="10" font-weight="800" fill="#1D4ED8">192.168.2.10</text>
+                  </g>
                   ${model.packet ? `
                     <g transform="translate(${model.packet.x}, ${model.packet.y})" style="pointer-events:none;">
-                      <circle r="20" fill="${model.packet.status === 'ok' ? '#10B981' : model.packet.status === 'blocked' ? '#EF4444' : '#0EA5E9'}" stroke="#FFFFFF" stroke-width="3"/>
-                      <text x="0" y="7" text-anchor="middle" font-size="19">${model.packet.status === 'blocked' ? '🛑' : model.packet.status === 'ok' ? '🎉' : '✉️'}</text>
+                      <circle r="21" fill="${model.packet.status === 'ok' ? '#10B981' : model.packet.status === 'blocked' ? '#EF4444' : '#0EA5E9'}" stroke="#FFFFFF" stroke-width="3"/>
+                      <text x="0" y="7" text-anchor="middle" font-size="18">${model.packet.status === 'blocked' ? '🛑' : model.packet.status === 'ok' ? '🎉' : '📦'}</text>
                     </g>
                   ` : ''}
                 </svg>
-                <div class="netflow-status ${model.packet ? `state-${model.packet.status}` : ''}">
-                  ${model.packet ? escapeHtml(model.packet.message) : '👋 Toca encima del <strong>Router</strong> para abrir la puerta y pulsa <strong>🚀 Enviar Mensaje</strong>.'}
+                <div class="netflow-status ${model.packet ? `state-${model.packet.status}` : (allHealthy ? 'state-ok' : 'state-blocked')}">
+                  ${model.packet ? escapeHtml(model.packet.message) : (allHealthy ? '🟢 Ruta completa lista: pulsa <strong>🚀 Probar Ping Animado</strong> para enviar el paquete ICMP.' : `🔎 <strong>Diagnóstico en vivo:</strong> ${escapeHtml(diagNow.kidMsg)}`)}
                 </div>
                 ${model.missionRewardText ? `<div class="feedback-box correct">${escapeHtml(model.missionRewardText)}</div>` : ''}
                 <div class="netflow-footer">
@@ -1667,7 +1775,7 @@
           template: [
             'temp = int(input())',
             'while temp > 65:',
-            '    temp = temp ___ 10',
+            '    temp = temp ___',
             'print(temp)'
           ],
           blocks: [
@@ -1716,7 +1824,7 @@
             'contador = 0',
             'while True:',
             '    intento = int(input())',
-            '    contador = contador ___ 1',
+            '    contador = contador ___',
             '    if intento == 42:',
             '        break',
             'print("Intentos:", contador)'
@@ -1800,11 +1908,50 @@
         }
       ];
 
+      const PSE_LINE_MAP = {
+        secuencia: { 1: 1, 2: 2, 3: 3, 4: 4 },
+        'si-sino': { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 9 },
+        segun:     { 1: 1, 2: 2, 3: 3, 4: 2, 5: 4, 6: 2, 7: 5, 9: 6 },
+        para:      { 1: 1, 2: 2, 3: 3, 4: 4, 5: 6 },
+        mientras:  { 1: 1, 2: 2, 3: 3, 4: 5 },
+        repetir:   { 1: 1, 3: 3, 4: 4, 5: 5, 7: 6 },
+        funcion:   { 1: 1, 2: 2, 4: 5, 5: 6 }
+      };
+
+      const normalizeOpForExec = (rawOp, exId) => {
+        const clean = String(rawOp || '').trim().replace(/\s+/g, '');
+        if (!clean) return '';
+        if (exId === 'mientras') {
+          if (clean === '-10') return '- 10';
+          if (clean === '+10') return '+ 10';
+          if (clean === '*1') return '* 1';
+        }
+        if (exId === 'repetir') {
+          if (clean === '+1') return '+ 1';
+          if (clean === '-1') return '- 1';
+          if (clean === '*2') return '* 2';
+        }
+        if (exId === 'para' && clean === '+1') return '+';
+        return String(rawOp || '').trim();
+      };
+
       let exIdx = 0;
       let chosenOp = '';
       let lastResults = null;
       let activeCase = 0;
+      let rightTab = 'cases'; // 'cases' | 'console' | 'trace'
+      let inputMode = (this.activeLevel === 'Avanzado' || this.activeLevel === 'Experto') ? 'free' : 'blocks';
+      let showFlowDiagram = false;
+      let traceStepIdx = -1;
+      let stepTimer = null;
       const done = new Set();
+
+      const stopStepTimer = () => {
+        if (stepTimer) {
+          clearInterval(stepTimer);
+          stepTimer = null;
+        }
+      };
 
       const renderFlow = (nodes) => nodes.map((n, i) => `
         ${i ? '<span class="pse-flow-arrow">➜</span>' : ''}
@@ -1814,20 +1961,59 @@
         </div>
       `).join('');
 
-      const renderCode = (lines, lang, rawLines) => lines.map((line, i) => {
+      const renderCode = (lines, lang, rawLines, activeLineNum) => lines.map((line, i) => {
+        const lineNo = i + 1;
         const hasSlot = rawLines ? rawLines[i].includes('___') : false;
-        const cls = hasSlot ? (chosenOp ? 'pse-line pse-line--filled' : 'pse-line pse-line--slot') : 'pse-line';
-        return `<span class="${cls}"><span class="pse-ln">${String(i + 1).padStart(2, '0')}</span>${hl(line, lang) || '&nbsp;'}</span>`;
+        const isTracingHere = activeLineNum === lineNo;
+        const classes = ['pse-line'];
+        if (hasSlot) classes.push(chosenOp ? 'pse-line--filled' : 'pse-line--slot');
+        if (isTracingHere) classes.push('pse-line--active');
+        return `<span class="${classes.join(' ')}"><span class="pse-ln">${String(lineNo).padStart(2, '0')}</span>${hl(line, lang) || '&nbsp;'}</span>`;
       }).join('\n');
 
       const inputLabel = (val) => Array.isArray(val) ? val.join(' → ') : String(val);
 
+      const executeCurrentOp = (switchToTab = null, startAtFirstStep = false) => {
+        const ex = exercises[exIdx];
+        const execOp = normalizeOpForExec(chosenOp, ex.id);
+        if (!execOp) return;
+        stopStepTimer();
+        const caseOut = ex.cases.map((c) => {
+          const r = ex.runFn(execOp, c.input);
+          return { label: c.label, expected: c.expected, actual: r.out, pass: r.out === c.expected, trace: r.trace };
+        });
+        lastResults = { cases: caseOut };
+        if (activeCase >= caseOut.length) activeCase = 0;
+        const allPass = caseOut.every((c) => c.pass);
+        if (allPass) {
+          done.add(ex.id);
+          recordLabCompletion(meta.id, meta.title, 100, 100, meta.xp, this.linkedModuleId);
+          window.TIQuest.audio?.playEffect?.('correct');
+        } else {
+          window.TIQuest.audio?.playEffect?.('wrong');
+        }
+        const curTrace = caseOut[activeCase]?.trace || [];
+        traceStepIdx = startAtFirstStep && curTrace.length ? 0 : (curTrace.length ? curTrace.length - 1 : -1);
+        if (switchToTab) rightTab = switchToTab;
+        draw();
+      };
+
       const draw = () => {
         const ex = exercises[exIdx];
-        const hasChoice = !!chosenOp;
+        const hasChoice = Boolean(String(chosenOp || '').trim());
         const caseResults = lastResults ? lastResults.cases : null;
         const activeResult = caseResults ? caseResults[activeCase] : null;
-        const pyLines = ex.template.map((ln) => ln.replace(/___/g, hasChoice ? chosenOp : '___'));
+        const activeTrace = activeResult?.trace || [];
+        const clampedStep = (activeTrace.length && traceStepIdx >= 0)
+          ? Math.min(traceStepIdx, activeTrace.length - 1)
+          : -1;
+        const currentStepObj = clampedStep >= 0 ? activeTrace[clampedStep] : null;
+        const activePyLine = currentStepObj ? currentStepObj.line : -1;
+        const activePseLine = currentStepObj ? (PSE_LINE_MAP[ex.id]?.[activePyLine] || -1) : -1;
+
+        const displayOp = normalizeOpForExec(chosenOp, ex.id) || chosenOp;
+        const pyLines = ex.template.map((ln) => ln.replace(/___/g, hasChoice ? displayOp : '___'));
+        const passCount = caseResults ? caseResults.filter((c) => c.pass).length : 0;
 
         container.innerHTML = `
           <div class="lab-shell fade-in">
@@ -1835,8 +2021,8 @@
 
             <div class="pse-structure-bar">
               <div class="pse-structure-head">
-                <span class="pse-structure-title">🗺️ Estructuras del lenguaje</span>
-                <span class="pse-panel-count">${done.size} / ${exercises.length} validadas</span>
+                <span class="pse-structure-title">🗺️ Estructuras PSeInt ↔ Python (${escapeHtml(this.activeLevel || 'Novato')})</span>
+                <span class="pse-panel-count">${done.size} / ${exercises.length} superadas</span>
               </div>
               <div class="pse-structure-track">
                 ${exercises.map((item, i) => `
@@ -1849,85 +2035,161 @@
               <div class="pse-structure-progress"><span style="width:${(done.size / exercises.length) * 100}%;"></span></div>
             </div>
 
-            <div class="pse-flow" aria-label="Diagrama de flujo de la estructura">
-              ${renderFlow(ex.flow)}
+            <div class="pse-objective">
+              <span class="pse-structure-pill">${ex.icon} ${escapeHtml(ex.title)}</span>
+              <p><strong>Objetivo:</strong> ${escapeHtml(ex.goal)}</p>
+              <button type="button" class="btn btn-cream btn-sm" id="btn-pse-toggle-flow" style="margin-left:auto;">
+                ${showFlowDiagram ? '▲ Ocultar diagrama' : '📐 Ver diagrama de flujo'}
+              </button>
             </div>
 
-            <div class="pse-objective">
-              <span class="pse-structure-pill">${ex.icon} ${escapeHtml(ex.structure)}</span>
-              <p><strong>Objetivo:</strong> ${escapeHtml(ex.goal)}</p>
-            </div>
+            ${showFlowDiagram ? `
+              <div class="pse-flow" aria-label="Diagrama de flujo de la estructura">
+                ${renderFlow(ex.flow)}
+              </div>
+            ` : ''}
 
             <div class="pse-code-grid">
               <div class="pse-code-panel">
-                <div class="pse-code-head"><span>🧾 PSeInt</span><small>pseudocódigo de referencia</small></div>
-                <pre class="pse-code">${renderCode(ex.pseint.split('\n'), 'pseint', null)}</pre>
+                <div class="pse-code-head">
+                  <span>🧾 PSeInt (Pseudocódigo)</span>
+                  <small>${activePseLine > 0 ? `▶ Línea activa ${activePseLine}` : 'referencia equivalente'}</small>
+                </div>
+                <pre class="pse-code">${renderCode(ex.pseint.split('\n'), 'pseint', null, activePseLine)}</pre>
               </div>
               <div class="pse-code-panel">
-                <div class="pse-code-head"><span>🐍 Python</span><small>completa el hueco ___</small></div>
-                <pre class="pse-code">${renderCode(pyLines, 'python', ex.template)}</pre>
+                <div class="pse-code-head">
+                  <span>🐍 Python 3</span>
+                  <small>${activePyLine > 0 ? `▶ Ejecutando línea ${activePyLine}` : 'completa el hueco ___'}</small>
+                </div>
+                <pre class="pse-code">${renderCode(pyLines, 'python', ex.template, activePyLine)}</pre>
               </div>
             </div>
 
-            <div class="grid-2" style="align-items:start;">
+            <div class="grid-2" style="align-items:start; gap:14px;">
               <div>
                 <div class="pse-blocks">
-                  <div class="pse-blocks-title">🧱 Banco de bloques · elige el que completa el hueco</div>
-                  <div class="pse-block-row">
-                    ${ex.blocks.map((b) => `
-                      <button type="button" class="pse-block-btn ${chosenOp === b.code ? 'active' : ''}" data-code-block="${escapeHtml(b.code)}">
-                        <code>${escapeHtml(b.code)}</code>
-                        <small>${escapeHtml(b.desc)}</small>
-                      </button>
-                    `).join('')}
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                    <span class="pse-blocks-title" style="margin:0;">${inputMode === 'free' ? '⌨️ Completa la expresión en Python' : '🧱 Elige el bloque para el hueco ___'}</span>
+                    <div class="pse-mode-switch" role="group" aria-label="Modo de entrada">
+                      <button type="button" class="pse-mode-btn ${inputMode === 'blocks' ? 'active' : ''}" data-pse-mode="blocks">🧱 Bloques</button>
+                      <button type="button" class="pse-mode-btn ${inputMode === 'free' ? 'active' : ''}" data-pse-mode="free">⌨️ Escritura libre</button>
+                    </div>
                   </div>
-                  <button type="button" class="btn btn-encarta-green" id="btn-code-run" ${hasChoice ? '' : 'disabled'}>▶ Ejecutar y validar ${ex.cases.length} casos</button>
+
+                  ${inputMode === 'free' ? `
+                    <div class="pse-free-box">
+                      <label for="pse-free-input" style="font-size:12px; font-weight:800; display:block; margin-bottom:5px;">Escribe el operador o expresión que reemplaza a <code>___</code>:</label>
+                      <div style="display:flex; gap:8px; align-items:center;">
+                        <input
+                          type="text"
+                          id="pse-free-input"
+                          class="pse-free-input"
+                          value="${escapeHtml(chosenOp)}"
+                          placeholder="Ej: ${escapeHtml(ex.blocks[0]?.code || '==')}"
+                          autocomplete="off"
+                          spellcheck="false"
+                        >
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-pse-clear-op" title="Limpiar hueco">↺</button>
+                      </div>
+                      <small style="display:block; margin-top:5px; font-size:11px; color:var(--text-muted);">Sugerencia de sintaxis Python: operadores como <code>/</code>, <code>&lt;=</code>, <code>==</code>, <code>+</code>, <code>- 10</code>, <code>+ 1</code>, <code>*</code>.</small>
+                    </div>
+                  ` : `
+                    <div class="pse-block-row">
+                      ${ex.blocks.map((b) => `
+                        <button type="button" class="pse-block-btn ${chosenOp === b.code ? 'active' : ''}" data-code-block="${escapeHtml(b.code)}">
+                          <code>${escapeHtml(b.code)}</code>
+                          <small>${escapeHtml(b.desc)}</small>
+                        </button>
+                      `).join('')}
+                    </div>
+                  `}
+
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                    <button type="button" class="btn btn-encarta-green" id="btn-code-run" ${hasChoice ? '' : 'disabled'}>▶ Validar ${ex.cases.length} casos</button>
+                    <button type="button" class="btn btn-cream" id="btn-code-step-debug" ${hasChoice ? '' : 'disabled'} title="Ejecutar línea por línea resaltando variables">👣 Depurar paso a paso</button>
+                  </div>
                   <div class="pse-tip"><strong>💡 ${escapeHtml(ex.structure)}:</strong> ${escapeHtml(ex.tip)}</div>
                 </div>
               </div>
 
-              <div>
-                <div class="pse-cases">
-                  <div class="pse-panel-title">
-                    <span>🧪 Casos de prueba</span>
-                    <span class="pse-panel-count">${caseResults ? `${caseResults.filter((c) => c.pass).length} / ${caseResults.length} ✓` : `${ex.cases.length} casos`}</span>
-                  </div>
-                  <div class="pse-case-grid">
-                    ${ex.cases.map((c, i) => {
-                      const r = caseResults ? caseResults[i] : null;
-                      return `
-                        <button type="button" class="pse-case ${i === activeCase ? 'active' : ''} ${r ? (r.pass ? 'pass' : 'fail') : ''}" data-pse-case="${i}">
-                          <div class="pse-case-label">${r ? (r.pass ? '✓' : '✕') : '◇'} Caso ${i + 1}</div>
-                          <div class="pse-case-io">Entrada: <code>${escapeHtml(inputLabel(c.input))}</code></div>
-                          <div class="pse-case-io">Espera: <code>${escapeHtml(c.expected)}</code></div>
-                          ${r ? `<div class="pse-case-io">Obtiene: <code>${escapeHtml(r.actual)}</code></div>` : ''}
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
+              <div class="pse-inspector-card">
+                <div class="pse-tabs-bar" role="tablist" aria-label="Panel de validación y depuración">
+                  <button type="button" role="tab" aria-selected="${rightTab === 'cases'}" class="pse-tab-btn ${rightTab === 'cases' ? 'active' : ''}" data-pse-tab="cases">
+                    🧪 Casos <span class="pse-tab-badge">${caseResults ? `${passCount}/${caseResults.length}` : ex.cases.length}</span>
+                  </button>
+                  <button type="button" role="tab" aria-selected="${rightTab === 'console'}" class="pse-tab-btn ${rightTab === 'console' ? 'active' : ''}" data-pse-tab="console">
+                    💻 Consola ${caseResults ? `<span class="pse-tab-badge">${passCount === caseResults.length ? '✓' : '!'}</span>` : ''}
+                  </button>
+                  <button type="button" role="tab" aria-selected="${rightTab === 'trace'}" class="pse-tab-btn ${rightTab === 'trace' ? 'active' : ''}" data-pse-tab="trace">
+                    🧭 Traza <span class="pse-tab-badge">${activeTrace.length ? `${clampedStep + 1}/${activeTrace.length}` : '0'}</span>
+                  </button>
                 </div>
 
-                <div class="pse-console" aria-live="polite">
-                  ${caseResults
-                    ? caseResults.map((c) => `<div class="pse-console-line ${c.pass ? 'ok' : 'bad'}">${c.pass ? '✓' : '✕'} ${escapeHtml(c.label)} → ${escapeHtml(c.actual)}${c.pass ? '' : ` · esperado ${escapeHtml(c.expected)}`}</div>`).join('')
-                    : '<div class="pse-console-line">> Elige un bloque y pulsa Ejecutar para ver la salida de los casos.</div>'}
-                </div>
+                <div class="pse-tab-body">
+                  ${rightTab === 'cases' ? `
+                    <div class="pse-case-grid">
+                      ${ex.cases.map((c, i) => {
+                        const r = caseResults ? caseResults[i] : null;
+                        return `
+                          <button type="button" class="pse-case ${i === activeCase ? 'active' : ''} ${r ? (r.pass ? 'pass' : 'fail') : ''}" data-pse-case="${i}">
+                            <div class="pse-case-label">${r ? (r.pass ? '✓ PASÓ' : '✕ FALLÓ') : '◇ PENDIENTE'} · Caso ${i + 1}</div>
+                            <div class="pse-case-io">Entrada: <code>${escapeHtml(inputLabel(c.input))}</code></div>
+                            <div class="pse-case-io">Espera: <code>${escapeHtml(c.expected)}</code></div>
+                            ${r ? `<div class="pse-case-io">Salida: <code>${escapeHtml(r.actual)}</code></div>` : ''}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
 
-                <div class="pse-trace">
-                  <div class="pse-panel-title">
-                    <span>🧭 Traza de variables</span>
-                    <span class="pse-panel-count">${activeResult ? `Caso ${activeCase + 1}` : 'sin ejecutar'}</span>
-                  </div>
-                  <div class="pse-trace-track">
-                    ${activeResult
-                      ? activeResult.trace.map((t) => `
-                          <div class="pse-trace-step">
-                            <div class="pse-trace-line">Línea ${t.line}</div>
-                            <div class="pse-trace-vars">${Object.entries(t.vars).map(([k, v]) => `${escapeHtml(k)} = ${escapeHtml(String(v))}`).join('<br>')}</div>
+                  ${rightTab === 'console' ? `
+                    <div class="pse-console" aria-live="polite" style="margin-bottom:0;">
+                      ${caseResults
+                        ? caseResults.map((c) => `<div class="pse-console-line ${c.pass ? 'ok' : 'bad'}">${c.pass ? '✓' : '✕'} [${escapeHtml(c.label)}] → ${escapeHtml(c.actual)}${c.pass ? '' : ` (esperado: ${escapeHtml(c.expected)})`}</div>`).join('')
+                        : '<div class="pse-console-line">> Completa el hueco y pulsa "▶ Validar casos" o "👣 Depurar paso a paso".</div>'}
+                    </div>
+                  ` : ''}
+
+                  ${rightTab === 'trace' ? `
+                    ${activeResult && activeTrace.length ? `
+                      <div class="pse-debug-toolbar">
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                          <label style="font-size:11.5px; font-weight:800;">Caso:</label>
+                          <select id="pse-trace-case-sel" class="form-input" style="padding:3px 8px; font-size:12px; width:auto;">
+                            ${ex.cases.map((c, idx) => `<option value="${idx}" ${idx === activeCase ? 'selected' : ''}>Caso ${idx + 1}: ${escapeHtml(c.label)}</option>`).join('')}
+                          </select>
+                        </div>
+                        <div class="pse-step-controls">
+                          <button type="button" class="btn btn-cream btn-sm" id="btn-trace-first" title="Primer paso" ${clampedStep <= 0 ? 'disabled' : ''}>⏮</button>
+                          <button type="button" class="btn btn-cream btn-sm" id="btn-trace-prev" title="Paso anterior" ${clampedStep <= 0 ? 'disabled' : ''}>◀</button>
+                          <span class="pse-step-indicator">Paso ${clampedStep + 1} / ${activeTrace.length}</span>
+                          <button type="button" class="btn btn-cream btn-sm" id="btn-trace-next" title="Paso siguiente" ${clampedStep >= activeTrace.length - 1 ? 'disabled' : ''}>▶</button>
+                          <button type="button" class="btn btn-encarta-green btn-sm" id="btn-trace-play" title="Reproducir pasos automáticamente">${stepTimer ? '⏸' : '⏯ Auto'}</button>
+                        </div>
+                      </div>
+                      ${currentStepObj ? `
+                        <div class="pse-active-vars-box">
+                          <div style="font-size:11.5px; font-weight:900; color:#136B69; margin-bottom:6px;">
+                            📍 Python Línea ${currentStepObj.line}${activePseLine > 0 ? ` ↔ PSeInt Línea ${activePseLine}` : ''} · Estado en memoria:
                           </div>
-                        `).join('')
-                      : '<p style="font-size:12.5px; margin:0; color:var(--text-muted);">La traza aparecerá aquí al ejecutar el código.</p>'}
-                  </div>
+                          <div class="pse-vars-chips">
+                            ${Object.entries(currentStepObj.vars).map(([k, v]) => `
+                              <span class="pse-var-chip"><code>${escapeHtml(k)}</code> = <strong>${escapeHtml(String(v))}</strong></span>
+                            `).join('')}
+                          </div>
+                        </div>
+                      ` : ''}
+                      <div class="pse-trace-track">
+                        ${activeTrace.map((t, sIdx) => `
+                          <button type="button" class="pse-trace-step ${sIdx === clampedStep ? 'active' : ''}" data-pse-step="${sIdx}">
+                            <div class="pse-trace-line">Paso ${sIdx + 1} · L${t.line}</div>
+                            <div class="pse-trace-vars">${Object.entries(t.vars).map(([k, v]) => `${escapeHtml(k)} = ${escapeHtml(String(v))}`).join('<br>')}</div>
+                          </button>
+                        `).join('')}
+                      </div>
+                    ` : '<p style="font-size:12.5px; margin:6px 0; color:var(--text-muted);">Pulsa <strong>👣 Depurar paso a paso</strong> para recorrer cada línea y ver cómo cambian las variables en memoria.</p>'}
+                  ` : ''}
                 </div>
               </div>
             </div>
@@ -1936,57 +2198,155 @@
           </div>
         `;
 
-        this._bindHeaderBackAndHelp(container, 'Secuencial: una instrucción tras otra. Si/Sino: bifurcación. Segun: opciones exactas. Para: repetición con contador. Mientras: repite mientras la condición sea verdadera. Repetir: ejecuta al menos una vez. Funcion: bloque reutilizable que devuelve un valor. Revisa siempre los casos límite (0, negativos y el primer/último valor).');
+        this._bindHeaderBackAndHelp(container, 'Secuencial: una instrucción tras otra. Si/Sino: bifurcación. Segun: opciones exactas. Para: repetición con contador. Mientras: repite mientras la condición sea verdadera. Repetir: ejecuta al menos una vez. Funcion: bloque reutilizable que devuelve un valor. Usa "👣 Depurar paso a paso" o el modo "⌨️ Escritura libre" para practicar.');
+
+        container.querySelector('#btn-pse-toggle-flow')?.addEventListener('click', () => {
+          showFlowDiagram = !showFlowDiagram;
+          draw();
+        });
+
+        container.querySelectorAll('[data-pse-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            stopStepTimer();
+            inputMode = btn.getAttribute('data-pse-mode') || 'blocks';
+            draw();
+            if (inputMode === 'free') container.querySelector('#pse-free-input')?.focus();
+          });
+        });
+
+        const freeInput = container.querySelector('#pse-free-input');
+        if (freeInput) {
+          freeInput.addEventListener('input', (e) => {
+            chosenOp = e.target.value;
+            const hasVal = Boolean(chosenOp.trim());
+            const rBtn = container.querySelector('#btn-code-run');
+            const sBtn = container.querySelector('#btn-code-step-debug');
+            if (rBtn) rBtn.disabled = !hasVal;
+            if (sBtn) sBtn.disabled = !hasVal;
+            const pyPre = container.querySelectorAll('.pse-code')[1];
+            if (pyPre) {
+              const disp = normalizeOpForExec(chosenOp, ex.id) || chosenOp;
+              const updatedPy = ex.template.map((ln) => ln.replace(/___/g, hasVal ? disp : '___'));
+              pyPre.innerHTML = renderCode(updatedPy, 'python', ex.template, -1);
+            }
+          });
+          freeInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && chosenOp.trim()) {
+              e.preventDefault();
+              executeCurrentOp('cases', false);
+            }
+          });
+        }
+
+        container.querySelector('#btn-pse-clear-op')?.addEventListener('click', () => {
+          stopStepTimer();
+          chosenOp = '';
+          lastResults = null;
+          traceStepIdx = -1;
+          draw();
+          container.querySelector('#pse-free-input')?.focus();
+        });
 
         container.querySelectorAll('[data-code-ex]').forEach((btn) => {
           btn.addEventListener('click', () => {
+            stopStepTimer();
             exIdx = parseInt(btn.getAttribute('data-code-ex'), 10);
             chosenOp = '';
             lastResults = null;
             activeCase = 0;
+            traceStepIdx = -1;
             draw();
           });
         });
 
         container.querySelectorAll('[data-code-block]').forEach((btn) => {
           btn.addEventListener('click', () => {
+            stopStepTimer();
             chosenOp = btn.getAttribute('data-code-block') || '';
             lastResults = null;
             activeCase = 0;
+            traceStepIdx = -1;
+            draw();
+          });
+        });
+
+        container.querySelectorAll('[data-pse-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            stopStepTimer();
+            rightTab = btn.getAttribute('data-pse-tab') || 'cases';
             draw();
           });
         });
 
         container.querySelectorAll('[data-pse-case]').forEach((btn) => {
           btn.addEventListener('click', () => {
+            stopStepTimer();
             activeCase = parseInt(btn.getAttribute('data-pse-case'), 10);
+            const tr = lastResults?.cases?.[activeCase]?.trace || [];
+            traceStepIdx = tr.length ? 0 : -1;
+            if (lastResults) rightTab = 'trace';
             draw();
           });
         });
 
-        const runBtn = container.querySelector('#btn-code-run');
-        if (runBtn) {
-          runBtn.addEventListener('click', () => {
-            if (!chosenOp) {
-              alert('Elige primero un bloque del banco para completar el código.');
-              return;
-            }
-            const caseOut = ex.cases.map((c) => {
-              const r = ex.runFn(chosenOp, c.input);
-              return { label: c.label, expected: c.expected, actual: r.out, pass: r.out === c.expected, trace: r.trace };
-            });
-            lastResults = { cases: caseOut };
-            activeCase = 0;
-            const allPass = caseOut.every((c) => c.pass);
-            if (allPass) {
-              done.add(ex.id);
-              recordLabCompletion(meta.id, meta.title, 100, 100, meta.xp, this.linkedModuleId);
-            } else {
-              window.TIQuest.audio?.playEffect('wrong');
-            }
+        container.querySelector('#pse-trace-case-sel')?.addEventListener('change', (e) => {
+          stopStepTimer();
+          activeCase = parseInt(e.target.value, 10) || 0;
+          traceStepIdx = 0;
+          draw();
+        });
+
+        container.querySelectorAll('[data-pse-step]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            stopStepTimer();
+            traceStepIdx = parseInt(btn.getAttribute('data-pse-step'), 10) || 0;
             draw();
           });
-        }
+        });
+
+        container.querySelector('#btn-trace-first')?.addEventListener('click', () => {
+          stopStepTimer();
+          traceStepIdx = 0;
+          draw();
+        });
+        container.querySelector('#btn-trace-prev')?.addEventListener('click', () => {
+          stopStepTimer();
+          traceStepIdx = Math.max(0, clampedStep - 1);
+          draw();
+        });
+        container.querySelector('#btn-trace-next')?.addEventListener('click', () => {
+          stopStepTimer();
+          traceStepIdx = Math.min(activeTrace.length - 1, clampedStep + 1);
+          draw();
+        });
+        container.querySelector('#btn-trace-play')?.addEventListener('click', () => {
+          if (stepTimer) {
+            stopStepTimer();
+            draw();
+            return;
+          }
+          if (!activeTrace.length) return;
+          if (clampedStep >= activeTrace.length - 1) traceStepIdx = 0;
+          draw();
+          stepTimer = setInterval(() => {
+            if (!document.body.contains(container)) {
+              stopStepTimer();
+              return;
+            }
+            const tr = lastResults?.cases?.[activeCase]?.trace || [];
+            if (traceStepIdx + 1 < tr.length) {
+              traceStepIdx++;
+              window.TIQuest.audio?.playEffect?.('click');
+              draw();
+            } else {
+              stopStepTimer();
+              draw();
+            }
+          }, 700);
+        });
+
+        container.querySelector('#btn-code-run')?.addEventListener('click', () => executeCurrentOp('cases', false));
+        container.querySelector('#btn-code-step-debug')?.addEventListener('click', () => executeCurrentOp('trace', true));
       };
 
       draw();

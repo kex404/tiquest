@@ -41,7 +41,7 @@
     { title: 'Sonidos del Pasado y Presente', section: 'section-minigame', game: 'game-10', keywords: 'sonidos modem dialup disquete bios post' },
     { title: 'Zona de Juego / Arcade', section: 'section-arcade', keywords: 'arcade minijuegos retos niveles' },
     { title: 'Quizzes y Misiones', section: 'section-quests-hub', keywords: 'quests misiones quizzes certificacion' },
-    { title: 'Exploración RA 3D (Placa base, Router, Servidor)', section: 'section-ar', keywords: 'realidad aumentada 3d model-viewer placa router servidor' },
+    { title: 'Exploración RA 3D (Placa base, CPU, RAM, GPU, SSD NVMe, PSU, Gabinete, Router, Servidor)', section: 'section-ar', keywords: 'realidad aumentada 3d model-viewer placa router servidor cpu procesador ram ddr5 gpu grafica ssd nvme fuente psu gabinete case' },
     { title: 'Campus FIE 3D y Centro de Datos (RV 1ª/3ª Persona)', section: 'section-vr', keywords: 'campus fie facultad informatica electronica roblox aulas 3d primera tercera persona realidad virtual centro datos' },
     { title: 'Museo HD, Hardware, Reliquias y Sala de Sonidos', section: 'section-gallery', keywords: 'windows 95 xp ubuntu macos android sonidos museo hardware hd enigma pascalina abaco fibra switch tarjetas perforadas' },
     { title: 'Cápsulas de Video Educativas', section: 'section-capsules', keywords: 'video capsulas microlearning subtitulos' },
@@ -2611,13 +2611,47 @@
     }, 820);
   }
 
+  function parseHashNavigation() {
+    try {
+      const rawHash = String(window.location.hash || '').replace(/^#/, '').trim();
+      if (!rawHash) return false;
+      const parts = rawHash.split('&');
+      const sectionCandidate = parts[0];
+      const params = {};
+      for (let i = 1; i < parts.length; i++) {
+        const [k, v] = parts[i].split('=');
+        if (k) params[decodeURIComponent(k)] = decodeURIComponent(v || '');
+      }
+      if (sectionCandidate && document.getElementById(sectionCandidate)) {
+        if (sectionCandidate === 'section-ar' && params.model && window.TIQuest.ar) {
+          if (window.TIQuest.nav.initialized['section-ar']) {
+            window.TIQuest.nav.navigateTo('section-ar');
+            window.TIQuest.ar.selectModel?.(params.model);
+          } else {
+            window.TIQuest.ar.pendingModelKey = params.model;
+            window.TIQuest.nav.navigateTo('section-ar');
+          }
+          return true;
+        }
+        window.TIQuest.nav.navigateTo(sectionCandidate);
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     window.TIQuest.settings?.applyAll?.();
     launchThemeLandingCurtains();
     window.TIQuest.gamification?.updateHeaderUI();
     setupSearch();
     setupEventListeners();
-    window.TIQuest.nav.navigateTo('section-home');
+    if (!parseHashNavigation()) {
+      window.TIQuest.nav.navigateTo('section-home');
+    }
+    window.addEventListener('hashchange', () => {
+      parseHashNavigation();
+    });
     try {
       const params = new URLSearchParams(window.location.search);
       const inv = (params.get('invite') || '').trim();

@@ -1688,6 +1688,13 @@
         }
         safeAwardBadge(this.currentQuest.badgeId);
         safeMarkQuestCompleted(this.currentQuest.id);
+        if (window.TIQuest._pendingModulePractice && window.TIQuest.gamification?.markModulePracticePassed) {
+          window.TIQuest.gamification.markModulePracticePassed(
+            window.TIQuest._pendingModulePractice,
+            Math.round((correctCount / totalPhases) * 100)
+          );
+          window.TIQuest._pendingModulePractice = null;
+        }
 
         container.innerHTML = `
           <div class="quest-result-container">

@@ -44,12 +44,13 @@
     'campus', 'fie', 'rv', 'vr', 'ra', 'ar', 'museo', 'sonido', 'soundboard', 'avatar', 'marco', 'perfil', 'clave', 'recuperacion',
     'ranking', 'clasificacion', 'configuracion', 'configuración', 'ajuste', 'voz', 'tts', 'narracion', 'narración',
     'api', 'gemini', 'openai', 'groq', 'openrouter', 'ollama', 'modelo', 'key', 'llave', 'token', 'ada', 'guia', 'guía',
-    'historia', 'eniac', 'transistor', 'arpanet', 'internet', 'computacion', 'computación', 'informatica', 'informática',
-    'hardware', 'cpu', 'procesador', 'ram', 'rom', 'ssd', 'hdd', 'nvme', 'gpu', 'tarjeta', 'placa', 'motherboard', 'fuente', 'psu', 'bios', 'uefi', 'post', 'socket', 'pcie',
-    'sistema operativo', 'windows', 'linux', 'ubuntu', 'mint', 'arch', 'kali', 'macos', 'android', 'ios', 'kernel', 'driver', 'proceso', 'hilo', 'permiso', 'sudo', 'terminal', 'comando',
-    'red', 'redes', 'ip', 'ipv4', 'subred', 'mascara', 'gateway', 'dns', 'dhcp', 'tcp', 'udp', 'http', 'https', 'icmp', 'ping', 'router', 'switch', 'mac', 'osi', 'paquete', 'wifi', 'wi-fi',
-    'programacion', 'programación', 'pseint', 'python', 'codigo', 'código', 'algoritmo', 'variable', 'condicional', 'si ', 'elif', 'else', 'bucle', 'ciclo', 'para', 'mientras', 'repetir', 'for', 'while', 'funcion', 'función', 'bug', 'depurar', 'diagrama',
-    'ciberseguridad', 'seguridad', 'phishing', 'contraseña', 'entropia', 'entropía', 'mfa', '2fa', 'firewall', 'ransomware', 'malware', 'troyano', 'vpn', 'cifrado', 'criptografia', 'cia', 'zero trust', 'vishing', 'baiting'
+    'historia', 'eniac', 'transistor', 'arpanet', 'internet', 'computacion', 'computación', 'informatica', 'informática', 'abaco', 'babbage', 'lovelace', 'turing', 'von neumann',
+    'hardware', 'cpu', 'procesador', 'ram', 'rom', 'ssd', 'hdd', 'nvme', 'm.2', 'sata', 'gpu', 'tarjeta', 'placa', 'motherboard', 'fuente', 'psu', 'bios', 'uefi', 'post', 'socket', 'pcie', 'gabinete', 'case', 'cooler', 'disipador', 'ddr4', 'ddr5', 'vrm', 'cmos',
+    'sistema operativo', 'windows', 'linux', 'ubuntu', 'mint', 'arch', 'kali', 'debian', 'fedora', 'macos', 'android', 'ios', 'kernel', 'driver', 'proceso', 'hilo', 'permiso', 'sudo', 'terminal', 'comando', 'ntfs', 'ext4',
+    'red', 'redes', 'ip', 'ipv4', 'ipv6', 'subred', 'mascara', 'gateway', 'dns', 'dhcp', 'tcp', 'udp', 'http', 'https', 'icmp', 'ping', 'tracert', 'traceroute', 'router', 'switch', 'mac', 'osi', 'paquete', 'wifi', 'wi-fi', 'vlan', 'nat', 'acl', 'puerto', 'ssh', 'telnet',
+    'programacion', 'programación', 'pseint', 'python', 'codigo', 'código', 'algoritmo', 'variable', 'condicional', 'si ', 'elif', 'else', 'bucle', 'ciclo', 'para', 'mientras', 'repetir', 'for', 'while', 'funcion', 'función', 'bug', 'depurar', 'diagrama', 'traza', 'consola', 'print', 'input',
+    'ciberseguridad', 'seguridad', 'phishing', 'contraseña', 'entropia', 'entropía', 'mfa', '2fa', 'firewall', 'ransomware', 'malware', 'troyano', 'vpn', 'cifrado', 'criptografia', 'cia', 'zero trust', 'vishing', 'baiting', 'nist', 'hash',
+    'computadora', 'ordenador', 'pc', 'laptop', 'celular', 'movil', 'servidor', 'bit', 'byte', 'binario', 'datos', 'memoria', 'disco', 'pantalla', 'dino', 'nave', 'rana', 'froggy', 'xp', 'medalla', 'insignia'
   ];
 
   const GREETING_PATTERN = /^(hola|buen[oa]s(\s+(dias|días|tardes|noches))?|saludos|hey|que\s+tal|qué\s+tal|quien\s+eres|quién\s+eres|que\s+puedes\s+hacer|qué\s+puedes\s+hacer|gracias|muchas\s+gracias)[\s!?.]*$/i;
@@ -148,12 +149,22 @@
 
     syncStatusBadge() {
       const el = document.getElementById('ai-status-text');
-      if (!el) return;
-      if (this.hasApiConfigured()) {
-        const provLabel = { gemini: 'Gemini', openai: 'OpenAI', groq: 'Groq', openrouter: 'OpenRouter', custom: 'API Local/Custom' }[this.apiConfig.provider] || 'API';
-        el.textContent = `Conectada vía API (${provLabel} · ${this.apiConfig.model})`;
-      } else {
-        el.textContent = 'Modo Curricular TI Quest (API configurable en ⚙️)';
+      const banner = document.getElementById('ai-api-connect-banner');
+      const cfgBtn = document.getElementById('btn-ai-api-cfg');
+      const active = this.hasApiConfigured();
+      if (el) {
+        if (active) {
+          const provLabel = { gemini: 'Gemini', openai: 'OpenAI', groq: 'Groq', openrouter: 'OpenRouter', custom: 'API Local/Custom' }[this.apiConfig.provider] || 'API';
+          el.textContent = `🟢 Conectada vía ${provLabel} (${this.apiConfig.model})`;
+        } else {
+          el.textContent = 'Modo Curricular Local (conecta Gemini en 🔑)';
+        }
+      }
+      if (banner) {
+        banner.style.display = active ? 'none' : 'flex';
+      }
+      if (cfgBtn) {
+        cfgBtn.textContent = active ? '🟢 API Lista' : '🔑 API Gemini';
       }
     }
 
@@ -202,6 +213,14 @@
       if (openCfgBtn && !openCfgBtn._bound) {
         openCfgBtn._bound = true;
         openCfgBtn.addEventListener('click', () => {
+          window.TIQuest?.settings?.openModal?.('ai');
+        });
+      }
+
+      const bannerCfgBtn = document.getElementById('btn-ai-connect-banner');
+      if (bannerCfgBtn && !bannerCfgBtn._bound) {
+        bannerCfgBtn._bound = true;
+        bannerCfgBtn.addEventListener('click', () => {
           window.TIQuest?.settings?.openModal?.('ai');
         });
       }
@@ -290,11 +309,11 @@
         };
       }
 
-      if (!hasDomainHit && normalized.split(/\s+/).length >= 3) {
+      if (!hasDomainHit && !this.hasApiConfigured() && normalized.split(/\s+/).length >= 6) {
         return {
           allowed: false,
           reason: 'offtopic',
-          reply: '🧭 **Consulta fuera de ámbito:** Estoy enfocada únicamente en ayudarte con **TI Quest** (sus 6 áreas de tecnología, talleres 3D, Campus FIE, quizzes, cápsulas, audio y API). Formula tu pregunta sobre alguno de esos temas o sobre cómo usar la página.'
+          reply: '🧭 **Consulta fuera de ámbito:** Estoy enfocada únicamente en ayudarte con **TI Quest** (sus 6 áreas de tecnología, talleres 3D, Campus FIE, quizzes, cápsulas, audio y API). Formula tu pregunta sobre alguno de esos temas o conecta tu **Gemini API** en **🔑 API Gemini**.'
         };
       }
 
@@ -307,6 +326,23 @@
       const level = window.TIQuest?.curriculum?.activeLevel || 'Novato';
       const lab = window.TIQuest?.labs?.activeLabId || 'ninguno';
       return `Sección visible actual: ${sec} | Área curricular activa: ${topic} (${level}) | Taller activo: ${lab}.`;
+    }
+
+    _mapHttpApiError(providerLabel, status, usedModel, detailMsg = '') {
+      const cleanDetail = detailMsg ? ` (${detailMsg.slice(0, 110)})` : '';
+      if (status === 400 || status === 401 || status === 403) {
+        return `${providerLabel}: API Key inválida, mal copiada o restringida (HTTP ${status}). Verifica en Google AI Studio que tu clave empiece con "AIza..." sin espacios${cleanDetail}.`;
+      }
+      if (status === 404) {
+        return `${providerLabel}: el modelo "${usedModel}" no existe o no está disponible (HTTP 404). Selecciona "gemini-2.5-flash" o "gemini-2.0-flash" en Configuración.`;
+      }
+      if (status === 429) {
+        return `${providerLabel}: cuota gratuita por minuto alcanzada (HTTP 429). Espera ~60 segundos o cambia temporalmente a "gemini-2.0-flash".`;
+      }
+      if (status >= 500) {
+        return `${providerLabel}: servidor temporalmente saturado (HTTP ${status}). Intenta de nuevo en unos segundos.`;
+      }
+      return `${providerLabel} HTTP ${status}${cleanDetail}`;
     }
 
     async _askConfiguredApi(userQuestion) {
@@ -332,10 +368,17 @@
             generationConfig: { temperature: 0.45, maxOutputTokens: 450 }
           })
         });
-        if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+        if (!res.ok) {
+          let errDetail = '';
+          try {
+            const errJson = await res.json();
+            errDetail = errJson?.error?.message || '';
+          } catch (_) {}
+          throw new Error(this._mapHttpApiError('Gemini API', res.status, usedModel, errDetail));
+        }
         const data = await res.json();
         const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('\n').trim();
-        if (!text) throw new Error('Respuesta vacía de Gemini');
+        if (!text) throw new Error('Gemini devolvió una respuesta vacía (revisa si el filtro bloqueó la consulta).');
         return text;
       }
 
@@ -346,7 +389,8 @@
         custom: endpoint
       };
       const targetUrl = urlMap[provider] || urlMap.openai;
-      if (!targetUrl) throw new Error('Falta URL del endpoint API');
+      if (!targetUrl) throw new Error('Falta URL del endpoint API personalizado.');
+      const usedModel = model || this.getDefaultModel(provider);
 
       const messages = [
         { role: 'system', content: systemFull },
@@ -361,16 +405,23 @@
         method: 'POST',
         headers,
         body: JSON.stringify({
-          model: model || this.getDefaultModel(provider),
+          model: usedModel,
           messages,
           temperature: 0.45,
           max_tokens: 450
         })
       });
-      if (!res.ok) throw new Error(`API HTTP ${res.status}`);
+      if (!res.ok) {
+        let errDetail = '';
+        try {
+          const errJson = await res.json();
+          errDetail = errJson?.error?.message || '';
+        } catch (_) {}
+        throw new Error(this._mapHttpApiError(`API (${provider})`, res.status, usedModel, errDetail));
+      }
       const data = await res.json();
       const text = data?.choices?.[0]?.message?.content?.trim();
-      if (!text) throw new Error('Respuesta vacía de la API');
+      if (!text) throw new Error('Respuesta vacía de la API configurada.');
       return text;
     }
 
@@ -413,6 +464,7 @@
       }
       this.messagesContainer.appendChild(div);
       this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+      return div;
     }
 
     _answerCuratedQuestion(raw) {

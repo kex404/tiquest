@@ -293,8 +293,240 @@
     for(let i=0;i<3;i++)ethernet(96+i*25,38,-250,m.alloy);
     for(let j=0;j<12;j++)box(-160+j*16,67,-251,9,4,2,m.graphite);
   }
-  const builders={model1:motherboard,model2:router,model3:server};
+
+  function cpuChip({m,box,disk,shell,panel,surface}) {
+    // Sustrato PCB multicapa de procesador LGA (76 x 76 mm escala de inspección)
+    shell(0,2,0,76,3.6,76,3,m.pcb);
+    // Matriz inferior de contactos dorados LGA + capacitores centrales MLCC
+    for(let gx=-28;gx<=28;gx+=7)for(let gz=-28;gz<=28;gz+=7){
+      if(Math.abs(gx)<=9&&Math.abs(gz)<=9){
+        box(gx,1.6,gz,3.2,.8,2.0,m.amber);
+      } else {
+        box(gx,1.7,gz,4.2,.5,4.2,m.gold);
+      }
+    }
+    // Triángulo/marca dorada de alineación Pin 1 en esquina frontal izquierda
+    box(-31.5,5.75,31.5,6.2,.45,6.2,m.gold,Math.PI/4);
+    // Capacitores SMD perimetrales sobre el sustrato
+    for(let i=-18;i<=18;i+=9){
+      for(const s of [-1,1]){
+        box(s*31,6.0,i,2.4,1.1,4.0,m.copper);
+        box(i,6.0,s*31,4.0,1.1,2.4,m.dark);
+      }
+    }
+    // Difusor térmico integrado (IHS) de cobre niquelado escalonado
+    shell(0,5.5,0,56,2.6,56,4,m.alloy);
+    box(-29.5,6.7,0,4.5,2.2,16,m.alloy);
+    box(29.5,6.7,0,4.5,2.2,16,m.alloy);
+    shell(0,8.1,0,48,3.5,48,4,m.steel);
+    const ihs=panel(42,42,'#c7d0d4',(c,t)=>{
+      c.strokeStyle='#8e9aa0';c.lineWidth=.6;c.strokeRect(-19,-19,38,38);
+      t('TIQUEST',-15,-6,6.5,'#263238');
+      t('CORE X9-16900K',-15,2,4.2,'#263238');
+      t('16C / 24T  •  5.6 GHz',-15,9,3.1,'#455a64');
+      t('LGA 1700  •  IHS',-15,15,2.8,'#546e7a');
+    });
+    surface(ihs,0,11.7,0,42,42);
+    disk(0,11.65,-15,1.1,.2,m.dark,16);
+  }
+
+  function ramDdr5({m,box,shell,panel,surface}) {
+    // Soportes acrílicos/caucho discretos en extremos para sostener el módulo vertical
+    for(const sx of [-56,56]){
+      shell(sx,0,0,14,4.5,22,3,m.rubber);
+      box(sx,6.5,-3.6,10,5,2.2,m.graphite);
+      box(sx,6.5,3.6,10,5,2.2,m.graphite);
+    }
+    // PCB DDR5 (133 mm ancho x 35 mm alto)
+    box(0,21.5,0,133,34,2.0,m.pcb);
+    // Peine de contactos dorados (2 bancos separados por muesca asimétrica DDR5 en x=-4.5)
+    for(let px=-62;px<=62;px+=2.6){
+      if(px>-8&&px<-1) continue;
+      for(const side of [-1,1]) box(px,6.2,side*1.1,1.5,4.8,.35,m.gold);
+    }
+    box(-4.5,4.9,0,4.4,3.2,2.6,m.rubber);
+    // Circuito PMIC central + componentes SMD de regulación de voltaje en módulo
+    box(0,17,1.7,7.2,7.2,1.6,m.dark);
+    for(const dx of [-5.2,5.2]) box(dx,17,1.6,2.2,4.6,1.3,m.copper);
+    // 8 chips DRAM DDR5 expuestos en la franja inferior para inspección didáctica
+    for(const cx of [-51,-38,-25,-13,13,25,38,51]){
+      for(const side of [-1,1]){
+        box(cx,17.5,side*1.65,9.6,11.5,1.3,m.dark);
+      }
+    }
+    // Disipador superior de aluminio anodizado + aletas y barra difusora superior
+    for(const side of [-1,1]){
+      box(0,32.5,side*2.3,135,13,1.5,m.graphite);
+      box(-32,33,side*3.1,46,7,.8,m.alloy);
+      box(36,33,side*3.1,36,7,.8,m.steel);
+    }
+    shell(0,38.5,0,134,5.2,6.4,2,m.ivory);
+    box(0,41.8,0,126,2.2,4.2,m.blue);
+    const topTag=panel(120,4,'#267394',(_,t)=>{t('TIQUEST  DDR5-6000  •  16 GB  •  ON-DIE ECC & PMIC',-56,1.2,3.1,'#ffffff');});
+    surface(topTag,0,43.8,0,120,4);
+  }
+
+  function gpuTripleFan({m,box,shell,tube,screw,fan,panel,surface}) {
+    // Backplate metálico inferior y PCB principal de la tarjeta gráfica (284 x 116 mm)
+    shell(0,3,0,278,2.8,114,4,m.alloy);
+    for(let i=0;i<9;i++) box(68+i*7,4.5,0,3.5,1.2,74,m.dark);
+    shell(0,7.2,0,274,2.4,110,3,m.pcb);
+    for(const x of [-120,-40,40,120]) for(const z of [-46,46]) screw(x,5.8,z,1.9);
+    // Peine PCIe 5.0 x16 dorado en borde frontal (+z) + pestaña de retención
+    box(-46,8.4,58,92,2.2,10,m.pcb);
+    box(6,8.4,59,10,2.2,10,m.pcb);
+    for(let px=-88;px<=-4;px+=2.4){
+      for(const sy of [7.1,9.7]) box(px,sy,60,1.4,.35,5.6,m.gold);
+    }
+    // Conector de alimentación 12VHPWR de 16 pines en borde trasero (-z)
+    box(92,15,-54,24,10,11,m.dark);
+    for(let p=0;p<6;p++) for(const py of [13.5,16.8]) box(84+p*3.2,py,-58,.9,.9,3.5,m.gold);
+    // Bloque de aletas de aluminio + 4 heatpipes de cobre
+    for(let i=0;i<44;i++) box(-126+i*5.8,21,0,1.6,18,100,m.steel);
+    for(const z of [-30,-10,10,30]){
+      tube([[-128,18,z],[-60,14,z],[0,13,z],[65,15,z],[128,20,z]],2.2,m.copper);
+    }
+    // Carcasa superior (Shroud) con 3 ventiladores axiales
+    box(0,35,-50,276,12,10,m.graphite);
+    box(0,35,50,276,12,10,m.graphite);
+    for(const bx of [-133,-44,44,133]) box(bx,35,0,10,12,92,m.graphite);
+    for(const fx of [-88,0,88]) fan(fx,36,0,37,false);
+    const badge=panel(112,9,'#20252a',(_,t)=>{t('TIQUEST  RTX  •  PCIe x16  •  TRIPLE FAN',-53,2.5,4.2,'#6ad698');});
+    surface(badge,0,41.2,50,112,9);
+    // Bracket trasero inoxidable de doble ranura con HDMI y 3x DisplayPort
+    box(-141,25,0,3.5,48,118,m.steel);
+    box(-141,49,-54,14,3.5,12,m.steel);
+    for(let i=0;i<4;i++){
+      const pz=-38+i*23;
+      box(-143,23,pz,3.5,7.5,15,m.dark);
+      box(-144,23,pz,2.0,2.2,11,i===0?m.amber:m.blue);
+    }
+  }
+
+  function ssdNvme({m,box,disk,shell,screw,panel,surface}) {
+    // Unidad M.2 2280 NVMe (escala 100 x 28 mm sobre almohadillas térmicas)
+    for(const x of [-32,26]) box(x,1,0,22,2,20,m.blue);
+    shell(0,2.2,0,100,2.2,28,2,m.pcb);
+    const silk=panel(98,26,'#153832',(c,t)=>{
+      c.strokeStyle='#3b6b5e';c.lineWidth=.35;
+      for(let k=0;k<14;k++){c.beginPath();c.moveTo(-45,-10+k*1.5);c.lineTo(40,-10+k*1.5);c.stroke();}
+      t('TIQUEST  NVMe  M.2 2280',-34,-7.5,3.4,'#e3e9df');
+      t('PCIe Gen4 x4  •  7400 MB/s',-34,10.5,2.7,'#8be28b');
+    });
+    surface(silk,0,4.45,0,98,26);
+    // Peine M-Key con muesca asimétrica en z=+5.5
+    box(-49,3.3,5.5,4.5,2.6,3.2,m.rubber);
+    for(let z=-11.5;z<=12;z+=1.7){
+      if(z>3.4&&z<7.6) continue;
+      box(-48.2,4.55,z,4.2,.3,1.0,m.gold);
+      box(-48.2,2.1,z,4.2,.3,1.0,m.gold);
+    }
+    // Controladora NVMe multi-canal con difusor metálico
+    box(-24,5.6,0,14,2.4,14,m.steel);
+    box(-24,7.0,0,10,.5,10,m.graphite);
+    for(let i=-5;i<=5;i+=5){
+      box(-33,5.0,i,1.8,1.0,2.6,m.amber);
+      box(-15,5.0,i,1.8,1.0,2.6,m.amber);
+    }
+    // Memoria caché DRAM dedicada
+    box(-6,5.4,0,10,2.0,14,m.dark);
+    // 2 paquetes 3D TLC NAND Flash no volátiles
+    for(const nx of [14,33]){
+      box(nx,5.5,0,15.5,2.2,19.5,m.dark);
+      disk(nx-5.5,6.7,7,0.9,.3,m.gold,12);
+    }
+    // Muesca semicircular trasera y anillo dorado de tornillo M.2
+    disk(48.5,3.4,0,4.5,2.5,m.gold,20);
+    screw(48.5,5.2,0,2.5);
+  }
+
+  function psuModular({m,box,disk,shell,screw,fan,panel,surface}) {
+    // Chasis estándar ATX (160 x 86 x 150 mm)
+    for(const x of [-68,68]) for(const z of [-62,62]) disk(x,1.5,z,6,3,m.rubber,16);
+    shell(0,3,0,160,83,150,4,m.dark);
+    // Ventilador superior silencioso de 135 mm + rejilla protectora y tornillos
+    fan(0,84.5,0,54,false);
+    for(let i=-48;i<=48;i+=16) box(i,86.4,0,1.8,1.0,112,m.alloy);
+    box(0,86.4,0,112,1.0,1.8,m.alloy);
+    disk(0,86.9,0,14,1.2,m.gold,24);
+    for(const x of [-68,68]) for(const z of [-63,63]) screw(x,86.3,z,2.4);
+    // Placa lateral 80 PLUS Gold
+    box(80.4,44,0,1.2,56,122,m.graphite);
+    box(81.1,63,0,.8,11,112,m.gold);
+    const spec=panel(54,18,'#20252a',(_,t)=>{
+      t('TIQUEST  750W',-24,-2,5.4,'#f4b939');
+      t('80 PLUS GOLD  •  +12V',-24,5,3.3,'#e7e7dd');
+    });
+    surface(spec,0,86.5,64,54,18);
+    // Panel trasero AC (-z): conector C14, interruptor maestro I/O y rejilla de extracción
+    box(-44,42,-75.6,28,20,3.2,m.rubber);
+    for(const dx of [-7,0,7]) box(-44+dx,42+(dx===0?3:-2),-77.2,2.2,6.5,2.4,m.steel);
+    box(-10,42,-76,16,21,4,m.amber);
+    for(let gx=12;gx<=66;gx+=9) for(let gy=18;gy<=70;gy+=10) box(gx,gy,-75.4,5.5,6.2,2,m.graphite);
+    // Panel frontal Full Modular (+z): salidas reguladas 24-pin ATX, CPU, PCIe/12VHPWR y SATA
+    const modPlate=panel(144,14,'#394249',(_,t)=>{t('24-PIN ATX        CPU 8P      12VHPWR / PCIe      SATA / PERIF',-68,2,3.4,'#f4b939');});
+    surface(modPlate,0,86.3,-64,144,14);
+    box(-42,57,75.8,52,17,4,m.rubber);
+    box(16,57,75.8,24,17,4,m.rubber);
+    box(52,57,75.8,26,17,4,m.blue);
+    for(let i=0;i<4;i++) box(-48+i*32,27,75.8,22,14,4,m.graphite);
+    for(let px=-62;px<=60;px+=8) box(px,57,77.9,2.2,8,1.2,m.gold);
+  }
+
+  function pcCaseAtx({m,box,disk,shell,screw,fan,panel,surface}) {
+    // Gabinete Mid-Tower ATX abierto (210 x 430 x 400 mm) para inspeccionar flujo y bahías
+    for(const x of [-86,86]) for(const z of [-172,172]) disk(x,6,z,11,12,m.rubber,20);
+    shell(0,12,0,210,8,400,4,m.dark);
+    // Techo con filtro magnético superior y botones I/O frontales
+    shell(0,420,0,210,8,400,4,m.dark);
+    const topMesh=panel(150,280,'#2b333a',(c,t)=>{
+      c.fillStyle='#171c20';
+      for(let x=-66;x<=66;x+=6) for(let z=-128;z<=128;z+=6) c.fillRect(x,z,3,3);
+      t('TIQUEST  AIRFLOW  ATX',-58,136,7,'#6ad698');
+    });
+    surface(topMesh,0,428.2,-20,150,280);
+    disk(-58,429,174,6,2.5,m.green,20);
+    for(let u=0;u<3;u++) box(-24+u*22,429,174,13,2.2,5,u===2?m.amber:m.blue);
+    // Panel lateral derecho y bandeja ATX interna con espaciadores dorados y pasacables
+    box(102,216,0,5,400,396,m.dark);
+    box(72,248,-16,4,316,320,m.alloy);
+    for(const sy of [136,246,356]) for(const sz of [-140,-30,80]){
+      disk(69,sy,sz,3.2,5,m.gold,12,0);
+    }
+    for(const gy of [175,285]) box(71.5,gy,112,6,46,20,m.rubber);
+    box(71.5,255,-45,5,110,115,m.dark);
+    // Túnel inferior aislado para fuente de poder (PSU Shroud)
+    box(-14,60,-32,172,84,332,m.graphite);
+    const shroudTop=panel(164,320,'#343d44',(_,t)=>{
+      t('PSU SHROUD  •  AISLAMIENTO TÉRMICO',-74,20,6.5,'#e7e7dd');
+    });
+    surface(shroudTop,-14,102.3,-32,164,320);
+    // Frontal Mesh (+z) con 3 ventiladores Intake de 120 mm
+    box(-98,216,196,12,400,8,m.graphite);
+    box(98,216,196,12,400,8,m.graphite);
+    for(let bar=0;bar<15;bar++) box(0,44+bar*25,199,184,2.2,3,m.alloy);
+    for(const fy of [92,212,332]) fan(0,fy,184,48,true);
+    // Panel trasero (-z): extractor 120 mm, ventana I/O y 7 ranuras PCIe
+    box(0,216,-197,204,400,5,m.alloy);
+    fan(-18,332,-188,45,true);
+    box(46,326,-197,44,126,7,m.dark);
+    for(let s=0;s<7;s++) box(-20,136+s*15,-197,112,10,7,s%2?m.graphite:m.dark);
+    for(const y of [28,412]) screw(-98,y,-198,2.5);
+  }
+
+  const builders={
+    model1:motherboard,
+    model2:router,
+    model3:server,
+    model4:cpuChip,
+    model5:ramDdr5,
+    model6:gpuTripleFan,
+    model7:ssdNvme,
+    model8:psuModular,
+    model9:pcCaseAtx
+  };
   window.TIQuest=window.TIQuest||{};
+  window.TIQuest.inspectionBuilders=builders;
   window.TIQuest.buildInspectionGLB=async function(key){
     const T=window.THREE;
     const shop=workshop(T);builders[key](shop);

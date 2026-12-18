@@ -189,6 +189,7 @@
               <p>${subtitle}</p>
             </div>
             <div class="br-top-actions">
+              <button type="button" class="btn btn-gold btn-sm" id="br-btn-claim" style="display:none;" title="Retirarse ahora y cobrar victoria asegurada">🏆 Cobrar y terminar</button>
               <button type="button" class="btn btn-cream btn-sm" id="br-btn-pause">⏸️ Pausar</button>
               <button type="button" class="btn btn-secondary btn-sm" id="br-btn-back">← Volver al Arcade</button>
             </div>
@@ -210,8 +211,8 @@
                 <h3 id="br-overlay-title">${isSpace ? `¡Defiende los ${this.laneCount} carriles de la red!` : '¡Sin conexión en el Campus! Esquiva y vence jefes'}</h3>
                 <p id="br-overlay-desc">
                   ${isSpace
-                    ? `Muévete entre <strong>${this.laneCount} carriles</strong> (<code>←</code> / <code>→</code> / clic directo en cualquier carril) y dispara (<code>Espacio</code>). Al llegar a <strong>${this.cfg.targetPts.toLocaleString('es-ES')} pts</strong> eliges si <strong>Terminar</strong> o seguir en <strong>Modo Infinito</strong> (+15 XP cada 1,000 pts).`
-                    : `Salta (<code>Espacio</code> / <code>↑</code> / clic) y agáchate (<code>↓</code>). Enfréntate a drones, gusanos, láseres y Jefes TI cada <strong>2,500 pts</strong>. Al llegar a <strong>${this.cfg.targetPts.toLocaleString('es-ES')} pts</strong> eliges si <strong>Terminar</strong> o seguir en <strong>Modo Infinito</strong> (+15 XP cada 1,000 pts).`}
+                    ? `Muévete entre <strong>${this.laneCount} carriles</strong> (<code>←</code> / <code>→</code> / clic directo en cualquier carril) y dispara (<code>Espacio</code>). Al superar <strong>${this.cfg.targetPts.toLocaleString('es-ES')} pts</strong> entras sin pausas en <strong>Modo Infinito</strong> (+15 XP cada 1,000 pts) y se habilita arriba <strong>🏆 Cobrar y terminar</strong>.`
+                    : `Salta (<code>Espacio</code> / <code>↑</code> / clic) y agáchate (<code>↓</code>). Enfréntate a drones, gusanos, láseres y Jefes TI cada <strong>2,500 pts</strong>. Al superar <strong>${this.cfg.targetPts.toLocaleString('es-ES')} pts</strong> sigues sin cortes en <strong>Modo Infinito</strong> (+15 XP cada 1,000 pts) con opción arriba de <strong>🏆 Cobrar y terminar</strong>.`}
                 </p>
                 <div class="br-overlay-btns" id="br-overlay-btns">
                   <button type="button" class="btn btn-encarta-green" id="br-btn-start">▶ ¡Iniciar Partida!</button>
@@ -249,6 +250,11 @@
       window.addEventListener('keyup', this._boundKeyUp);
 
       this.container.querySelector('#br-btn-start')?.addEventListener('click', () => this._startFreshRun());
+
+      this.container.querySelector('#br-btn-claim')?.addEventListener('click', () => {
+        if (this.state !== 'running' || !this.endlessMode) return;
+        this._finishRun(true);
+      });
 
       this.container.querySelector('#br-btn-pause')?.addEventListener('click', () => {
         if (this.state !== 'running') return;
@@ -323,6 +329,8 @@
       this.paused = false;
       const pauseBtn = this.container.querySelector('#br-btn-pause');
       if (pauseBtn) pauseBtn.textContent = '⏸️ Pausar';
+      const claimBtn = this.container.querySelector('#br-btn-claim');
+      if (claimBtn) claimBtn.style.display = 'none';
       if (this.overlay) this.overlay.style.display = 'none';
       this._updateHud();
       playCue('select');
@@ -330,52 +338,28 @@
       this._startLoop();
     }
 
-    _showGoalReachedChoice() {
+    _activateSeamlessEndless() {
       this.goalPromptShown = true;
-      this.state = 'goal_prompt';
-      this.paused = true;
-      playCue('fanfare');
+      this.endlessMode = true;
+      this.invulnTimer = Math.max(this.invulnTimer, 1.5);
 
-      if (!this.overlay) {
-        this.endlessMode = true;
-        this.state = 'running';
-        this.paused = false;
-        return;
-      }
-
-      const iconEl = this.overlay.querySelector('#br-overlay-icon');
-      const titleEl = this.overlay.querySelector('#br-overlay-title');
-      const descEl = this.overlay.querySelector('#br-overlay-desc');
-      const btnsEl = this.overlay.querySelector('#br-overlay-btns');
-
-      if (iconEl) iconEl.textContent = '🏆✨🚀';
-      if (titleEl) titleEl.textContent = `¡Meta de ${this.cfg.targetPts.toLocaleString('es-ES')} pts completada!`;
-      if (descEl) {
-        descEl.innerHTML = `Ya aseguraste la aprobación del nivel <strong>${this.level}</strong>. ¿Deseas <strong>terminar ahora</strong> o continuar en <strong>Modo Infinito</strong> donde ganas <strong>+15 XP cada 1,000 pts extra</strong> con dificultad y jefes crecientes?`;
-      }
-      if (btnsEl) {
-        btnsEl.innerHTML = `
-          <button type="button" class="btn btn-gold" id="br-btn-end-now">🏁 Terminar y reclamar victoria</button>
-          <button type="button" class="btn btn-encarta-green" id="br-btn-go-endless">🚀 Seguir jugando (Modo Infinito)</button>
-        `;
-        btnsEl.querySelector('#br-btn-end-now')?.addEventListener('click', () => {
-          this.overlay.style.display = 'none';
-          this._finishRun(true);
+      try {
+        window.TIQuest?.gamification?.recordActivityResult?.({
+          id: `${this.gameId}-${this.level.toLowerCase()}`,
+          type: 'minigame',
+          score: this.cfg.targetPts,
+          maxScore: this.cfg.targetPts,
+          xpCap: this.cfg.xpCap,
+          passed: true,
+          title: `${this.mode === 'space' ? 'Cortafuegos Galáctico' : 'Byte Runner'} (${this.level})`
         });
-        btnsEl.querySelector('#br-btn-go-endless')?.addEventListener('click', () => {
-          this.endlessMode = true;
-          this.invulnTimer = 1.8;
-          this.paused = false;
-          this.state = 'running';
-          this.lastTs = performance.now();
-          this.overlay.style.display = 'none';
-          this._showBanner('🚀 MODO INFINITO ACTIVADO · +15 XP cada 1,000 pts', 2.8);
-          playCue('rank-up');
-          this.canvas?.focus?.();
-        });
-      }
+      } catch (_) {}
 
-      this.overlay.style.display = 'flex';
+      const claimBtn = this.container.querySelector('#br-btn-claim');
+      if (claimBtn) claimBtn.style.display = 'inline-flex';
+
+      this._showBanner(`🏆 ¡META ${this.cfg.targetPts.toLocaleString('es-ES')} PTS! Modo Infinito activo (+15 XP c/1,000 pts)`, 2.8);
+      playCue('rank-up');
     }
 
     _showBanner(text, sec = 2.6) {
@@ -501,9 +485,7 @@
       this.speed = this.cfg.baseSpeed + endlessBoost;
 
       if (!this.goalPromptShown && this.score >= this.cfg.targetPts) {
-        this._updateHud();
-        this._showGoalReachedChoice();
-        return;
+        this._activateSeamlessEndless();
       }
 
       if (this.endlessMode && this.score >= this.nextEndlessMilestone) {
@@ -665,10 +647,10 @@
         }
       }
 
-      const px = this.dino.x + 6;
-      const py = this.dino.y + 4;
-      const pw = this.dino.w - 12;
-      const ph = this.dino.h - 8;
+      const px = this.dino.x + 10;
+      const py = this.dino.y + 6;
+      const pw = Math.max(12, this.dino.w - 20);
+      const ph = Math.max(12, this.dino.h - 12);
 
       for (let i = this.obstacles.length - 1; i >= 0; i--) {
         const ob = this.obstacles[i];
@@ -683,7 +665,13 @@
           this.obstacles.splice(i, 1);
           continue;
         }
-        if (px < ob.x + ob.w && px + pw > ob.x && py < ob.y + ob.h && py + ph > ob.y) {
+        const padX = Math.min(4, ob.w * 0.1);
+        const padY = Math.min(4, ob.h * 0.1);
+        const ox = ob.x + padX;
+        const oy = ob.y + padY;
+        const ow = Math.max(8, ob.w - padX * 2);
+        const oh = Math.max(8, ob.h - padY * 2);
+        if (px < ox + ow && px + pw > ox && py < oy + oh && py + ph > oy) {
           this.obstacles.splice(i, 1);
           this._takeDamage();
         }
@@ -914,7 +902,7 @@
           this.laneWaves.splice(i, 1);
           continue;
         }
-        if (Math.abs(en.x - this.playerLaneX) < en.w * 0.42 + 16 && Math.abs(en.y - shipY) < en.h * 0.42 + 18) {
+        if (Math.abs(en.x - this.playerLaneX) < en.w * 0.32 + 10 && Math.abs(en.y - shipY) < en.h * 0.32 + 11) {
           this.laneWaves.splice(i, 1);
           this._takeDamage();
         }
@@ -928,7 +916,7 @@
           this.enemyBullets.splice(i, 1);
           continue;
         }
-        if (Math.abs(eb.x - this.playerLaneX) < 22 && Math.abs(eb.y - shipY) < 24) {
+        if (Math.abs(eb.x - this.playerLaneX) < 15 && Math.abs(eb.y - shipY) < 17) {
           this.enemyBullets.splice(i, 1);
           this._takeDamage();
         }
@@ -1187,17 +1175,23 @@
 
       if (this.phaseNoticeTimer > 0 && this.noticeMessage) {
         ctx.save();
-        ctx.fillStyle = 'rgba(10, 19, 36, 0.9)';
+        const fade = Math.min(1, this.phaseNoticeTimer / 0.35);
+        ctx.globalAlpha = fade;
+        ctx.font = 'bold 12.5px Segoe UI, sans-serif';
+        const textW = Math.min(W - 36, Math.max(220, ctx.measureText(this.noticeMessage).width + 30));
+        const toastX = (W - textW) / 2;
+        const toastY = this.activeBoss ? 52 : 10;
+        const toastH = 28;
+        ctx.fillStyle = 'rgba(10, 19, 36, 0.78)';
         ctx.beginPath();
-        ctx.roundRect ? ctx.roundRect(W * 0.12, H * 0.41, W * 0.76, 54, 16) : ctx.fillRect(W * 0.12, H * 0.41, W * 0.76, 54);
+        ctx.roundRect ? ctx.roundRect(toastX, toastY, textW, toastH, 14) : ctx.fillRect(toastX, toastY, textW, toastH);
         ctx.fill();
         ctx.strokeStyle = this.endlessMode ? '#FACC15' : '#38BDF8';
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 1.6;
         ctx.stroke();
         ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'bold 15px Segoe UI, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(this.noticeMessage, W / 2, H * 0.41 + 33);
+        ctx.fillText(this.noticeMessage, W / 2, toastY + 18.5);
         ctx.restore();
       }
     }

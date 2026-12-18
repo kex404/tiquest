@@ -99,7 +99,7 @@
               🖧 Centro de Datos 360° (Tour Clásico)
             </button>
             <button type="button" class="fie-mode-tab" data-vr-goto-ar="1">
-              📱 Inspección RA (3 Modelos 3D)
+              📱 Inspección RA (9 Modelos 3D)
             </button>
           </div>
           <span class="level-status-pill status-approved">+35 XP por Aula · Medalla FIE 3D</span>

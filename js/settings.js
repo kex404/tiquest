@@ -656,12 +656,28 @@
     _renderAiTab() {
       const tutor = window.TIQuest.tutor;
       const cfg = tutor ? tutor.getApiConfig() : { provider: 'gemini', model: 'gemini-2.5-flash', apiKey: '', endpoint: '', enabled: true, active: false };
+      const isGemini = cfg.provider === 'gemini';
 
       return `
         <div class="settings-section">
           <div class="settings-section-head">
-            <h3>🤖 Guía Ada (Asistente de aprendizaje)</h3>
-            <p>Usa el modo local incluido o conecta tu clave API si deseas respuestas generativas sobre tecnología y TI Quest.</p>
+            <h3>🤖 Guía Ada (Asistente de aprendizaje con Google Gemini)</h3>
+            <p>Usa el modo local offline incluido o conecta tu clave gratuita de Google Gemini en 1 minuto para respuestas generativas.</p>
+          </div>
+
+          <div style="background:linear-gradient(135deg, #F0FDF4, #FFFBEB); border:1.5px solid #BBF7D0; border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:12.5px; line-height:1.5;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+              <strong style="color:#166534;">🔑 Cómo obtener tu clave gratuita de Google Gemini (3 pasos):</strong>
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="btn btn-encarta-green btn-sm" style="text-decoration:none; padding:4px 10px; font-size:11.5px;">↗ Abrir Google AI Studio</a>
+            </div>
+            <ol style="margin:0; padding-left:18px; color:#1E3538;">
+              <li>Entra a <strong>aistudio.google.com/apikey</strong> con tu cuenta de Google y pulsa <strong>"Create API key"</strong>.</li>
+              <li>Copia la clave generada (empieza por <code>AIza...</code>) y pégala en el recuadro de abajo.</li>
+              <li>Haz clic en <strong>Guardar configuración ✓</strong> y luego en <strong>⚡ Probar conexión</strong>.</li>
+            </ol>
+            <div style="margin-top:6px; font-size:11.5px; color:#4D6466;">
+              🔒 <strong>Privacidad total:</strong> tu API Key se guarda <strong>únicamente en el <code>localStorage</code> de tu navegador</strong>; nunca se envía a GitHub ni a servidores terceros de TI Quest.
+            </div>
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
@@ -669,11 +685,11 @@
               <input type="checkbox" id="set-ai-enabled" ${cfg.enabled ? 'checked' : ''}>
               <span>
                 <strong>Conectar API en Guía Ada</strong>
-                <small>Si no hay clave o conexión, funciona automáticamente en modo local.</small>
+                <small>Si no hay clave o falla internet, Ada responde automáticamente con su base local.</small>
               </span>
             </label>
             <span class="level-status-pill ${cfg.active ? 'status-approved' : 'status-available'}">
-              ${cfg.active ? 'API Lista ✓' : 'Modo Local Activo'}
+              ${cfg.active ? '🟢 API Lista ✓' : 'Modo Local Activo'}
             </span>
           </div>
 
@@ -681,43 +697,51 @@
             <div class="form-group">
               <label class="form-label" for="set-ai-prov">Proveedor IA:</label>
               <select id="set-ai-prov" class="form-input">
-                <option value="gemini" ${cfg.provider === 'gemini' ? 'selected' : ''}>Google Gemini API</option>
+                <option value="gemini" ${cfg.provider === 'gemini' ? 'selected' : ''}>Google Gemini API (Recomendado · Gratis)</option>
                 <option value="openai" ${cfg.provider === 'openai' ? 'selected' : ''}>OpenAI Chat API</option>
                 <option value="groq" ${cfg.provider === 'groq' ? 'selected' : ''}>Groq (Llama / Mixtral)</option>
                 <option value="openrouter" ${cfg.provider === 'openrouter' ? 'selected' : ''}>OpenRouter</option>
-                <option value="custom" ${cfg.provider === 'custom' ? 'selected' : ''}>Endpoint Local / Custom</option>
+                <option value="custom" ${cfg.provider === 'custom' ? 'selected' : ''}>Endpoint Local / Custom (Ollama)</option>
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="set-ai-key">API Key (local en tu navegador):</label>
-              <input type="password" id="set-ai-key" class="form-input" value="${escapeHtml(cfg.apiKey || '')}" placeholder="AIza... / sk-... / gsk_..." autocomplete="off">
+              <label class="form-label" for="set-ai-key">API Key (solo en tu navegador):</label>
+              <div style="display:flex; gap:6px;">
+                <input type="password" id="set-ai-key" class="form-input" style="flex:1;" value="${escapeHtml(cfg.apiKey || '')}" placeholder="Ej: AIzaSyB... (sin espacios)" autocomplete="off">
+                <button type="button" id="btn-ai-toggle-key" class="btn btn-secondary btn-sm" title="Mostrar u ocultar clave" style="padding:0 10px;">👁️</button>
+              </div>
             </div>
           </div>
+
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label" for="set-ai-model">Modelo activo:</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="set-ai-model" class="form-input" style="flex:1; min-width:180px;" value="${escapeHtml(cfg.model || '')}" placeholder="gemini-2.5-flash">
+              ${isGemini ? `
+                <button type="button" class="btn ${cfg.model === 'gemini-2.5-flash' ? 'btn-primary' : 'btn-cream'} btn-sm" data-ai-preset-model="gemini-2.5-flash">⚡ 2.5 Flash (Recomendado)</button>
+                <button type="button" class="btn ${cfg.model === 'gemini-2.5-pro' ? 'btn-primary' : 'btn-cream'} btn-sm" data-ai-preset-model="gemini-2.5-pro">🧠 2.5 Pro</button>
+                <button type="button" class="btn ${cfg.model === 'gemini-2.0-flash' ? 'btn-primary' : 'btn-cream'} btn-sm" data-ai-preset-model="gemini-2.0-flash">🚀 2.0 Flash</button>
+              ` : ''}
+            </div>
+          </div>
+
+          ${cfg.provider === 'custom' ? `
+            <div class="form-group" style="margin-bottom:10px;">
+              <label class="form-label" for="set-ai-endpoint">URL compatible OpenAI (/chat/completions):</label>
+              <input type="url" id="set-ai-endpoint" class="form-input" value="${escapeHtml(cfg.endpoint || '')}" placeholder="http://localhost:11434/v1/chat/completions">
+            </div>
+          ` : ''}
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
             <button type="button" id="btn-ai-save-cfg" class="btn btn-encarta-green btn-sm">Guardar configuración ✓</button>
             <button type="button" id="btn-ai-test-conn" class="btn btn-cream btn-sm">⚡ Probar conexión</button>
+            ${cfg.apiKey ? `<button type="button" id="btn-ai-clear-key" class="btn btn-secondary btn-sm">🗑️ Borrar clave local</button>` : ''}
           </div>
           <div id="set-ai-status-msg" style="margin-bottom:8px; font-size:12.5px; font-weight:700;"></div>
 
-          <details class="settings-advanced-drawer">
-            <summary>🛠️ Modelo personalizado y filtro de seguridad</summary>
-            <div class="settings-drawer-body">
-              <div class="form-group">
-                <label class="form-label" for="set-ai-model">Modelo:</label>
-                <input type="text" id="set-ai-model" class="form-input" value="${escapeHtml(cfg.model || '')}" placeholder="gemini-2.5-flash / gpt-4o-mini">
-              </div>
-              ${cfg.provider === 'custom' ? `
-                <div class="form-group">
-                  <label class="form-label" for="set-ai-endpoint">URL compatible OpenAI (/chat/completions):</label>
-                  <input type="url" id="set-ai-endpoint" class="form-input" value="${escapeHtml(cfg.endpoint || '')}" placeholder="http://localhost:11434/v1/chat/completions">
-                </div>
-              ` : ''}
-              <p class="settings-hint-note" style="margin:0;">
-                🛡️ <strong>Protección activa:</strong> Ada bloquea palabras obscenas, contenido dañino y conversaciones ajenas a TI Quest.
-              </p>
-            </div>
-          </details>
+          <p class="settings-hint-note" style="margin:0;">
+            🛡️ <strong>Protección curricular activa:</strong> Ada bloquea lenguaje ofensivo o dañino y mantiene las respuestas enfocadas en las 6 áreas de TI Quest.
+          </p>
         </div>
       `;
     }
@@ -1052,6 +1076,22 @@
       });
 
       box.querySelector('#set-ai-enabled')?.addEventListener('change', () => saveAiFromInputs(true));
+      box.querySelector('#btn-ai-toggle-key')?.addEventListener('click', () => {
+        const inp = box.querySelector('#set-ai-key');
+        if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+      box.querySelectorAll('[data-ai-preset-model]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-ai-preset-model');
+          const inp = box.querySelector('#set-ai-model');
+          if (inp && m) inp.value = m;
+          saveAiFromInputs(true);
+        });
+      });
+      box.querySelector('#btn-ai-clear-key')?.addEventListener('click', () => {
+        window.TIQuest.tutor?.setApiConfig({ apiKey: '' });
+        this.renderModal();
+      });
       box.querySelector('#btn-ai-save-cfg')?.addEventListener('click', () => {
         saveAiFromInputs(true);
         window.TIQuest.audio?.playEffect?.('correct');

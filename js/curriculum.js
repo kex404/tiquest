@@ -1,6 +1,6 @@
 /**
  * TI QUEST - Motor Curricular Unificado (curriculum.js)
- * 6 áreas temáticas × 4 niveles progresivos (Novato, Intermedio, Avanzado, Experto) = 24 módulos, 48 lecciones.
+ * 6 áreas temáticas × 4 niveles progresivos (Novato, Intermedio, Avanzado, Experto) = 24 módulos, 72 lecciones.
  * Cumple con Sec 9 (PDF 2): 5 momentos por lección, píldora rápida, diagnóstico por error,
  * distinción entre práctica de refuerzo y evaluación cronometrada, desbloqueo progresivo y sidebar accesible.
  */
@@ -243,7 +243,7 @@
           objective: 'Analizar cómo convergen hardware, sistemas operativos, lenguajes y redes para sostener un servicio actual.',
           threshold: 90,
           timeLimitSec: 120,
-          practiceTarget: { type: 'quest', id: 'quest-1', label: 'Evaluación integradora (Misión)' },
+          practiceTarget: { type: 'quest', id: 'quest-history', label: 'Crononauta de la Computación (Misión Historia)' },
           lessons: [
             makeLesson(
               'h-e-1',
@@ -2286,7 +2286,7 @@
         window.TIQuest.labs.openLab(target.id, mod.level, mod.id);
         window.TIQuest.nav.navigateTo('section-labs');
       } else if (target.type === 'minigame' && window.TIQuest.minigames) {
-        window.TIQuest.minigames.startGame(target.id);
+        window.TIQuest.minigames.startGame(target.id, mod.level);
       } else if (target.type === 'quest' && window.TIQuest.quests) {
         window.TIQuest.quests.startQuest(target.id);
       } else if (target.type === 'section') {
