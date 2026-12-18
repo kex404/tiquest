@@ -323,6 +323,46 @@
   font-size: 10.5px;
 }
 
+/* Cruceta flotante para girar la cámara con clic/toque */
+.fie-cam-pad {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px;
+  border-radius: 10px;
+  background: rgba(13, 27, 36, 0.80);
+  border: 1.5px solid rgba(173, 219, 230, 0.32);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.fie-cam-pad-btn {
+  width: 30px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: none;
+}
+
+.fie-cam-pad-btn:hover,
+.fie-cam-pad-btn:active {
+  background: #64B816;
+  border-color: #B9F27C;
+  color: #FFFFFF;
+}
+
 /* Controles táctiles para móvil / tablet */
 .fie-touch-layer {
   position: absolute;

@@ -513,6 +513,29 @@
     const plazaTex = createPlazaCobbleTexture(BABYLON, scene);
     const mbPcbTex = createMotherboardTexture(BABYLON, scene);
 
+    const createRobloxStudTex = (name, baseHex, studHex, uScale, vScale) => {
+      const tex = new BABYLON.DynamicTexture(name, { width: 128, height: 128 }, scene, true);
+      const ctx = tex.getContext();
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 128, 128);
+      ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(2, 2, 124, 124);
+      ctx.fillStyle = studHex;
+      ctx.fillRect(38, 38, 52, 52);
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(38, 38, 52, 52);
+      tex.update();
+      tex.wrapU = BABYLON.Texture.WRAP_ADDRESSMODE;
+      tex.wrapV = BABYLON.Texture.WRAP_ADDRESSMODE;
+      tex.uScale = uScale;
+      tex.vScale = vScale;
+      return tex;
+    };
+    const grassStudTex = createRobloxStudTex('grassStudTex', '#45A829', '#3D9624', 72, 62);
+    const grassLushStudTex = createRobloxStudTex('grassLushStudTex', '#58C434', '#4EB22D', 10, 6);
+
     const mats = {
       brick: makePBR('matBrick', { tex: brickTex, metallic: 0.02, roughness: 0.86 }),
       cream: makePBR('matCream', { color: '#F2ECD9', metallic: 0.03, roughness: 0.72 }),
@@ -530,8 +553,8 @@
       copper: makePBR('matCopper', { color: '#D97706', metallic: 0.92, roughness: 0.2 }),
       gold: makePBR('matGold', { color: '#FACC15', metallic: 0.96, roughness: 0.18 }),
       mbPcb: makePBR('matMbPcb', { tex: mbPcbTex, metallic: 0.22, roughness: 0.42 }),
-      grass: makePBR('matGrass', { color: '#45A829', metallic: 0.0, roughness: 0.88 }),
-      grassLush: makePBR('matGrassLush', { color: '#58C434', metallic: 0.0, roughness: 0.85 }),
+      grass: makePBR('matGrass', { tex: grassStudTex, metallic: 0.0, roughness: 0.88 }),
+      grassLush: makePBR('matGrassLush', { tex: grassLushStudTex, metallic: 0.0, roughness: 0.85 }),
       plaza: makePBR('matPlaza', { tex: plazaTex, metallic: 0.04, roughness: 0.76 }),
       asphalt: makePBR('matAsphalt', { color: '#3B4252', metallic: 0.04, roughness: 0.88 }),
       corridorFloor: makePBR('matCorridor', { tex: corridorFloorTex, metallic: 0.1, roughness: 0.44 }),
@@ -705,28 +728,29 @@
         });
     }
 
-    // Mobiliario ergonómico estilizado (Silla giratoria + Planta ornamental)
+    // Mobiliario cuadrado estilo Roblox (Silla cuadrada + Maceta cúbica voxel)
     function addSwivelChair(x, y, z, facingYaw = 0) {
-      addCylinder(0.55, 0.05, x, y + 0.04, z, mats.chrome, worldRoot, 10);
-      addCylinder(0.06, 0.38, x, y + 0.24, z, mats.darkFrame, worldRoot, 8);
-      const seat = BABYLON.MeshBuilder.CreateCylinder(`seat_${++meshSeq}`, { diameter: 0.48, height: 0.08, tessellation: 12 }, scene);
+      addBox(0.50, 0.05, 0.50, x, y + 0.02, z, mats.chrome, false, worldRoot, false);
+      addBox(0.09, 0.38, 0.09, x, y + 0.07, z, mats.darkFrame, false, worldRoot, false);
+      const seat = BABYLON.MeshBuilder.CreateBox(`seat_${++meshSeq}`, { width: 0.48, height: 0.09, depth: 0.48 }, scene);
       seat.material = mats.chairCloth;
       seat.position.set(x, y + 0.46, z);
+      seat.rotation.y = facingYaw;
       seat.parent = worldRoot;
       registerStatic(seat, false);
-      const back = BABYLON.MeshBuilder.CreateCapsule(`cback_${++meshSeq}`, { radius: 0.16, height: 0.46, tessellation: 8 }, scene);
+      const back = BABYLON.MeshBuilder.CreateBox(`cback_${++meshSeq}`, { width: 0.46, height: 0.46, depth: 0.09 }, scene);
       back.material = mats.chairCloth;
-      back.scaling.set(1.25, 1.0, 0.35);
-      back.position.set(x - Math.sin(facingYaw) * 0.22, y + 0.72, z - Math.cos(facingYaw) * 0.22);
+      back.position.set(x - Math.sin(facingYaw) * 0.21, y + 0.72, z - Math.cos(facingYaw) * 0.21);
       back.rotation.y = facingYaw;
       back.parent = worldRoot;
       registerStatic(back, false);
     }
 
     function addIndoorPlant(x, y, z) {
-      addCylinder(0.46, 0.48, x, y + 0.24, z, mats.cream, worldRoot, 12);
-      addSphere(0.58, x, y + 0.72, z, mats.foliage, worldRoot, 8);
-      addSphere(0.42, x + 0.16, y + 0.96, z - 0.1, mats.foliageBright, worldRoot, 8);
+      addBox(0.46, 0.46, 0.46, x, y, z, mats.cream, false, worldRoot, false);
+      addBox(0.10, 0.24, 0.10, x, y + 0.46, z, mats.trunk, false, worldRoot, false);
+      addBox(0.54, 0.44, 0.54, x, y + 0.58, z, mats.foliage, false, worldRoot, false);
+      addBox(0.36, 0.30, 0.36, x, y + 0.98, z, mats.foliageBright, false, worldRoot, false);
     }
 
     function addWallXWithDoor(x1, x2, z, y, h, thickness, doorCenterX, doorWidth, mat) {
@@ -794,31 +818,28 @@
     });
     addPlane(3.65, 1.62, -4.6, 1.38, 20.16, makeSignMat('monumentMat', monumentTex, 0.18));
 
-    // Árboles estilizados suaves estilo Fortnite (tronco cónico + copa multicapa suave + macetero)
-    function addFortniteTree(tx, tz, scale = 1.0) {
-      addCylinder(1.25 * scale, 0.24, tx, 0.12, tz, mats.cream, worldRoot, 12);
-      const trunk = BABYLON.MeshBuilder.CreateCylinder(`tr_${++meshSeq}`, { diameterTop: 0.26 * scale, diameterBottom: 0.46 * scale, height: 2.15 * scale, tessellation: 10 }, scene);
-      trunk.material = mats.trunk;
-      trunk.position.set(tx, 1.05 * scale, tz);
-      trunk.parent = worldRoot;
-      registerStatic(trunk, true);
+    // Árboles cuadrados estilo Roblox / Voxel (macetero cuadrado + tronco cúbico + copa escalonada en bloques)
+    function addBlockyTree(tx, tz, scale = 1.0) {
+      addBox(1.25 * scale, 0.24, 1.25 * scale, tx, 0, tz, mats.cream, false, worldRoot, false);
+      addBox(0.46 * scale, 2.05 * scale, 0.46 * scale, tx, 0.22, tz, mats.trunk, false, worldRoot, true);
       addCollider(tx - 0.35, tx + 0.35, tz - 0.35, tz + 0.35, 0, 2.5 * scale, 'tree');
 
-      addSphere(2.45 * scale, tx, 2.55 * scale, tz, mats.foliage, worldRoot, 10);
-      addSphere(1.85 * scale, tx + 0.55 * scale, 3.05 * scale, tz + 0.3 * scale, mats.foliageBright, worldRoot, 10);
-      addSphere(1.55 * scale, tx - 0.5 * scale, 2.85 * scale, tz - 0.35 * scale, mats.foliageBright, worldRoot, 10);
+      addBox(2.35 * scale, 1.15 * scale, 2.35 * scale, tx, 1.95 * scale, tz, mats.foliage, false, worldRoot, true);
+      addBox(1.75 * scale, 0.95 * scale, 1.75 * scale, tx, 2.95 * scale, tz, mats.foliageBright, false, worldRoot, true);
+      addBox(1.05 * scale, 0.55 * scale, 1.05 * scale, tx, 3.78 * scale, tz, mats.foliageBright, false, worldRoot, false);
     }
 
-    addFortniteTree(-24.2, 16.4, 1.15);
-    addFortniteTree(-15.5, 16.6, 0.95);
-    addFortniteTree(-11.8, 24.5, 0.88);
-    addFortniteTree(7.4, 24.2, 0.92);
+    addBlockyTree(-24.2, 16.4, 1.15);
+    addBlockyTree(-15.5, 16.6, 0.95);
+    addBlockyTree(-11.8, 24.5, 0.88);
+    addBlockyTree(7.4, 24.2, 0.92);
 
     [[-22, 23.5], [-18.5, 25.0], [-7.5, 16.5], [-1.8, 23.8], [1.5, 16.6], [6.2, 16.4]].forEach(([bx, bz]) => {
-      addSphere(1.12, bx, 0.52, bz, mats.foliageBright, worldRoot, 9);
+      addBox(1.06, 0.82, 1.06, bx, 0.08, bz, mats.foliage, false, worldRoot, false);
+      addBox(0.72, 0.32, 0.72, bx, 0.88, bz, mats.foliageBright, false, worldRoot, false);
     });
 
-    // Faroles modernos curvos estilo campus universitario
+    // Faroles cuadrados estilo campus Roblox
     const lampBulbMat = makePBR('lampBulbMat', {
       color: '#FEF08A',
       emissive: '#FACC15',
@@ -829,11 +850,12 @@
     nightLights.push({ mat: lampBulbMat, dayEmissive: 0.35, nightEmissive: 2.3 });
 
     [[-13.8, 20.4], [-0.4, 20.4], [13.2, 19.5], [23.8, 19.5]].forEach(([lx, lz]) => {
-      addCylinder(0.32, 0.45, lx, 0.22, lz, mats.darkFrame, worldRoot, 10);
-      addCylinder(0.14, 4.3, lx, 2.15, lz, mats.steel, worldRoot, 10);
+      addBox(0.38, 0.42, 0.38, lx, 0, lz, mats.darkFrame, false, worldRoot, false);
+      addBox(0.16, 4.15, 0.16, lx, 0.40, lz, mats.steel, false, worldRoot, true);
       addCollider(lx - 0.2, lx + 0.2, lz - 0.2, lz + 0.2, 0, 4.3, 'lamp');
-      addTube([[lx, 4.25, lz], [lx, 4.55, lz + 0.35], [lx, 4.45, lz + 0.68]], 0.05, mats.steel);
-      addSphere(0.48, lx, 4.42, lz + 0.72, lampBulbMat, worldRoot, 12);
+      addBox(0.16, 0.14, 0.82, lx, 4.44, lz + 0.34, mats.steel, false, worldRoot, false);
+      addBox(0.46, 0.10, 0.46, lx, 4.46, lz + 0.70, mats.darkFrame, false, worldRoot, false);
+      addBox(0.36, 0.36, 0.36, lx, 4.10, lz + 0.70, lampBulbMat, false, worldRoot, false);
     });
 
     // Bancas modernas exteriores

@@ -166,52 +166,33 @@
       ctx.fill();
       ctx.fillRect(94, 156, 68, 10);
     } else {
-      // Ojos expresivos estilo Fortnite/estilizado + cejas + sonrisa
+      // Rostro clásico estilo Roblox cuadrado (ojos nítidos, cejas rectas y sonrisa)
       ctx.fillStyle = '#1E293B';
-      ctx.beginPath();
-      ctx.roundRect(62, 74, 42, 8, 4);
-      ctx.roundRect(152, 74, 42, 8, 4);
-      ctx.fill();
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.ellipse(84, 110, 20, 18, 0, 0, Math.PI * 2);
-      ctx.ellipse(172, 110, 20, 18, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillRect(58, 70, 44, 10);
+      ctx.fillRect(154, 70, 44, 10);
 
       ctx.fillStyle = '#0F172A';
-      ctx.beginPath();
-      ctx.arc(86, 111, 11, 0, Math.PI * 2);
-      ctx.arc(174, 111, 11, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillRect(68, 92, 26, 36);
+      ctx.fillRect(162, 92, 26, 36);
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.arc(90, 106, 4.5, 0, Math.PI * 2);
-      ctx.arc(178, 106, 4.5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillRect(73, 97, 10, 10);
+      ctx.fillRect(167, 97, 10, 10);
 
       if (style.glasses) {
         ctx.strokeStyle = style.glasses;
-        ctx.lineWidth = 8;
-        ctx.strokeRect(52, 88, 64, 44);
-        ctx.strokeRect(140, 88, 64, 44);
-        ctx.beginPath();
-        ctx.moveTo(116, 110);
-        ctx.lineTo(140, 110);
-        ctx.stroke();
+        ctx.lineWidth = 9;
+        ctx.strokeRect(50, 86, 62, 48);
+        ctx.strokeRect(144, 86, 62, 48);
+        ctx.fillStyle = style.glasses;
+        ctx.fillRect(112, 105, 32, 9);
       }
-      ctx.fillStyle = 'rgba(244, 63, 94, 0.22)';
-      ctx.beginPath();
-      ctx.arc(58, 142, 14, 0, Math.PI * 2);
-      ctx.arc(198, 142, 14, 0, Math.PI * 2);
-      ctx.fill();
 
-      ctx.strokeStyle = '#7C2D12';
-      ctx.lineWidth = 8;
-      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'square';
       ctx.beginPath();
-      ctx.arc(128, 150, 28, 0.2, Math.PI - 0.2);
+      ctx.arc(128, 148, 30, 0.22, Math.PI - 0.22);
       ctx.stroke();
     }
     tex.update();
@@ -224,19 +205,18 @@
     ctx.fillStyle = style.torso;
     ctx.fillRect(0, 0, 256, 256);
 
-    // Chaqueta deportiva / gamer con cremallera y franja neón estilo Fortnite
-    ctx.fillStyle = 'rgba(255,255,255,0.09)';
-    ctx.fillRect(0, 22, 256, 26);
+    // Torso cuadrado estilo Roblox con cuello/chaqueta voxel y emblema cuadrado
+    ctx.fillStyle = 'rgba(255,255,255,0.10)';
+    ctx.fillRect(0, 0, 256, 30);
     ctx.fillStyle = style.accent;
-    ctx.fillRect(123, 0, 10, 256);
+    ctx.fillRect(121, 0, 14, 256);
+    ctx.fillRect(0, 232, 256, 24);
 
     ctx.fillStyle = '#0F172A';
-    ctx.beginPath();
-    ctx.arc(128, 128, 52, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.lineWidth = 6;
+    ctx.fillRect(74, 74, 108, 108);
+    ctx.lineWidth = 7;
     ctx.strokeStyle = style.emblemCol;
-    ctx.stroke();
+    ctx.strokeRect(74, 74, 108, 108);
     ctx.fillStyle = style.emblemCol;
     ctx.font = '900 38px "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
@@ -358,9 +338,12 @@
         <div class="fie-shell-card">
           <div class="fie-toolbar-top">
             <div class="fie-toolbar-group">
-              <span class="fie-engine-badge" title="Motor gráfico Babylon.js PBR HD">⚡ Babylon.js HD</span>
+              <span class="fie-engine-badge" title="Campus FIE Estilo Roblox Blocky 3D">🧱 Modo Roblox 3D</span>
               <button type="button" id="fie-btn-cam" class="fie-hud-btn active" title="Cambiar entre 3ª y 1ª persona (Tecla V)">
                 🎥 Vista: 3ª Persona (V)
+              </button>
+              <button type="button" id="fie-btn-mouselock" class="fie-hud-btn" title="Activar o soltar cámara libre con el ratón sin mantener clic (Tecla C)">
+                🖱️ Ratón Libre (C)
               </button>
               <button type="button" id="fie-btn-touch" class="fie-hud-btn ${this.touchEnabled ? 'active' : ''}" title="Mostrar u ocultar joystick táctil">
                 📱 Táctil
@@ -418,7 +401,16 @@
             </button>
 
             <div class="fie-controls-hint">
-              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Mover · <kbd>Shift</kbd> Correr · <kbd>Espacio</kbd> Saltar · <kbd>E</kbd> Estación · <kbd>V</kbd> 1ª/3ª Persona · <strong>Clic en modelos 3D para verificar cómo funcionan</strong>
+              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Mover · <strong>Arrastrar Clic Der/Izq</strong>, <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> o <kbd>C</kbd> <strong>Mover Cámara</strong> · <kbd>Espacio</kbd> Saltar · <kbd>E</kbd> Estación · <kbd>V</kbd> 1ª/3ª Persona
+            </div>
+
+            <div class="fie-cam-pad" aria-label="Controles rápidos de cámara">
+              <button type="button" class="fie-cam-pad-btn" data-cam-dir="left" title="Girar cámara a la izquierda (← / Q)">◀</button>
+              <div style="display:flex; flex-direction:column; gap:3px;">
+                <button type="button" class="fie-cam-pad-btn" data-cam-dir="up" title="Inclinar cámara arriba (↑)">▲</button>
+                <button type="button" class="fie-cam-pad-btn" data-cam-dir="down" title="Inclinar cámara abajo (↓)">▼</button>
+              </div>
+              <button type="button" class="fie-cam-pad-btn" data-cam-dir="right" title="Girar cámara a la derecha (→ / R)">▶</button>
             </div>
 
             <div id="fie-touch-layer" class="fie-touch-layer ${this.touchEnabled ? 'active' : ''}">
@@ -514,6 +506,9 @@
       this.engine.setHardwareScalingLevel(1 / Math.min(window.devicePixelRatio || 1, qCfg.maxDpr));
 
       this.scene = new BABYLON.Scene(this.engine);
+      this.scene.detachControl();
+      this.scene.preventDefaultOnPointerDown = false;
+      this.scene.preventDefaultOnPointerUp = false;
       this.scene.useRightHandedSystem = true;
       this.scene.fogMode = BABYLON.Scene.FOGMODE_LINEAR;
       this.scene.fogStart = 36;
@@ -555,19 +550,23 @@
         this.highlightLayer.blurVerticalSize = 1.1;
       }
 
-      // Nubes estilizadas suavizadas (baja geometría, alta silueta)
+      // Nubes cuadradas estilo Roblox / Voxel
       this.cloudsGroup = new BABYLON.TransformNode('fieClouds', this.scene);
       const cloudMat = new BABYLON.StandardMaterial('cloudMat', this.scene);
       cloudMat.diffuseColor = new BABYLON.Color3(1, 1, 1);
-      cloudMat.emissiveColor = new BABYLON.Color3(0.42, 0.46, 0.52);
-      cloudMat.alpha = 0.86;
+      cloudMat.emissiveColor = new BABYLON.Color3(0.45, 0.49, 0.55);
+      cloudMat.alpha = 0.90;
       [[-24, 28, -18, 7.5], [14, 30, -24, 9], [-10, 29, 22, 6.5], [28, 27, 14, 7.5]].forEach(([cx, cy, cz, s], idx) => {
-        const puff = BABYLON.MeshBuilder.CreateSphere(`cloud_${idx}`, { diameter: s, segments: 8 }, this.scene);
-        puff.scaling.set(1.4, 0.34, 0.85);
-        puff.material = cloudMat;
-        puff.position.set(cx, cy, cz);
-        puff.isPickable = false;
-        puff.parent = this.cloudsGroup;
+        const mainBlk = BABYLON.MeshBuilder.CreateBox(`cloud_${idx}_a`, { width: s * 1.4, height: s * 0.28, depth: s * 0.85 }, this.scene);
+        mainBlk.material = cloudMat;
+        mainBlk.position.set(cx, cy, cz);
+        mainBlk.isPickable = false;
+        mainBlk.parent = this.cloudsGroup;
+        const topBlk = BABYLON.MeshBuilder.CreateBox(`cloud_${idx}_b`, { width: s * 0.82, height: s * 0.24, depth: s * 0.58 }, this.scene);
+        topBlk.material = cloudMat;
+        topBlk.position.set(cx + s * 0.12, cy + s * 0.22, cz);
+        topBlk.isPickable = false;
+        topBlk.parent = this.cloudsGroup;
       });
 
       const w = wrapEl.clientWidth || 960;
@@ -653,140 +652,120 @@
       const torsoTex = makeTorsoTexture(BABYLON, this.scene, style);
       const torsoFrontMat = makeTexMat('avTorsoFront', torsoTex);
 
-      const capsule = (name, radius, height, mat, parent, pos = [0, 0, 0]) => {
-        const mesh = BABYLON.MeshBuilder.CreateCapsule(name, { radius, height, tessellation: 12, subdivisions: 4 }, this.scene);
+      const box = (name, w, h, d, mat, parent, pos = [0, 0, 0], rot = null) => {
+        const mesh = BABYLON.MeshBuilder.CreateBox(name, { width: w, height: h, depth: d }, this.scene);
         mesh.material = mat;
         mesh.position.set(pos[0], pos[1], pos[2]);
+        if (rot) mesh.rotation.set(rot[0], rot[1], rot[2]);
+        mesh.isPickable = false;
         mesh.parent = parent;
         if (this.shadowGenerator) this.shadowGenerator.addShadowCaster(mesh);
         return mesh;
       };
 
-      const cyl = (name, dTop, dBot, h, mat, parent, pos = [0, 0, 0]) => {
-        const mesh = BABYLON.MeshBuilder.CreateCylinder(name, { diameterTop: dTop, diameterBottom: dBot, height: h, tessellation: 14 }, this.scene);
-        mesh.material = mat;
-        mesh.position.set(pos[0], pos[1], pos[2]);
-        mesh.parent = parent;
-        if (this.shadowGenerator) this.shadowGenerator.addShadowCaster(mesh);
-        return mesh;
-      };
-
-      const sphere = (name, diam, mat, parent, pos = [0, 0, 0], scale = [1, 1, 1]) => {
-        const mesh = BABYLON.MeshBuilder.CreateSphere(name, { diameter: diam, segments: 14 }, this.scene);
-        mesh.material = mat;
-        mesh.position.set(pos[0], pos[1], pos[2]);
-        mesh.scaling.set(scale[0], scale[1], scale[2]);
-        mesh.parent = parent;
-        if (this.shadowGenerator) this.shadowGenerator.addShadowCaster(mesh);
-        return mesh;
-      };
-
-      // Sombra de contacto suave
+      // Sombra de contacto cuadrada estilo Roblox
       const shadowMat = new BABYLON.StandardMaterial('avShadow', this.scene);
       shadowMat.diffuseColor = new BABYLON.Color3(0, 0, 0);
-      shadowMat.alpha = 0.28;
+      shadowMat.alpha = 0.26;
       shadowMat.disableLighting = true;
-      const shadowDisc = BABYLON.MeshBuilder.CreateDisc('avShadowDisc', { radius: 0.44, tessellation: 20 }, this.scene);
-      shadowDisc.material = shadowMat;
-      shadowDisc.rotation.x = Math.PI * 0.5;
-      shadowDisc.position.y = 0.02;
-      shadowDisc.parent = root;
+      const shadowPlate = BABYLON.MeshBuilder.CreatePlane('avShadowPlate', { width: 0.86, height: 0.62 }, this.scene);
+      shadowPlate.material = shadowMat;
+      shadowPlate.rotation.x = Math.PI * 0.5;
+      shadowPlate.position.y = 0.02;
+      shadowPlate.isPickable = false;
+      shadowPlate.parent = root;
 
       const bodyRoot = new BABYLON.TransformNode('avBodyRoot', this.scene);
       bodyRoot.parent = root;
 
-      // Piernas estilizadas (cápsulas) + zapatillas deportivas esculpidas
+      // Piernas cuadradas estilo Roblox R6 (bloques rectangulares + zapatos cuadrados)
       const leftLegPivot = new BABYLON.TransformNode('avLLeg', this.scene);
-      leftLegPivot.position.set(-0.14, 0.78, 0);
+      leftLegPivot.position.set(-0.165, 0.72, 0);
       leftLegPivot.parent = bodyRoot;
-      capsule('lLeg', 0.105, 0.66, legMat, leftLegPivot, [0, -0.34, 0]);
-      const lShoe = BABYLON.MeshBuilder.CreateCapsule('lShoe', { radius: 0.11, height: 0.34, tessellation: 10 }, this.scene);
-      lShoe.material = shoeMat;
-      lShoe.rotation.x = Math.PI * 0.5;
-      lShoe.position.set(0, -0.71, -0.05);
-      lShoe.parent = leftLegPivot;
+      box('lLegBlock', 0.30, 0.56, 0.31, legMat, leftLegPivot, [0, -0.28, 0]);
+      box('lShoeBlock', 0.31, 0.16, 0.35, shoeMat, leftLegPivot, [0, -0.64, -0.02]);
 
       const rightLegPivot = new BABYLON.TransformNode('avRLeg', this.scene);
-      rightLegPivot.position.set(0.14, 0.78, 0);
+      rightLegPivot.position.set(0.165, 0.72, 0);
       rightLegPivot.parent = bodyRoot;
-      capsule('rLeg', 0.105, 0.66, legMat, rightLegPivot, [0, -0.34, 0]);
-      const rShoe = BABYLON.MeshBuilder.CreateCapsule('rShoe', { radius: 0.11, height: 0.34, tessellation: 10 }, this.scene);
-      rShoe.material = shoeMat;
-      rShoe.rotation.x = Math.PI * 0.5;
-      rShoe.position.set(0, -0.71, -0.05);
-      rShoe.parent = rightLegPivot;
+      box('rLegBlock', 0.30, 0.56, 0.31, legMat, rightLegPivot, [0, -0.28, 0]);
+      box('rShoeBlock', 0.31, 0.16, 0.35, shoeMat, rightLegPivot, [0, -0.64, -0.02]);
 
-      // Torso estilizado (hombros anchos, cintura atlética) + Mochila Tech estilo Fortnite
-      const torsoMesh = cyl('avTorsoCyl', 0.58, 0.44, 0.62, torsoMat, bodyRoot, [0, 1.09, 0]);
-      torsoMesh.scaling.z = 0.62;
-      const belt = cyl('avBelt', 0.46, 0.46, 0.09, accentMat, bodyRoot, [0, 0.79, 0]);
-      belt.scaling.z = 0.65;
+      // Torso cuadrado clásico estilo Roblox (proporción 2x2x1 studs) + cinturón y mochila cuadrada
+      box('avTorsoBox', 0.64, 0.66, 0.32, torsoMat, bodyRoot, [0, 1.05, 0]);
+      box('avBeltBox', 0.65, 0.08, 0.33, accentMat, bodyRoot, [0, 0.75, 0]);
 
-      const chestBadge = BABYLON.MeshBuilder.CreatePlane('avChestFront', { width: 0.42, height: 0.48, sideOrientation: BABYLON.Mesh.DOUBLESIDE }, this.scene);
+      const chestBadge = BABYLON.MeshBuilder.CreatePlane('avChestFront', { width: 0.60, height: 0.62, sideOrientation: BABYLON.Mesh.DOUBLESIDE }, this.scene);
       chestBadge.material = torsoFrontMat;
-      chestBadge.position.set(0, 1.10, -0.175);
+      chestBadge.position.set(0, 1.06, -0.163);
       chestBadge.rotation.y = Math.PI;
+      chestBadge.isPickable = false;
       chestBadge.parent = bodyRoot;
 
-      // Mochila Backpack Tech con tira neón en la espalda (+Z)
-      const pack = capsule('avPack', 0.16, 0.44, armMat, bodyRoot, [0, 1.10, 0.21]);
-      pack.scaling.set(1.25, 1.0, 0.68);
-      cyl('avPackLed', 0.05, 0.05, 0.24, accentMat, bodyRoot, [0.1, 1.38, 0.24]); // antena luminosa
+      // Mochila Tech cuadrada en la espalda (+Z)
+      box('avPackBox', 0.44, 0.44, 0.16, armMat, bodyRoot, [0, 1.08, 0.24]);
+      box('avPackAccent', 0.34, 0.10, 0.17, accentMat, bodyRoot, [0, 1.18, 0.24]);
+      box('avPackAntenna', 0.05, 0.22, 0.05, accentMat, bodyRoot, [0.15, 1.38, 0.24]);
 
-      // Brazos articulados con hombros redondeados + antebrazos + manos esféricas
+      // Brazos cuadrados estilo Roblox R6 (bloques rectangulares + manos cuadradas)
       const leftArmPivot = new BABYLON.TransformNode('avLArm', this.scene);
-      leftArmPivot.position.set(-0.34, 1.34, 0);
+      leftArmPivot.position.set(-0.475, 1.35, 0);
       leftArmPivot.parent = bodyRoot;
-      sphere('lShoulder', 0.21, armMat, leftArmPivot, [0, 0, 0]);
-      capsule('lArm', 0.088, 0.56, armMat, leftArmPivot, [-0.02, -0.27, 0]);
-      sphere('lHand', 0.15, skinMat, leftArmPivot, [-0.02, -0.56, 0]);
+      box('lArmBlock', 0.28, 0.48, 0.30, armMat, leftArmPivot, [0, -0.21, 0]);
+      box('lHandBlock', 0.27, 0.17, 0.29, skinMat, leftArmPivot, [0, -0.535, 0]);
 
       const rightArmPivot = new BABYLON.TransformNode('avRArm', this.scene);
-      rightArmPivot.position.set(0.34, 1.34, 0);
+      rightArmPivot.position.set(0.475, 1.35, 0);
       rightArmPivot.parent = bodyRoot;
-      sphere('rShoulder', 0.21, armMat, rightArmPivot, [0, 0, 0]);
-      capsule('rArm', 0.088, 0.56, armMat, rightArmPivot, [0.02, -0.27, 0]);
-      sphere('rHand', 0.15, skinMat, rightArmPivot, [0.02, -0.56, 0]);
+      box('rArmBlock', 0.28, 0.48, 0.30, armMat, rightArmPivot, [0, -0.21, 0]);
+      box('rHandBlock', 0.27, 0.17, 0.29, skinMat, rightArmPivot, [0, -0.535, 0]);
 
-      // Cuello + Cabeza estilizada ovalada (NO cubo!) + Rostro proyectado + Accesorios 3D
-      cyl('avNeck', 0.16, 0.18, 0.14, skinMat, bodyRoot, [0, 1.44, 0]);
+      // Cabeza cúbica estilo Roblox + stud clásico superior + accesorios voxel cuadrados
+      box('avNeckBox', 0.22, 0.08, 0.22, skinMat, bodyRoot, [0, 1.41, 0]);
       const headGroup = new BABYLON.TransformNode('avHead', this.scene);
       headGroup.position.set(0, 1.66, 0);
       headGroup.parent = bodyRoot;
-      sphere('avHeadOval', 0.44, skinMat, headGroup, [0, 0, 0], [0.96, 1.06, 0.96]);
+      box('avHeadCube', 0.46, 0.46, 0.46, skinMat, headGroup, [0, 0, 0]);
+      box('avHeadStud', 0.20, 0.04, 0.20, skinMat, headGroup, [0, 0.245, 0]);
 
-      const facePlane = BABYLON.MeshBuilder.CreateDisc('avFaceDisc', { radius: 0.195, tessellation: 18, sideOrientation: BABYLON.Mesh.DOUBLESIDE }, this.scene);
+      const facePlane = BABYLON.MeshBuilder.CreatePlane('avFaceSquare', { width: 0.43, height: 0.43, sideOrientation: BABYLON.Mesh.DOUBLESIDE }, this.scene);
       facePlane.material = faceMat;
-      facePlane.position.set(0, -0.01, -0.205);
+      facePlane.position.set(0, 0, -0.233);
       facePlane.rotation.y = Math.PI;
+      facePlane.isPickable = false;
       facePlane.parent = headGroup;
 
       if (style.hat === 'hardhat') {
         const hatMat = makeMat('avHardhat', '#FACC15', 0.28, 0.25);
-        sphere('avHatDome', 0.48, hatMat, headGroup, [0, 0.1, 0], [1.0, 0.58, 1.04]);
-        cyl('avHatBrim', 0.52, 0.52, 0.04, hatMat, headGroup, [0, 0.07, -0.04]);
+        box('avHatBox', 0.52, 0.22, 0.52, hatMat, headGroup, [0, 0.20, 0]);
+        box('avHatCrest', 0.14, 0.07, 0.54, hatMat, headGroup, [0, 0.33, 0]);
+        box('avHatBrim', 0.54, 0.05, 0.16, hatMat, headGroup, [0, 0.12, -0.29]);
       } else if (style.hat === 'hood') {
-        sphere('avHood', 0.50, torsoMat, headGroup, [0, 0.03, 0.03], [1.02, 1.08, 1.05]);
+        box('avHoodTop', 0.54, 0.12, 0.54, torsoMat, headGroup, [0, 0.23, 0.01]);
+        box('avHoodBack', 0.54, 0.50, 0.12, torsoMat, headGroup, [0, 0.02, 0.23]);
+        box('avHoodL', 0.09, 0.50, 0.52, torsoMat, headGroup, [-0.24, 0.02, 0.02]);
+        box('avHoodR', 0.09, 0.50, 0.52, torsoMat, headGroup, [0.24, 0.02, 0.02]);
       } else if (style.hat === 'catears') {
-        sphere('avHairTop', 0.47, hairMat, headGroup, [0, 0.08, 0.02], [1.02, 0.8, 1.02]);
-        cyl('avEarL', 0.02, 0.12, 0.18, makeMat('earL', '#22D3EE', 0.2, 0.2, '#06B6D4'), headGroup, [-0.15, 0.26, 0]);
-        cyl('avEarR', 0.02, 0.12, 0.18, makeMat('earR', '#EC4899', 0.2, 0.2, '#DB2777'), headGroup, [0.15, 0.26, 0]);
-      } else if (style.hat === 'googlecap') {
-        sphere('avCapDome', 0.48, makeMat('gB', '#2563EB', 0.4, 0.1), headGroup, [0, 0.09, 0.02], [1.0, 0.62, 1.04]);
-        const vis = cyl('gVis', 0.44, 0.44, 0.04, makeMat('gR', '#EF4444', 0.4, 0.1), headGroup, [0, 0.06, -0.18]);
-        vis.scaling.z = 0.55;
+        box('avHairTop', 0.50, 0.14, 0.50, hairMat, headGroup, [0, 0.22, 0.01]);
+        box('avHairBack', 0.50, 0.44, 0.10, hairMat, headGroup, [0, 0.02, 0.22]);
+        box('avEarL', 0.12, 0.16, 0.09, makeMat('earL', '#22D3EE', 0.2, 0.2, '#06B6D4'), headGroup, [-0.16, 0.34, 0]);
+        box('avEarR', 0.12, 0.16, 0.09, makeMat('earR', '#EC4899', 0.2, 0.2, '#DB2777'), headGroup, [0.16, 0.34, 0]);
+      } else if (style.hat === 'googlecap' || style.hat === 'backcap') {
+        const isBack = style.hat === 'backcap';
+        box('avCapBox', 0.51, 0.19, 0.51, makeMat('gB', isBack ? style.torso : '#2563EB', 0.4, 0.1), headGroup, [0, 0.19, 0]);
+        box('gVisBox', 0.46, 0.05, 0.20, makeMat('gR', isBack ? style.accent : '#EF4444', 0.4, 0.1), headGroup, [0, 0.12, isBack ? 0.30 : -0.30]);
       } else if (style.hat === 'beret') {
-        const ber = sphere('avBeret', 0.50, makeMat('berMat', '#06B6D4', 0.45, 0.15), headGroup, [0.03, 0.18, 0.02], [1.08, 0.35, 1.05]);
-        ber.rotation.z = -0.14;
-      } else if (style.hat === 'android') {
-        const halo = BABYLON.MeshBuilder.CreateTorus('avHalo', { diameter: 0.52, thickness: 0.045, tessellation: 20 }, this.scene);
-        halo.material = makeMat('haloMat', '#38BDF8', 0.15, 0.3, '#0284C7');
-        halo.position.y = 0.32;
-        halo.parent = headGroup;
+        box('avBeretBox', 0.54, 0.13, 0.52, makeMat('berMat', '#06B6D4', 0.45, 0.15), headGroup, [0.03, 0.24, 0.01], [0, 0, -0.12]);
+      } else if (style.hat === 'android' || style.hat === 'visor') {
+        const vMat = makeMat('haloMat', '#38BDF8', 0.15, 0.3, '#0284C7');
+        box('avVisorBar', 0.50, 0.11, 0.08, vMat, headGroup, [0, 0.04, -0.24]);
+        box('avHaloTop', 0.46, 0.05, 0.46, vMat, headGroup, [0, 0.33, 0]);
       } else {
-        sphere('avHairDome', 0.47, hairMat, headGroup, [0, 0.08, 0.03], [1.02, 0.85, 1.04]);
+        box('avHairTopBox', 0.50, 0.15, 0.50, hairMat, headGroup, [0, 0.22, 0.01]);
+        box('avHairBackBox', 0.50, 0.42, 0.11, hairMat, headGroup, [0, 0.03, 0.22]);
         if (style.hat === 'bob') {
-          sphere('avHairSide', 0.48, hairMat, headGroup, [0, -0.02, 0.06], [1.05, 0.95, 0.92]);
+          box('avHairSideL', 0.08, 0.44, 0.42, hairMat, headGroup, [-0.24, 0.01, 0.03]);
+          box('avHairSideR', 0.08, 0.44, 0.42, hairMat, headGroup, [0.24, 0.01, 0.03]);
         }
       }
 
@@ -947,6 +926,37 @@
       const wrapEl = this.hostEl.querySelector('#fie-viewport-wrap');
       const mountEl = this.hostEl.querySelector('#fie-canvas-mount');
       const canvasEl = this.hostEl.querySelector('#fie-babylon-canvas');
+      const mouseLockBtn = this.hostEl.querySelector('#fie-btn-mouselock');
+      if (canvasEl) canvasEl.style.cursor = 'grab';
+
+      const applyCamDelta = (dx, dy) => {
+        this.camYaw -= dx * 0.0062;
+        this.camPitch = Math.max(-0.62, Math.min(1.08, this.camPitch + dy * 0.0052));
+        if (this.cameraMode === '1p') this.player.yaw = this.camYaw;
+      };
+
+      const togglePointerLock = () => {
+        if (!canvasEl || !canvasEl.requestPointerLock) return;
+        if (document.pointerLockElement === canvasEl) {
+          document.exitPointerLock?.();
+        } else {
+          canvasEl.requestPointerLock?.();
+        }
+      };
+
+      addEvt(document, 'pointerlockchange', () => {
+        const locked = document.pointerLockElement === canvasEl;
+        if (mouseLockBtn) {
+          mouseLockBtn.classList.toggle('active', locked);
+          mouseLockBtn.textContent = locked ? '🔓 Soltar Ratón (Esc/C)' : '🖱️ Ratón Libre (C)';
+        }
+        const ch = this.hostEl.querySelector('#fie-crosshair');
+        if (ch) ch.classList.toggle('visible', locked || this.cameraMode === '1p');
+      });
+
+      addEvt(wrapEl, 'contextmenu', (e) => {
+        e.preventDefault();
+      });
 
       addEvt(window, 'keydown', (e) => {
         const tag = document.activeElement?.tagName;
@@ -955,13 +965,20 @@
         const code = e.code;
         this.keys[code] = true;
 
+        const inViewport = wrapEl.contains(document.activeElement) || document.activeElement === document.body || document.pointerLockElement === canvasEl;
+        if (inViewport && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code)) {
+          e.preventDefault();
+        }
+
         if (code === 'Space') {
-          if (wrapEl.contains(document.activeElement) || document.activeElement === document.body) {
+          if (inViewport) {
             e.preventDefault();
             this._triggerJump();
           }
         } else if (code === 'KeyV') {
           this.toggleCameraMode();
+        } else if (code === 'KeyC') {
+          togglePointerLock();
         } else if (code === 'KeyE') {
           this._triggerInteract();
         } else if (code === 'Escape' && this.activeStation) {
@@ -973,32 +990,70 @@
         this.keys[e.code] = false;
       });
 
-      let dragging = false;
+      addEvt(window, 'blur', () => {
+        this.keys = {};
+        this._camPadDir = null;
+      });
+
+      // Botones flotantes en pantalla para girar cámara (◀ ▲ ▼ ▶)
+      this._camPadDir = null;
+      this.hostEl.querySelectorAll('[data-cam-dir]').forEach((btn) => {
+        const dir = btn.getAttribute('data-cam-dir');
+        const startHold = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          this._camPadDir = dir;
+        };
+        const stopHold = () => {
+          if (this._camPadDir === dir) this._camPadDir = null;
+        };
+        addEvt(btn, 'pointerdown', startHold);
+        addEvt(btn, 'pointerup', stopHold);
+        addEvt(btn, 'pointerleave', stopHold);
+        addEvt(btn, 'pointercancel', stopHold);
+      });
+
+      // Control unificado de cámara estilo Roblox: Clic Derecho + Arrastrar, Clic Izquierdo + Arrastrar, Táctil o Ratón Libre (PointerLock)
+      let activeCamPointerId = null;
       let dragMoved = 0;
+      let dragButton = 0;
       let lastX = 0;
       let lastY = 0;
 
-      addEvt(mountEl, 'mousedown', (e) => {
-        mountEl.focus();
-        dragging = true;
+      addEvt(canvasEl, 'pointerdown', (e) => {
+        if (this.activeStation) return;
+        mountEl?.focus?.();
+        if (activeCamPointerId !== null) return;
+        activeCamPointerId = e.pointerId;
+        dragButton = e.button;
         dragMoved = 0;
         lastX = e.clientX;
         lastY = e.clientY;
+        canvasEl.style.cursor = 'grabbing';
+        try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
       });
 
-      addEvt(window, 'mousemove', (e) => {
-        if (dragging) {
+      addEvt(window, 'pointermove', (e) => {
+        // 1. Modo Ratón Libre (PointerLock activo): girar cámara con solo mover el ratón/touchpad
+        if (document.pointerLockElement === canvasEl) {
+          const mx = e.movementX || 0;
+          const my = e.movementY || 0;
+          if (mx !== 0 || my !== 0) applyCamDelta(mx, my);
+          return;
+        }
+
+        // 2. Modo Arrastrar (Clic Derecho Roblox, Clic Izquierdo o Dedo en pantalla)
+        if (activeCamPointerId !== null && e.pointerId === activeCamPointerId) {
           const dx = e.clientX - lastX;
           const dy = e.clientY - lastY;
           dragMoved += Math.abs(dx) + Math.abs(dy);
           lastX = e.clientX;
           lastY = e.clientY;
-          this.camYaw -= dx * 0.0055;
-          this.camPitch = Math.max(-0.55, Math.min(1.05, this.camPitch + dy * 0.0045));
-          if (this.cameraMode === '1p') this.player.yaw = this.camYaw;
+          applyCamDelta(dx, dy);
           return;
         }
 
+        // 3. Hover raycast para resaltar modelos 3D clicables en las aulas
         if (this.scene && !this.activeStation && e.target === canvasEl) {
           const rect = canvasEl.getBoundingClientRect();
           const pick = this.scene.pick(e.clientX - rect.left, e.clientY - rect.top, (m) => m.isPickable && m.metadata?.inspectId);
@@ -1032,14 +1087,18 @@
         }
       });
 
-      addEvt(window, 'mouseup', (e) => {
-        const wasCleanClick = dragging && dragMoved < 6;
-        dragging = false;
-        if (!wasCleanClick || e.target !== canvasEl || !this.scene) return;
+      const finishCamPointer = (e) => {
+        if (activeCamPointerId === null || e.pointerId !== activeCamPointerId) return;
+        const wasCleanLeftClick = dragMoved < 7 && dragButton === 0;
+        try { canvasEl.releasePointerCapture(e.pointerId); } catch (_) {}
+        activeCamPointerId = null;
+        canvasEl.style.cursor = this.hoveredInspect ? 'pointer' : 'grab';
 
+        if (!wasCleanLeftClick || !this.scene || this.activeStation) return;
         const rect = canvasEl.getBoundingClientRect();
         const pick = this.scene.pick(e.clientX - rect.left, e.clientY - rect.top, (m) => m.isPickable && m.metadata?.inspectId);
         if (pick?.hit && pick.pickedMesh?.metadata?.inspectId) {
+          if (document.pointerLockElement === canvasEl) document.exitPointerLock?.();
           const meta = pick.pickedMesh.metadata;
           const st = this.world?.stations?.find((s) => s.id === meta.stationId);
           const item = this.world?.inspectables?.find((it) => it.id === meta.inspectId);
@@ -1048,7 +1107,10 @@
             if (item) this._focusInspectItem(item);
           }
         }
-      });
+      };
+
+      addEvt(window, 'pointerup', finishCamPointer);
+      addEvt(window, 'pointercancel', finishCamPointer);
 
       addEvt(mountEl, 'wheel', (e) => {
         e.preventDefault();
@@ -1066,44 +1128,7 @@
         }
       }, { passive: false });
 
-      let lookTouchId = null;
-      let lookLastX = 0;
-      let lookLastY = 0;
-      addEvt(wrapEl, 'touchstart', (e) => {
-        for (let i = 0; i < e.changedTouches.length; i++) {
-          const t = e.changedTouches[i];
-          const rect = wrapEl.getBoundingClientRect();
-          if (t.clientX - rect.left > rect.width * 0.38 && !t.target.closest('button, .fie-station-drawer')) {
-            lookTouchId = t.identifier;
-            lookLastX = t.clientX;
-            lookLastY = t.clientY;
-          }
-        }
-      }, { passive: true });
-
-      addEvt(wrapEl, 'touchmove', (e) => {
-        if (lookTouchId === null) return;
-        for (let i = 0; i < e.changedTouches.length; i++) {
-          const t = e.changedTouches[i];
-          if (t.identifier === lookTouchId) {
-            const dx = t.clientX - lookLastX;
-            const dy = t.clientY - lookLastY;
-            lookLastX = t.clientX;
-            lookLastY = t.clientY;
-            this.camYaw -= dx * 0.0065;
-            this.camPitch = Math.max(-0.5, Math.min(0.95, this.camPitch + dy * 0.005));
-            if (this.cameraMode === '1p') this.player.yaw = this.camYaw;
-          }
-        }
-      }, { passive: true });
-
-      const endLookTouch = (e) => {
-        for (let i = 0; i < e.changedTouches.length; i++) {
-          if (e.changedTouches[i].identifier === lookTouchId) lookTouchId = null;
-        }
-      };
-      addEvt(wrapEl, 'touchend', endLookTouch);
-      addEvt(wrapEl, 'touchcancel', endLookTouch);
+      addEvt(mouseLockBtn, 'click', () => togglePointerLock());
 
       const joyZone = this.hostEl.querySelector('#fie-joystick-zone');
       const joyKnob = this.hostEl.querySelector('#fie-joystick-knob');
@@ -1540,16 +1565,32 @@
     _stepPhysicsAndAvatar(dt, elapsedSec) {
       let inForward = 0;
       let inRight = 0;
-      if (this.keys.KeyW || this.keys.ArrowUp) inForward += 1;
-      if (this.keys.KeyS || this.keys.ArrowDown) inForward -= 1;
-      if (this.keys.KeyD || this.keys.ArrowRight) inRight += 1;
-      if (this.keys.KeyA || this.keys.ArrowLeft) inRight -= 1;
+      if (this.keys.KeyW) inForward += 1;
+      if (this.keys.KeyS) inForward -= 1;
+      if (this.keys.KeyD) inRight += 1;
+      if (this.keys.KeyA) inRight -= 1;
 
       if (Math.abs(this.joyVec.x) > 0.06 || Math.abs(this.joyVec.y) > 0.06) {
         inRight += this.joyVec.x;
         inForward -= this.joyVec.y;
       }
-      if (this.keys.KeyQ) this.camYaw += 1.8 * dt;
+
+      // Rotación fluida de cámara con Flechas (← → ↑ ↓ estilo Roblox), teclas Q / R o cruceta en pantalla
+      const yawSpeed = 2.35;
+      const pitchSpeed = 1.55;
+      if (this.keys.ArrowLeft || this.keys.KeyQ || this._camPadDir === 'left') {
+        this.camYaw += yawSpeed * dt;
+      }
+      if (this.keys.ArrowRight || this.keys.KeyR || this._camPadDir === 'right') {
+        this.camYaw -= yawSpeed * dt;
+      }
+      if (this.keys.ArrowUp || this._camPadDir === 'up') {
+        this.camPitch = Math.max(-0.62, Math.min(1.08, this.camPitch - pitchSpeed * dt));
+      }
+      if (this.keys.ArrowDown || this._camPadDir === 'down') {
+        this.camPitch = Math.max(-0.62, Math.min(1.08, this.camPitch + pitchSpeed * dt));
+      }
+      if (this.cameraMode === '1p') this.player.yaw = this.camYaw;
 
       const mag = Math.hypot(inForward, inRight);
       const isMoving = mag > 0.05;
